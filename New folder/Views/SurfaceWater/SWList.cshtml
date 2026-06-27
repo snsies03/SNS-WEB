@@ -1,0 +1,718 @@
+﻿@{
+    ViewBag.Title = "List";
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/wizards/stepy.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/tables/datatables/datatables.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/datatables_basic.js")"></script>
+    @*<script type="text/javascript" src="@Url.Content("~/Content/assets/js/export/jquery.table2excel.js")"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    @*<script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/doubleScroll.js")"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/fixedColumns.min.js")"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            ShowList();
+            $('.chkStyle').uniform();
+            $("#btnPrint").on('click', function () {
+                var swIds = [];
+                $('#SWData td input:checked').each(function () {
+                    swIds.push($(this).val());
+                });
+                if (swIds.length > 0) {
+                    ShowProgress();
+                    $.ajax({
+                        //SurfaceWaterSchedule - Excel & SurfaceWater html
+                        url: '@Url.Action("Report", "SurfaceWater")',
+                        type: 'POST',
+                        dataType: 'html',
+                        data: {
+                            surfaceIds: swIds,
+                        },
+                        success: function (response) {
+                            HideProgress();
+                            w = window.open(window.location.href, "_blank");
+                            w.document.open();
+                            w.document.write(response);
+                            w.document.close();
+                            w.window.print();
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            HideProgress();
+                            alert(errorThrown);
+                        }
+                    })
+                }
+            });
+            $("#toggleAll").click(function () {
+                $(".chkVillage").prop('checked', $(this).prop('checked'));
+            });
+
+        });
+        function ShowList() {
+            $('#SWData').dataTable({
+                "columnDefs": [{
+                    //"targets": 'no-sort',
+                    "targets": [0],
+                    "orderable": false,
+                },
+                {
+                    "targets": 0,
+                    "data": "Action",
+                    "render": function (data, type, row, meta) {
+                        var currentUserId = @ViewBag.currentUserId;
+                        if (row['islock'] == true) { className = 'icon-lock4' } else { className = 'icon-unlocked' }
+                        return (currentUserId == 1) ? ('<input type="checkbox" class="chkVillage" name="village_' + row['id'] + '" value="' + row['id'] + '" checked> &nbsp; <a href="Edit/' + row['id'] + '"><i class="icon-pencil7"></i></a>&nbsp; <!--<a href="#"><i class="icon-trash"></i></a> --> <a href="#" onclick="IslockUnlock(' + row['id'] + ',' + (className == "icon-lock4" ? true : false) + ')"><i class="' + className + '"></i></a>') : '';
+                    }
+                }],
+
+                "bDestroy": true,
+                "bProcessing": true, // show progress bar
+                "serverSide": true, // process server side
+                "filter": true, // disable filter (search box)
+                "orderMulti": false, // disable multiple column at once
+                "bLengthChange": true, // disable to allow choose length option
+                "lengthMenu": [[-1, 10, 20, 50, 100, 1000], ["ALL", 10, 20, 50, 100, 1000]],
+
+                "ajax": {
+                    "url": "@Url.Action("GetSWList", "SurfaceWater")",
+                    "type": "POST",
+                    "datatype": "json",
+                },
+
+                "columns": [
+                    { data: "id", name: "0" },
+                    { data: "RowNum", name: "1" },
+                    { data: "stateName", name: "2" },
+                    { data: "stateCode", name: "3" },
+                    { data: "dateOfCensus", name: "4" },
+                    { data: "districtName", name: "5" },
+                    { data: "districtCode", name: "6" },
+                    { data: "blockName", name: "7" },
+                    { data: "blockCode", name: "8" },
+                    { data: "villageName", name: "9" },
+                    { data: "villageCode", name: "10" },
+                    { data: "mi5SrNo", name: "11" },
+                    { data: "schemeType", name: "12" },
+                    { data: "surfaceFlowScheme", name: "13" },
+                    { data: "surfaceLiftScheme", name: "14" },
+                    { data: "ownershipName", name: "15" },
+                    { data: "ownershipCode", name: "16" },
+                    { data: "schemeServeNo", name: "17" },
+                    { data: "ownerLandTotalHolding", name: "18" },
+                    { data: "ownerSocialStatus", name: "19" },
+                    { data: "ownerGender", name: "20" },
+                    { data: "yearOfCommissiong", name: "21" },
+                    { data: "costOfConstruction", name: "22" },
+                    { data: "costOfMachinery", name: "23" },
+                    { data: "costofMaintenance", name: "24" },
+                    { data: "sourceOfFinance1", name: "25" },
+                    { data: "sourceOfFinance2", name: "26" },
+                    { data: "subsidyAmtforConstruction", name: "27" },
+                    { data: "susidyAmtforMachinery", name: "28" },
+                    { data: "currentstatusOfScheme", name: "29" },
+                    { data: "ifnotinUse", name: "30" },
+                    { data: "reasonForTempClose", name: "31" },
+                    { data: "reasonForPermClose", name: "32" },
+                    { data: "methodWaterDistri", name: "33" },
+                    { data: "energySource1", name: "34" },
+                    { data: "energySource2", name: "35" },
+                    { data: "horsePower", name: "36" },
+                    { data: "pumpOperatedDays", name: "37" },
+                    { data: "avgPumpHoursPerDay", name: "38" },
+                    { data: "numOfpumpDaysKharifCrop", name: "39" },
+                    { data: "numOfpumpDaysRabiCrop", name: "40" },
+                    { data: "numOfpumpDayPernnialCrop", name: "41" },
+                    { data: "numOfpumpDayOtherCrop", name: "42" },
+                    { data: "avgPumpHoursKharifCropPerDay", name: "43" },
+                    { data: "avgPumpHoursRabiCropPerDay", name: "44" },
+                    { data: "avgPumpHoursPerennialCropPerDay", name: "45" },
+                    { data: "avgPumpHoursOthersCropPerDay", name: "46" },
+                    { data: "CCA", name: "47" },
+                    { data: "isMajorMediumScheme", name: "48" },
+                    { data: "NameOfMajorMediumScheme", name: "49" },
+                    { data: "ReasonForMajorMediumScheme", name: "50" },
+                    { data: "isRechargeGWScheme", name: "51" },
+                    { data: "ipcKarifIrrigationHectors", name: "52" },
+                    { data: "ipcRabiIrrigationHectors", name: "53" },
+                    { data: "ipcPerennialIrrigationHectors", name: "54" },
+                    { data: "ipcOtherIrrigationHectors", name: "55" },
+                    { data: "ipctotalIrrigationHectors", name: "56" },
+                    { data: "ipuKarifIrrigationHectors", name: "57" },
+                    { data: "ipuRabiIrrigationHectors", name: "58" },
+                    { data: "ipuPerennialIrrigationHectors", name: "59" },
+                    { data: "ipuOtherIrrigationHectors", name: "60" },
+                    { data: "iputotalIrrigationHectors", name: "61" },
+                    { data: "isSchemeUnderUtilised", name: "62" },
+                    { data: "reasonForUnderUltization", name: "63" },
+                    { data: "storageCapacity", name: "64" },
+                    { data: "NumVillageInScheme", name: "65" },
+                    { data: "filledUpStorage", name: "66" },
+                    { data: "statusOfFillingStorage", name: "67" },
+                    { data: "RU", name: "68" },
+                    { data: "state", name: "69" },
+                    { data: "district", name: "70" },
+                    { data: "tehsil_town_block", name: "71" },
+                    { data: "village_ward", name: "72" },
+                    { data: "serialNoWithinVillageTown1", name: "73" },
+                    { data: "serialNoWithinVillageTown2", name: "74" },
+                    { data: "serialNoWithinVillageTown3", name: "75" },
+                    { data: "totalVillagesInWaterBody", name: "76" },
+                    { data: "SrNoVillagesInWaterbody", name: "77" },
+                    { data: "typesOfLiftingDevices1", name: "78" },
+                    { data: "typesOfLiftingDevices2", name: "79" },
+                ]
+            });
+
+            $("#gridTable_length select").select2();
+
+            $("#btnSearch").on('click', function () {
+                var zone = $('#ddlSelectedZone option:selected').text();
+                var district = $('#districtList option:selected').text();
+                var tehsil = $('#blockList option:selected').text();
+                var village = [];
+                 $.each($("#villageList option:selected"), function () {
+                     village.push($(this).val());
+                });
+
+                var zoneId = $('#ddlSelectedZone option:selected').val();
+                var districtId = $('#districtList option:selected').val();
+                var tehsilID = $('#blockList option:selected').val();
+                var status = $('#ddlStatus option:selected').val();
+
+                //if (zone != null || district != null || tehsil != null || village)
+                if (zoneId > 0 && districtId > 0 && tehsilID > 0) {
+
+                    $('#ddlSelectedZone').css("border-color", "#ddd");
+                    $('#districtList').css("border-color", "#ddd");
+                    $('#blockList').css("border-color", "#ddd");
+
+                    $('#SWData').dataTable({
+                        "columnDefs": [{
+                            //"targets": 'no-sort',
+                            "targets": [0],
+                            "orderable": false,
+                        },
+                        {
+                            "targets": 0,
+                            "data": "Action",
+                            "render": function (data, type, row, meta) {
+                                var currentUserId = @ViewBag.currentUserId;
+                                if (row['islock'] == true) { className = 'icon-lock4' } else { className = 'icon-unlocked' }
+                                return (currentUserId == 1) ? ('<input type="checkbox" class="chkVillage" name="village_' + row['id'] + '" value="' + row['id'] + '" checked> &nbsp;  <a href="Edit/' + row['id'] + '"><i class="icon-pencil7"></i></a>&nbsp; <!--<a href="#"><i class="icon-trash"></i></a> --> <a href="#" onclick="IslockUnlock(' + row['id'] + ',' + (className == "icon-lock4" ? true : false) + ')"><i class="' + className + '"></i></a>') : '';
+                            }
+                        }],
+                        "bDestroy": true,
+                        "bProcessing": true, // show progress bar
+                        "serverSide": true, // process server side
+                        "filter": true, // disable filter (search box)
+                        "orderMulti": false, // disable multiple column at once
+                        "bLengthChange": true, // disable to allow choose length option
+                        "lengthMenu": [[-1, 10, 20, 50, 100, 1000], ["ALL", 10, 20, 50, 100, 1000]],
+
+                        "ajax": {
+                            "url": "@Url.Action("GetSWList", "SurfaceWater")",
+                            "type": "POST",
+                            "datatype": "json",
+                            "data": {
+                                zoneName: zone,
+                                districtName: district,
+                                tehsilName: tehsil,
+                                villageCode: village,
+                                statusCode: status,
+                            },
+                            "dataSrc": function (json) {
+                                console.log(json);
+                                HideProgress();
+                                return json.data;
+                            }
+                        },
+
+                        "columns": [
+                            { data: "id", name: "0" },
+                            { data: "RowNum", name: "1" },
+                            { data: "stateName", name: "2" },
+                            { data: "stateCode", name: "3" },
+                            { data: "dateOfCensus", name: "4" },
+                            { data: "districtName", name: "5" },
+                            { data: "districtCode", name: "6" },
+                            { data: "blockName", name: "7" },
+                            { data: "blockCode", name: "8" },
+                            { data: "villageName", name: "9" },
+                            { data: "villageCode", name: "10" },
+                            { data: "mi5SrNo", name: "11" },
+                            { data: "schemeType", name: "12" },
+                            { data: "surfaceFlowScheme", name: "13" },
+                            { data: "surfaceLiftScheme", name: "14" },
+                            { data: "ownershipName", name: "15" },
+                            { data: "ownershipCode", name: "16" },
+                            { data: "schemeServeNo", name: "17" },
+                            { data: "ownerLandTotalHolding", name: "18" },
+                            { data: "ownerSocialStatus", name: "19" },
+                            { data: "ownerGender", name: "20" },
+                            { data: "yearOfCommissiong", name: "21" },
+                            { data: "costOfConstruction", name: "22" },
+                            { data: "costOfMachinery", name: "23" },
+                            { data: "costofMaintenance", name: "24" },
+                            { data: "sourceOfFinance1", name: "25" },
+                            { data: "sourceOfFinance2", name: "26" },
+                            { data: "subsidyAmtforConstruction", name: "27" },
+                            { data: "susidyAmtforMachinery", name: "28" },
+                            { data: "currentstatusOfScheme", name: "29" },
+                            { data: "ifnotinUse", name: "30" },
+                            { data: "reasonForTempClose", name: "31" },
+                            { data: "reasonForPermClose", name: "32" },
+                            { data: "methodWaterDistri", name: "33" },
+                            { data: "energySource1", name: "34" },
+                            { data: "energySource2", name: "35" },
+                            { data: "horsePower", name: "36" },
+                            { data: "pumpOperatedDays", name: "37" },
+                            { data: "avgPumpHoursPerDay", name: "38" },
+                            { data: "numOfpumpDaysKharifCrop", name: "39" },
+                            { data: "numOfpumpDaysRabiCrop", name: "40" },
+                            { data: "numOfpumpDayPernnialCrop", name: "41" },
+                            { data: "numOfpumpDayOtherCrop", name: "42" },
+                            { data: "avgPumpHoursKharifCropPerDay", name: "43" },
+                            { data: "avgPumpHoursRabiCropPerDay", name: "44" },
+                            { data: "avgPumpHoursPerennialCropPerDay", name: "45" },
+                            { data: "avgPumpHoursOthersCropPerDay", name: "46" },
+                            { data: "CCA", name: "47" },
+                            { data: "isMajorMediumScheme", name: "48" },
+                            { data: "NameOfMajorMediumScheme", name: "49" },
+                            { data: "ReasonForMajorMediumScheme", name: "50" },
+                            { data: "isRechargeGWScheme", name: "51" },
+                            { data: "ipcKarifIrrigationHectors", name: "52" },
+                            { data: "ipcRabiIrrigationHectors", name: "53" },
+                            { data: "ipcPerennialIrrigationHectors", name: "54" },
+                            { data: "ipcOtherIrrigationHectors", name: "55" },
+                            { data: "ipctotalIrrigationHectors", name: "56" },
+                            { data: "ipuKarifIrrigationHectors", name: "57" },
+                            { data: "ipuRabiIrrigationHectors", name: "58" },
+                            { data: "ipuPerennialIrrigationHectors", name: "59" },
+                            { data: "ipuOtherIrrigationHectors", name: "60" },
+                            { data: "iputotalIrrigationHectors", name: "61" },
+                            { data: "isSchemeUnderUtilised", name: "62" },
+                            { data: "reasonForUnderUltization", name: "63" },
+                            { data: "storageCapacity", name: "64" },
+                            { data: "NumVillageInScheme", name: "65" },
+                            { data: "filledUpStorage", name: "66" },
+                            { data: "statusOfFillingStorage", name: "67" },
+                            { data: "RU", name: "68" },
+                            { data: "state", name: "69" },
+                            { data: "district", name: "70" },
+                            { data: "tehsil_town_block", name: "71" },
+                            { data: "village_ward", name: "72" },
+                            { data: "serialNoWithinVillageTown1", name: "73" },
+                            { data: "serialNoWithinVillageTown2", name: "74" },
+                            { data: "serialNoWithinVillageTown3", name: "75" },
+                            { data: "totalVillagesInWaterBody", name: "76" },
+                            { data: "SrNoVillagesInWaterbody", name: "77" },
+                            { data: "typesOfLiftingDevices1", name: "78" },
+                            { data: "typesOfLiftingDevices2", name: "79" },
+                        ],
+                        scrollY: 300,
+                        scrollX: true,
+                        scrollCollapse: true,
+                        paging: true,
+                        fixedColumns: false,
+                        fixedHeader: true,
+                    });
+                }
+                else {
+                    if (zoneId > 0) {
+                        $('#ddlSelectedZone').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#ddlSelectedZone').css("border-color", "#f51706");
+                    }
+
+                    if (districtId > 0) {
+                        $('#districtList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#districtList').css("border-color", "#f51706");
+                    }
+
+                    if (tehsilID > 0) {
+                        $('#blockList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#blockList').css("border-color", "#f51706");
+                    }
+                }
+                //$('.datatable-scroll').doubleScroll();
+            });
+        }
+    </script>
+
+    //Loader Script
+    <script type="text/javascript">
+        function ShowProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.addClass('show');
+            });
+        }
+        function HideProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.removeClass('show');
+            });
+        }
+        $(function () {
+            $('#btnSearch').click(function () {
+                var zone = $('#ddlSelectedZone option:selected').val();
+                var district = $('#districtList option:selected').val();
+                var tehsil = $('#blockList option:selected').val();
+                if (zone > 0 && district > 0 && tehsil > 0) {
+                    ShowProgress();
+                }
+            });
+        });
+
+        function IslockUnlock(id, islockUnlock) {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.addClass('show');
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("IsLockUnlock", "SurfaceWater")',
+                    dataType: 'json',
+                    data: {
+                        Id: id,
+                        lockUnlock: islockUnlock,
+                    },
+                    success: function (response) {
+                        if (StatusCode = 200)
+                            $("#btnSearch").click()
+                    },
+                    error: function (msg) {
+                        alert("Error occured!!")
+                    }
+                });
+            });
+        };
+
+    </script>
+}
+
+<div class="loading">
+    <img src="~/Content/assets/images/loader.gif" alt="loader gif" />
+</div>
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> SW DATA</a></li>
+                <li class="active">List form</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        @if (ViewBag.Result > 0)
+        {
+            <div class="alert alert-success" id="success-alert" style="width:100%; height:60px;">
+                <button type="button" class="close" data-dismiss="alert">x</button>
+                <strong>Success! </strong>
+                Record Has been Inserted.
+            </div>
+        }
+        @if (ViewBag.Result == 0)
+        {
+            <div class="alert alert-danger" id="danger-alert" style="width:100%; height:60px;">
+                <button type="button" class="close" data-dismiss="alert">x</button>
+                <strong>Failure! </strong>
+                No Record has been inserted
+            </div>
+        }
+        @if (ViewBag.isUpdated == 0)
+        {
+            <div class="alert alert-success" id="success-alert" style="width:100%; height:60px;">
+                <button type="button" class="close" data-dismiss="alert">x</button>
+                <strong>Success! </strong>
+                Record has been Updated.
+            </div>
+        }
+        @if (ViewBag.isUpdated > 0)
+        {
+            <div class="alert alert-danger" id="danger-alert" style="width:100%; height:60px;">
+                <button type="button" class="close" data-dismiss="alert">x</button>
+                <strong>Failure! </strong>
+                No Record has been Updated.
+            </div>
+        }
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">SurfaceWater Schedule</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list"></ul>
+                </div>
+            </div>
+            <div class="panel-body" id="content">
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-lg-1 control-label">Zone:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="ddlSelectedZone" name="zone">
+                                    <option value="0">Please select</option>
+                                    @foreach (var item in ViewBag.Zone)
+                                    {
+                                        <option value="@item.zoneId">@item.zoneName</option>
+                                    }
+                                </select>
+                            </div>
+                            <label class="col-lg-1 control-label">District:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="districtList" name="district"></select>
+                            </div>
+                            <label class="col-lg-1 control-label">Tehsil:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="blockList" name="tehsil"></select>
+                            </div>
+                            <label class="col-lg-1 control-label">Village:</label>
+                            <div class="col-lg-2 multi-select-full">
+                                <select class="multiselect-select-all-filtering" multiple="multiple" id="villageList" name="village"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-lg-1 control-label">Status:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="ddlStatus" name="status">
+                                    <option value="0">ALL</option>
+                                    <option value="1">Updated</option>
+                                    <option value="2">New</option>
+                                    <option value="3">Change</option>
+                                    <option value="4">Unchange</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-9">
+                                <span class="pull-right">
+                                    <button type="button" class="btn btn-primary" id="btnSearch">Apply <i class="icon-search4"></i></button>
+                                    @{
+                                        if (ViewBag.currentUserId == 1)
+                                        {
+                                            <button type="button" class="btn btn-primary" id="btnPrint">Print <i class="icon-printer2"></i></button>
+                                        }
+                                    }
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="SWData">
+                <thead>
+                    <tr>
+                        <th style="text-align:center"><input type="checkbox" id="toggleAll" class="chkStyle" checked /> Action</th>
+                        <th>SrNo</th>
+                        <th>State Name</th>
+                        <th>State Code</th>
+                        <th>Date Of Census</th>
+                        <th>District Name</th>
+                        <th>District Code</th>
+                        <th>Block Name</th>
+                        <th>Block Code</th>
+                        <th>Village Name</th>
+                        <th>Village Code</th>
+                        <th>1.<br /> SrNo</th>
+                        <th>2. <br /> Scheme Type</th>
+                        <th>3.1 <br />Surface Flow Scheme</th>
+                        <th>3.2<br /> Surface Lift Scheme</th>
+                        <th>4.1 <br />Ownership Name</th>
+                        <th>4.2 <br /> OwnershipCode</th>
+                        <th>5. <br /> Scheme ServeNo</th>
+                        <th>6(a) <br />  Owner Total Land Holding</th>
+                        <th>6(b) <br />owner Social Status</th>
+                        <th>6(c) <br /> Gender</th>
+                        <th>7<br /> Year Of Commissiong</th>
+                        <th>8(a) <br />Cost of Construction</th>
+                        <th>8(b) <br />Cost of Machinery</th>
+                        <th>8(c) <br />Cost of Maintenance</th>
+                        <th>9(a)(i) <br />Source of Finance1</th>
+                        <th>9(a)(ii) <br />Source of Finance2</th>
+                        <th>9(b)(i)<br />Subsidy Amt for Construction</th>
+                        <th>9(b)(ii)<br />Susidy Amt for Machinery</th>
+                        <th>10(a)<br />Current Status of Scheme</th>
+                        <th>10(b) <br />if not in Use</th>
+                        <th>11 <br />Reason For Temp Close</th>
+                        <th>12 <br />Reason For Perm Close</th>
+                        <th>13 <br />Method Water Distribution</th>
+                        <th>15(i) <br />Energy Source1</th>
+                        <th>15(ii)<br />Energy Source2</th>
+                        <th>16<br />Horse Power</th>
+                        <th>Pump Operated Days</th>
+                        <th>Avg. Pump HoursPerDay</th>
+                        <th>17(a)<br />No. Of Pumpdays Kharif Crop</th>
+                        <th>17(b) <br />No. Of Pumpdays Rabi Crop</th>
+                        <th>17(c)<br />No. Of Pumpdays PernnialCrop</th>
+                        <th>17(d)<br />No. Of Pumpdays DayOtherCrop</th>
+                        <th>18(a)<br />Avg. PumpHours Kharif Crop perday</th>
+                        <th>18(b)<br />Avg. PumpHours Rabi Crop perday</th>
+                        <th>18(c)<br />Avg. PumpHours Perennial Crop perday</th>
+                        <th>18(d)<br />Avg. PumpHours OthersCrop perday</th>
+                        <th>20 <br />CCA</th>
+                        <th>19(a)<br />Is Major Medium Scheme</th>
+                        <th>19(b)(i)<br />Name Of Major Medium Scheme</th>
+                        <th>19(b)(ii)<br />Reason For Major Medium Scheme</th>
+                        <th>19(c)<br />is Recharge of GWScheme</th>
+                        <th>21<br /> Ipc Karifcrop Irrigation Hectors</th>
+                        <th>22<br /> Ipc Rabicrop Irrigation Hectors</th>
+                        <th>23<br /> Ipc Perennialcrop Irrigation Hectors</th>
+                        <th>24 <br />Ipc Othercrop IrrigationHectors</th>
+                        <th>25 <br />Ipc Total IrrigationHectors</th>
+                        <th>26 <br /> Ipu Karifcrop IrrigationHectors</th>
+                        <th>27 <br /> Ipu Rabicropcrop IrrigationHectors</th>
+                        <th>28 <br /> Ipu Perennialcrop IrrigationHectors</th>
+                        <th>29 <br /> Ipu OtherIrrigationHectors</th>
+                        <th>30 <br /> Ipu TotalIrrigationHectors</th>
+                        <th>31(i)<br /> Is Scheme is Under Utilised</th>
+                        <th>32(ii)<br /> Reason For UnderUltization</th>
+                        <th>33(a)<br /> Storage Capacity</th>
+                        <th>32<br />No. of Villages in Scheme</th>
+                        <th>33(b) <br />Filled up Storage</th>
+                        <th>33(c) <br />Status of Filling Storage</th>
+                        <th>34(a) RU</th>
+                        <th>34(a)State</th>
+                        <th>34(a)District</th>
+                        <th>34(a)Tehsil_town_block</th>
+                        <th>34(a)Village_ward</th>
+                        <th>34(a)SerialNo. within VillageTown1</th>
+                        <th>34(a)SerialNo. within VillageTown2</th>
+                        <th>34(a)SerialNo. within VillageTown3</th>
+                        <th>34(b)<br />Total Villages in WaterBody</th>
+                        <th>34(c)<br />SrNo. Villages inWaterbody</th>
+                        <th>14(i)<br />Types of Lifting Devices1</th>
+                        <th>14(ii)<br />Types Of Lifting Devices2</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <!-- /state saving -->
+    </div>
+    <!-- /state saving -->
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+    <!-- /content area -->
+</div>
+<!-- /main content -->
+<script type="text/javascript">
+    $(document).ready(function () {
+        var userRole = parseInt(@ViewBag.currentUserId);
+        $("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            $("#blockList").empty();
+            $("#villageList").empty();
+            $('#villageList').multiselect('rebuild');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetDistrict", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+
+                success: function (response) {
+
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            var selected = '';
+                            var disabled = '';
+                            if (userRole == 3 && this['isOwner'] != true && this['isAssign'] != true) {
+                                disabled = 'disabled';
+                            }
+                            if (userRole == 3 && this['isOwner'] == false) {
+                                disabled = 'disabled';
+                            }
+                            //$("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                            $("#districtList").append($("<option " + selected + " " + disabled + "></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#districtList").change(function () {
+            $("#blockList").empty();
+            $("#villageList").empty();
+            $('#villageList').multiselect('rebuild');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetBlocksByDistrictId", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#districtList").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#blockList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $('#villageList').multiselect({
+            includeSelectAllOption: true
+        });
+
+        $("#blockList").change(function () {
+            $("#villageList").empty();
+            $('#villageList').multiselect('rebuild');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetVillageByBlockId", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#blockList").val() },
+                success: function (response) {
+                    if (response.length > 0) {
+                        $.each(response, function () {
+                            $("#villageList").append($("<option></option>").val(this['villageCode']).html(this['villageName']));
+                        });
+                        $('#villageList').multiselect('rebuild');
+                        $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                    }else {
+                        $("#villageList").empty();
+                        $('#villageList').multiselect('rebuild');
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+    });
+</script>

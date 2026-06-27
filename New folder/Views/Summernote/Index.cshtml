@@ -1,0 +1,112 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+    <!-- Theme JS files -->
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/editors/summernote/summernote.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/editor_summernote.js")"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.16.0/jquery.validate.min.js"></script>
+    <!-- /theme JS files -->
+}
+
+
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> Summernote</a></li>
+                <li class="active">Note</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">Summernote</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list"></ul>
+                </div>
+            </div>
+            <div class="panel-body">
+                <form id="summernoteForm" method="post" class="form-horizontal" action="">
+                    <div class="form-group">
+                        <textarea rows="4" cols="50" class="summernote" name="notes" id="notes"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary pull-left" id="btnSubmit">Submit<i class="icon-clippy"></i></button>
+                </form>
+            </div>
+        </div>
+        <!-- /state saving -->
+    </div>
+    <!-- /state saving -->
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+</div>
+<!-- /content area -->
+
+@* JavaScript Start *@
+<script type="text/javascript">
+
+    $('#summernoteForm').on('submit', function (e) {
+
+        var a = $('#notes').val();
+        alert(a.trim());
+        if ($('#notes').summernote('isEmpty')) {
+            alert('contents is empty, fill it!');
+            // cancel submit
+            e.preventDefault();
+        }
+        else {
+            // do action
+        }
+    });
+
+    //$("#btnSubmit").click(function (e) {
+    //    e.preventDefault();
+    //    $("#summernoteValidation").validate({
+    //        rules: {
+    //            "notes": {
+    //                required: true,
+    //            },
+    //        },
+    //        messages: {
+    //            "notes": {
+    //                required: 'Please Enter Any Value In SummerNotes ..!!',
+    //            },
+    //        },
+    //        errorElement: "em",
+    //        errorPlacement: function (error, element) {
+    //            error.addClass("help-block");
+
+    //            if (element.prop("type") === "checkbox") {
+    //                error.insertAfter(element.parent("label"));
+    //            } else {
+    //                error.insertAfter(element);
+    //            }
+    //        },
+    //        highlight: function (element, errorClass, validClass) {
+    //            $(element).parents(".col-md-12").addClass("has-error").removeClass("has-success");
+    //        },
+    //        unhighlight: function (element, errorClass, validClass) {
+    //            $(element).parents(".col-md-12").addClass("has-success").removeClass("has-error");
+    //        },
+    //        submitHandler: function () {
+    //            alert("Submited");
+    //            //$("form").submit();
+    //        }
+    //    });
+    //});
+</script>
+@* JavaScript End *@

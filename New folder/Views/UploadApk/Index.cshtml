@@ -1,0 +1,76 @@
+﻿
+@{
+    ViewBag.Title = "UploadApk";
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/wizards/stepy.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    @*<script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_layouts.js")"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/wizard_stepy.js")"></script>
+}
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> File Upload</a></li>
+                <li class="active">Upload Apk</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- Users content -->
+        @using (Html.BeginForm("upload", "UploadApk", null, FormMethod.Post, new { @class = "form-horizontal form-validate-jquery", enctype = "multipart/form-data" }))
+        {
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Upload APK</h5>
+                    <div class="heading-elements">
+                        <ul class="icons-list"></ul>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label">Choose apk :</label>
+                                    <div class="col-lg-9">
+                                        <input type="file" class="file-styled" name="file">
+                                        <span class="help-block">Accepted formats: apk</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label">@ViewBag.Message</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-6">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label">Latest Version :</label>
+                                    <label class="col-lg-9 control-label"> @ViewBag.Version</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <button type="submit" class="btn btn-primary" tabindex="3"> Submit<i class="icon-arrow-right14 position-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        }
+        <!-- /users content -->
+        <!-- Footer -->
+        <div class="footer text-muted">
+            &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+        </div>
+        <!-- /footer -->
+    </div>
+    <!-- /content area -->
+</div>
+<!-- /main content -->

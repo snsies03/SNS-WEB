@@ -1,0 +1,175 @@
+﻿@{
+    var appSession = (Session["CurrentSession"] as Business.Common.AppSession);
+}
+@using Business.Common;
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>SNS</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Global stylesheets -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+    <link href="@Url.Content("~/Content/assets/css/icons/icomoon/styles.css")" rel="stylesheet" type="text/css">
+    <link href="@Url.Content("~/Content/assets/css/bootstrap.css")" rel="stylesheet" type="text/css">
+    <link href="@Url.Content("~/Content/assets/css/core.css")" rel="stylesheet" type="text/css">
+    <link href="@Url.Content("~/Content/assets/css/components.css")" rel="stylesheet" type="text/css">
+    <link href="@Url.Content("~/Content/assets/css/colors.css")" rel="stylesheet" type="text/css">
+    <!-- /global stylesheets -->
+    <!-- Custom css -->
+    <link href="@Url.Content("~/Content/assets/css/custom.css")" rel="stylesheet" type="text/css" />
+    <!-- /custom css -->
+    <!-- Core JS files -->
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/loaders/pace.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jquery.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/loaders/blockui.min.js")"></script>
+    <!-- /core JS files -->
+</head>
+<body>
+    <!-- Main navbar -->
+    <div class="navbar navbar-inverse navigation_height">
+        <div class="navbar-header">
+            <a class="navbar-brand logo_image" href="#"><img src="~/Content/assets/images/sns.png" alt=""></a>
+            <ul class="nav navbar-nav visible-xs-block">
+                <li><a data-toggle="collapse" data-target="#navbar-mobile"><i class="icon-tree5"></i></a></li>
+                <li><a class="sidebar-mobile-main-toggle"><i class="icon-paragraph-justify3"></i></a></li>
+            </ul>
+        </div>
+        <div class="navbar-collapse collapse height_nav" id="navbar-mobile">
+            <ul class="nav navbar-nav">
+                <li><a class="sidebar-control sidebar-main-toggle hidden-xs"><i class="icon-paragraph-justify3"></i></a></li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown dropdown-user">
+                    <a class="dropdown-toggle" data-toggle="dropdown">
+                        @if (appSession != null)
+                        {
+                            <span>@appSession.name</span><i class="caret"></i>
+                        }
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                        <li><a href="@Url.Action("LogOut", "Login")"><i class="icon-switch2"></i>Logout</a></li>
+                        <li><a href="@Url.Action("changePassword", "Account")"><i class="icon-key"></i>Change Password</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- /main navbar -->
+    <!-- Page container -->
+    <div class="page-container">
+        <!-- Page content -->
+        <div class="page-content">
+            <!-- Main sidebar -->
+            <div class="sidebar sidebar-main">
+                <div class="sidebar-content">
+                    <!-- Main navigation -->
+                    <div class="sidebar-category sidebar-category-visible">
+                        <div class="category-content no-padding">
+                            <ul class="navigation navigation-main navigation-accordion">
+                                @{
+                                    string controller, action;
+                                    string strValue = Request.Url.AbsolutePath.ToString();
+                                    string[] strArray = strValue.Split('/');
+                                    strArray.Reverse();
+                                    controller = strArray[strArray.Length - 2];
+                                    action = strArray.Last();
+
+                                    <li class="@(controller == "VillageSchedule" ? "active" : "")">
+                                        <a href="#"><i class="icon-magazine"></i> <span>VS DATA</span></a>
+                                        <ul>
+                                            <li class="@((controller == "VillageSchedule" && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "VillageSchedule")" id="layout1">Add form</a></li>
+                                        </ul>
+                                        <ul>
+                                            <li class="@((controller == "VillageSchedule" && action == "VSList") ? "active" : "")"><a href="@Url.Action("VSList", "VillageSchedule")" id="layout1">List</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <li class="@(controller == "GroundWater" ? "active" : "")">
+                                        <a href="#"><i class="icon-magazine"></i> <span>GW DATA</span></a>
+                                        <ul>
+                                            <li class="@((controller == "GroundWater" && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "GroundWater")" id="layout1">Add form</a></li>
+                                        </ul>
+                                        <ul>
+                                            <li class="@((controller == "GroundWater" && action == "GWList") ? "active" : "")"><a href="@Url.Action("GWList", "GroundWater")" id="layout1">List</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <li class="@(controller == "SurfaceWater" ? "active" : "")">
+                                        <a href="#"><i class="icon-magazine"></i> <span>SW DATA</span></a>
+                                        <ul>
+                                            <li class="@((controller == "SurfaceWater" && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "SurfaceWater")" id="layout1">Add form</a></li>
+                                        </ul>
+                                        <ul>
+                                            <li class="@((controller == "SurfaceWater" && action == "SWList") ? "active" : "")"><a href="@Url.Action("SWList", "SurfaceWater")" id="layout1">List</a></li>
+                                        </ul>
+                                    </li>
+
+
+                                    <li class="@(controller == "WaterBodiesSchedule" ? "active" : "")">
+                                        <a href="#"><i class="icon-magazine"></i> <span>WBS DATA</span></a>
+                                        <ul>
+                                            <li class="@((controller == "WaterBodiesSchedule" && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "WaterBodiesSchedule")" id="layout1">WBS form</a></li>
+                                        </ul>
+                                        <ul>
+                                            <li class="@((controller == "WaterBodiesSchedule" && action == "WSList") ? "active" : "")"><a href="@Url.Action("WSList", "WaterBodiesSchedule")" id="layout1">List</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="@(controller == "UrbanSchedule" ? "active" : "")">
+                                        <a href="#"><i class="icon-magazine"></i> <span>US DATA</span></a>
+                                        <ul>
+                                            @*<li class="@((controller == "UrbanSchedule" && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "UrbanSchedule")" id="layout1">Add form</a></li>*@
+                                        </ul>
+                                        <ul>
+                                            <li class="@((controller == "UrbanSchedule" && action == "USList") ? "active" : "")"><a href="@Url.Action("USList", "UrbanSchedule")" id="layout1">List</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="@((controller == "Zone" || controller == "District" || controller == "Tehsil" || controller == "Village" || controller == "Town" || controller == "Ward" || controller == "Riverbasin") ? "active" : "")">
+                                        <a href="#"><i class="icon-stack-text"></i> <span>ZONE MANAGEMENT</span></a>
+                                        <ul>
+                                            <li class="@((controller == "Zone" && action == "Index") ? "active" : "")">@Html.ActionLink("ZONES", "Index", "Zone")</li>
+                                            <li class="@((controller == "District" && action == "Index") ? "active" : "")">@Html.ActionLink("DISTRICT", "Index", "District")</li>
+                                            <li class="@((controller == "Tehsil" && action == "Index") ? "active" : "")">@Html.ActionLink("TEHSIL/BLOCK", "Index", "Tehsil")</li>
+                                            <li class="@((controller == "Village" && action == "Index") ? "active" : "")">@Html.ActionLink("VILLAGE", "Index", "Village")</li>
+                                            <li class="@((controller == "Town" && action == "Index") ? "active" : "")">@Html.ActionLink("TOWN", "Index", "Town")</li>
+                                            <li class="@((controller == "Ward" && action == "Index") ? "active" : "")">@Html.ActionLink("WARD", "Index", "Ward")</li>
+                                            <li class="@((controller == "Riverbasin" && action == "Index") ? "active" : "")">@Html.ActionLink("RIVER BASIN", "Index", "Riverbasin")</li>
+                                        </ul>
+                                    </li>
+                                    <li class="@((controller == "Account"  && action == "UserList" || action == "viewUser" || action =="EditUser") ? "active" : "")"><a href="@Url.Action("UserList", "Account")"><i class="icon-vcard"></i><span>USER MANAGEMENT</span></a></li>
+                                    if (appSession.UserTypeId == 1)
+                                    {
+                                        <li class="@((controller == "UserLocation"  && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "UserLocation")"><i class="icon-pin-alt"></i><span>USER TRACK</span></a></li>
+                                        <li class="@((controller == "UploadApk"  && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "UploadApk")"><i class="icon-folder-upload2"></i><span>Upload APK</span></a></li>
+                                    }
+                                    <li class="@((controller == "GenerateSalary"  && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "GenerateSalary")"><i class="icon-stack-text"></i><span>SALARY</span></a></li>
+                                    <li><a href="@Url.Action("Download", "UploadApk")"><i class="icon-box-add"></i><span>DOWNLOAD APP</span></a></li>
+                                    <li class="@((controller == "CheckBlock"  && action == "GetCheckBlock") ? "active" : "")"><a href="@Url.Action("GetCheckBlock", "CheckBlock")"><i class="icon-stack-text"></i><span>BLOCK CHECKING</span></a></li>
+                                    if (appSession.UserTypeId == 1)
+                                    {
+                                        <li class="@((controller == "Progress"  && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "Progress")"><i class="icon-stack-text"></i><span>PROGRESS REPORT</span></a></li>
+                                    }
+                                    if (appSession.UserTypeId == 1)
+                                    {
+                                        <li class="@((controller == "WBProgress"  && action == "Index") ? "active" : "")"><a href="@Url.Action("Index", "WBProgress")"><i class="icon-stack-text"></i><span>WB PROGRESS</span></a></li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- /main navigation -->
+                </div>
+            </div>
+            <!-- /main sidebar -->
+            @RenderBody()
+        </div>
+        <!-- /page content -->
+    </div>
+    <!-- /page container -->
+</body>
+</html>

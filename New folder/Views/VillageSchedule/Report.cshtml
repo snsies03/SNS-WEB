@@ -1,0 +1,3794 @@
+﻿@model List<Business.DataObject.VillageScheduleReportModel>
+
+@{
+    ViewBag.Title = "Report";
+}
+
+
+<!doctype html public "-//w3c//dtd xhtml 1.0 transitional//en" "http://www.w3.org/tr/xhtml1/dtd/xhtml1-transitional.dtd">
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+      xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:x="urn:schemas-microsoft-com:office:excel"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <title>Village Water</title>
+    <meta http-equiv=Content-Type content="text/html; charset=utf-8" />
+    <meta name=ProgId content=Excel.Sheet />
+    <meta name=Generator content="Aspose.Cell " />
+    <link rel=File-List href="b1w4g-fsbvo_files/filelist.xml" />
+    <link rel=Edit-Time-Data href="b1w4g-fsbvo_files/editdata.mso" />
+    <link rel=OLE-Object-Data href="b1w4g-fsbvo_files/oledata.mso" />
+
+    <style>
+        table {
+            mso-displayed-decimal-separator: "\.";
+            mso-displayed-thousand-separator: "\,";
+        }
+
+        /*@@media print {
+            body {
+                transform: scale(0.85);
+            }
+        }*/
+
+        @@page {
+            mso-header-data: "";
+            mso-footer-data: "";
+            /*margin: 0.75in 0.25in 0.75in 0.25in;*/
+            /*mso-header-margin: 0.3in;
+            mso-footer-margin: 0.3in;*/
+            mso-page-orientation: Portrait;
+            mso-horizontal-page-align: center;
+            mso-vertical-page-align: center;
+            margin-top: 0.1in;
+            margin-left: 0.35in;
+            margin-bottom: 0in;
+            margin-right: 0.35in;
+        }
+
+        tr {
+            mso-height-source: auto;
+            mso-ruby-visibility: none;
+        }
+
+        col {
+            mso-width-source: auto;
+            mso-ruby-visibility: none;
+        }
+
+        br {
+            mso-data-placement: same-cell;
+        }
+
+        ruby {
+            ruby-align: left;
+        }
+
+        .style0 {
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border: none;
+            mso-protection: locked visible;
+            mso-style-name: Normal;
+            mso-style-id: 0;
+        }
+
+        .font0 {
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font1 {
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+        }
+
+        .font2 {
+            color: #000000;
+            font-size: 14pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font3 {
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font4 {
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font5 {
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font6 {
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font7 {
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font8 {
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font9 {
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font10 {
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font11 {
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font12 {
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: underline;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font13 {
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        .font14 {
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+        }
+
+        td {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border: none;
+            mso-protection: locked visible;
+            mso-ignore: padding;
+        }
+
+        .style0 {
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+            mso-style-name: "Normal";
+        }
+
+        .style1 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style2 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style3 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style4 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style5 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style6 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style7 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style8 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style9 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style10 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style11 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style12 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style13 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style14 {
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x15 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .style16 {
+            mso-number-format: "0%";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+            mso-style-name: "Percent";
+        }
+
+        .style17 {
+            mso-number-format: "_\(\0022$\0022* \#\,\#\#0\.00_\)\;_\(\0022$\0022* \(\#\,\#\#0\.00\)\;_\(\0022$\0022* \0022-\0022??_\)\;_\(\@@_\)";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+            mso-style-name: "Currency";
+        }
+
+        .style18 {
+            mso-number-format: "_\(\0022$\0022* \#\,\#\#0_\)\;_\(\0022$\0022* \(\#\,\#\#0\)\;_\(\0022$\0022* \0022-\0022_\)\;_\(\@@_\)";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+            mso-style-name: "Currency [0]";
+        }
+
+        .style19 {
+            mso-number-format: "_\(* \#\,\#\#0\.00_\)\;_\(* \(\#\,\#\#0\.00\)\;_\(* \0022-\0022??_\)\;_\(\@@_\)";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+            mso-style-name: "Comma";
+        }
+
+        .style20 {
+            mso-number-format: "_\(* \#\,\#\#0_\)\;_\(* \(\#\,\#\#0\)\;_\(* \0022-\0022_\)\;_\(\@@_\)";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Arial","sans-serif";
+            mso-protection: locked visible;
+            mso-style-name: "Comma [0]";
+        }
+
+        .style21 {
+            mso-number-format: "_\(* \#\,\#\#0\.00_\)\;_\(* \\\(\#\,\#\#0\.00\\\)\;_\(* \0022-\0022??_\)\;_\(\@@_\)";
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+            mso-style-name: "Comma 2";
+        }
+
+        .x22 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 14pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x23 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x24 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x25 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x26 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x27 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x28 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x29 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x30 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x31 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x32 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x33 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x34 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x35 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x36 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x37 {
+            mso-style-parent: style0;
+            mso-number-format: "\@@";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x38 {
+            mso-style-parent: style0;
+            mso-number-format: "\@@";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x39 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x40 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x41 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x42 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x43 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x44 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x45 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x46 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x47 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x48 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x49 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x50 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x51 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x52 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x53 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x54 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x55 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: 1px solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x56 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x57 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x58 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x59 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x60 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x61 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x62 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x63 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x64 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x65 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x66 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x67 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x68 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x69 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x70 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x71 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x72 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x73 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 14pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x74 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 14pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x75 {
+            mso-style-parent: style0;
+            mso-number-format: "\@@";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x76 {
+            mso-style-parent: style0;
+            mso-number-format: "\@@";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: 1px solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x77 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: right;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x78 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: right;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: 1px solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x79 {
+            mso-style-parent: style0;
+            mso-number-format: "\@@";
+            text-align: right;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x80 {
+            mso-style-parent: style0;
+            mso-number-format: "\@@";
+            text-align: right;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: 1px solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x81 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x82 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x83 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x84 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x85 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x86 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: 1px solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x87 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x88 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x89 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x90 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x91 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x92 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x93 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x94 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 10pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x95 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x96 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x97 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x98 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x99 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 12pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x100 {
+            mso-style-parent: style21;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x101 {
+            mso-style-parent: style21;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            word-wrap: break-word;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x102 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x103 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x104 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 15pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x105 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: left;
+            vertical-align: top;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x106 {
+            mso-style-parent: style0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 700;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            mso-protection: locked visible;
+        }
+
+        .x107 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: none;
+            border-bottom: 1px solid windowtext;
+            border-left: 1px solid windowtext;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+
+        .x108 {
+            mso-style-parent: style0;
+            mso-number-format: "\[$-7000447\]0";
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: auto;
+            mso-pattern: auto;
+            color: #000000;
+            font-size: 11pt;
+            font-weight: 400;
+            font-style: normal;
+            font-family: "Calibri","sans-serif";
+            border-top: 1px solid windowtext;
+            border-right: 1px solid windowtext;
+            border-bottom: 1px solid windowtext;
+            border-left: none;
+            mso-diagonal-down: none;
+            mso-diagonal-up: none;
+            mso-protection: locked visible;
+        }
+    </style>
+</head>
+
+
+<body link=blue vlink=purple>
+
+    @{
+        var villageList = Model.Select(x => x.villageName).Distinct();
+
+        foreach (var item in villageList)
+        {
+            var villageRecord = Model.Where(x => x.villageName == item).ToList();
+            var count = villageRecord.Count;
+            for (var i = 0; i < count; i += 1)
+            {
+    <table border=0 cellpadding=0 cellspacing=0 width=757 style='border-collapse:collapse;table-layout:fixed;width:567pt;page-break-before:always;'>
+        <col class=x63 width=33 style='mso-width-source:userset;width:24.75pt' />
+        <col width=39 style='mso-width-source:userset;width:29.25pt' />
+        <col width=33 span=6 style='mso-width-source:userset;width:24.75pt' />
+        <col width=42 style='mso-width-source:userset;width:31.5pt' />
+        <col width=29 style='mso-width-source:userset;width:21.75pt' />
+        <col width=32 style='mso-width-source:userset;width:24pt' />
+        <col width=51 style='mso-width-source:userset;width:38.25pt' />
+        <col width=32 style='mso-width-source:userset;width:24pt' />
+        <col width=36 style='mso-width-source:userset;width:27pt' />
+        <col width=34 style='mso-width-source:userset;width:25.5pt' />
+        <col width=33 span=7 style='mso-width-source:userset;width:24.75pt' />
+        <tr height=33 style='mso-height-source:userset;height:22.75pt' id='r0'>
+            <td colspan=22 height=33 class=x73 width=757 style='height:22.75pt;'><a name="PRINT_AREA"><span style='font-size:14pt;color:#000000;font-weight:700;text-decoration:none;text-line-through:none;font-family:"Calibri";'>નાની સિંચાઈ યોજનાની છઠ્ઠી ગણતરી </span></a></td>
+        </tr>
+        <tr height=33 style='mso-height-source:userset;height:22.75pt' id='r1'>
+            <td colspan=22 height=32 class=x74 style='border-bottom:1px solid windowtext;height:22pt;'><font class="font2"><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>ગામ ની યાદી<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></font><font class="font4">સંદર્ભ<span style='mso-spacerun:yes'>&nbsp; </span>વર્ષ:- ૨૦૧૭-૨૦૧૮</font></td>
+        </tr>
+        <tr height=39 class=x32 style='mso-height-source:userset;height:29.25pt' id='r2'>
+            <td height=38 class=x29 style='height:28.5pt;'>I<span style='mso-spacerun:yes;white-space:nowrap;'>&nbsp; </span></td>
+            <td colspan=11 class=x24 style='mso-ignore:colspan;'> ઓળખ ની વિગત<span style='mso-spacerun:yes'>&nbsp; </span>:-(સ્ટાન્ડર્ડ<span style='mso-spacerun:yes'>&nbsp;&nbsp; </span>કોડનો જ ઉપયોગ કરવો )</td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x23></td>
+        </tr>
+        <tr height=34 class=x23 style='mso-height-source:userset;height:22.5pt' id='r3'>
+            <td colspan=2 height=34 class=x97 style='height:22.5pt;'>(અ) રાજ્ય:</td>
+            <td colspan=3 class=x98 style='border-bottom:1px solid windowtext;'>GUJARAT</td>
+            <td colspan=2 class=x75 style='border-right:1px solid windowtext;'>કોડ :-</td>
+            <td class=x69>@Model.Select(X => X.stateCode[0]).FirstOrDefault()</td>
+            <td class=x69>@Model.Select(X => X.stateCode[1]).FirstOrDefault()</td>
+            <td class=x64></td>
+            <td colspan=2 class=x99>(બ) જિલ્લો: </td>
+            <td colspan=5 class=x81 style='border-bottom:1px solid windowtext;'>@villageRecord.Select(X => X.districtName).FirstOrDefault()</td>
+            <td colspan=2 class=x77 style='border-right:1px solid windowtext;'><span style='float:right'>કોડ :-</span></td>
+            <td class=x69>@villageRecord.Select(X => X.districtCode[0]).FirstOrDefault()</td>
+            <td class=x69>@villageRecord.Select(X => X.districtCode[1]).FirstOrDefault()</td>
+            <td class=x65>@villageRecord.Select(X => X.districtCode[2]).FirstOrDefault()</td>
+        </tr>
+        <tr height=7 style='mso-height-source:userset;height:5.25pt' id='r4'>
+            <td height=7 class=x24 style='height:5.25pt;'></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+        </tr>
+        <tr height=39 style='mso-height-source:userset;height:27.25pt' id='r5'>
+            <td colspan=4 height=39 class=x24 style='mso-ignore:colspan;height:27.25pt;'>(ક) બ્લોક / તાલુકો :-</td>
+            <td colspan=9 class=x82 style='border-bottom:1px solid windowtext;'>@villageRecord.Select(X => X.blockName).FirstOrDefault()</td>
+            <td class=x37></td>
+            <td colspan=2 class=x79 style='border-right:1px solid windowtext;'><span style='float:right'> કોડ:</span></td>
+            <td class=x69>@villageRecord.Select(X => X.blockCode[0]).FirstOrDefault()</td>
+            <td class=x69>@villageRecord.Select(X => X.blockCode[1]).FirstOrDefault()</td>
+            <td class=x69>@villageRecord.Select(X => X.blockCode[2]).FirstOrDefault()</td>
+            <td class=x69>@villageRecord.Select(X => X.blockCode[3]).FirstOrDefault()</td>
+            <td class=x65>@villageRecord.Select(X => X.blockCode[4]).FirstOrDefault()</td>
+            <td class=x65>@villageRecord.Select(X => X.blockCode[5]).FirstOrDefault()</td>
+        </tr>
+        <tr height=7 style='mso-height-source:userset;height:5.25pt' id='r6'>
+            <td height=7 class=x24 style='height:5.25pt;'></td>
+            <td class=x23></td>
+            <td class=x23></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x38></td>
+            <td class=x39></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x32></td>
+            <td class=x32></td>
+        </tr>
+        <tr height=32 style='mso-height-source:userset;height:21pt' id='r7'>
+            <td colspan=3 height=32 class=x72 style='height:21pt;'>(ક) ગામ :</td>
+            <td colspan=8 class=x104 style='border-bottom:1px solid windowtext;'>@villageRecord.Select(x => x.villageName).FirstOrDefault()</td>
+            <td colspan=2 class=x77 style='border-right:1px solid windowtext;'><span style='float:right'>કોડ :</span></td>
+            <td class=x65> @villageRecord.Select(x => x.villageCode[0]).FirstOrDefault()</td>
+            <td class=x65> @villageRecord.Select(x => x.villageCode[1]).FirstOrDefault()</td>
+            <td class=x69> @villageRecord.Select(x => x.villageCode[2]).FirstOrDefault()</td>
+            <td class=x69> @villageRecord.Select(x => x.villageCode[3]).FirstOrDefault()</td>
+            <td class=x69> @villageRecord.Select(x => x.villageCode[4]).FirstOrDefault()</td>
+            <td class=x69> @villageRecord.Select(x => x.villageCode[5]).FirstOrDefault()</td>
+            <td class=x40></td>
+            <td class=x24></td>
+            <td class=x24></td>
+        </tr>
+        <tr height=7 style='mso-height-source:userset;height:5.25pt' id='r8'>
+            <td height=7 class=x31 style='height:5.25pt;'></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x39></td>
+            <td class=x39></td>
+            <td class=x32></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+        </tr>
+        <tr height=32 style='mso-height-source:userset;height:21pt' id='r9'>
+            <td height=32 class=x32 style='height:21pt;'></td>
+            <td colspan=7 class=x24 style='mso-ignore:colspan;'>ગણતરી ની તારીખ:- ( દિદિ/મમ/વવ ) </td>
+            <td class=x23></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x69></td>
+            <td class=x69></td>
+            <td class=x70>/</td>
+            <td class=x70></td>
+            <td class=x70></td>
+            <td class=x70>/</td>
+            <td class=x71></td>
+            <td class=x65></td>
+        </tr>
+        <tr height=28 class=x23 style='mso-height-source:userset;height:18pt' id='r10'>
+            <td height=28 class=x23 style='height:18pt;'></td>
+            <td colspan=13 class=x24 style='mso-ignore:colspan;'>ગામવાર<span style='mso-spacerun:yes'>&nbsp; </span>દરેક ભૂમિગત જળ યોજનાઓને સળંગ ક્રમાંક આપી લિસ્ટ બનાવવું</td>
+            <td class=x24></td>
+            <td class=x24></td>
+            <td class=x28></td>
+            <td class=x28></td>
+            <td class=x28></td>
+            <td class=x28></td>
+            <td class=x44></td>
+            <td class=x23></td>
+        </tr>
+        <tr height=24 style='mso-height-source:userset;height:15pt' id='r11'>
+            <td height=24 class=x27 style='height:15pt;'>II</td>
+            <td colspan=3 class=x45 style='mso-ignore:colspan;'>વિશિષ્ટ માહિતી:- </td>
+            <td class=x32></td>
+            <td class=x32></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr height=24 class=x30 style='mso-height-source:userset;height:15pt' id='r12'>
+            <td height=24 class=x46 style='height:15pt;'>(૧)</td>
+            <td class=x30><span style='mso-spacerun:yes'>&nbsp; </span>શું<span style='mso-spacerun:yes'>&nbsp; </span>ગામ ટ્રાયબલ / નોન ટ્રાયબલ છ<span style='display:none'>ે ?</span></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30>ટ્રાયબલ - ૧,<span style='mso-spacerun:yes'>&nbsp;&nbsp; </span>નોન ટ્રાયબલ - ૨ </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=2 class=x47 style='mso-ignore:colspan;'>કોડ :- </td>
+            <td class=x65>@Model.Select(X => X.isTribal).FirstOrDefault()</td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=8 class=x30 style='mso-height-source:userset;height:6pt' id='r13'>
+            <td height=8 class=x49 style='height:6pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=28 class=x30 style='mso-height-source:userset;height:19pt' id='r14'>
+            <td height=28 class=x46 style='height:19pt;'>(૨)</td>
+            <td class=x30>(અ) શું<span style='mso-spacerun:yes'>&nbsp; </span>આ ગામ મોટી કે<span style='mso-spacerun:yes'>&nbsp; </span>મધ્યમ યોજનાથી આવરી લેવાયેલ<span style='mso-spacerun:yes'>&nbsp; </span>છે ? </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30>હા - ૧, ના - ૨ </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=2 class=x47 style='mso-ignore:colspan;'>કોડ :- </td>
+            <td class=x65>@Model.Select(X => X.schemeTpye).FirstOrDefault()</td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=32 class=x30 style='mso-height-source:userset;height:21pt' id='r15'>
+            <td height=32 class=x50 style='height:21pt;'></td>
+            <td class=x51>(બ)<span style='mso-spacerun:yes'>&nbsp; </span>જો હા તો મોટી / મધ્યમ યોજનાનું નામ :- </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=11 class=x103 style='border-bottom:1px solid windowtext;'>@Model.Select(X => X.schemeName).FirstOrDefault()</td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=34 class=x30 style='mso-height-source:userset;height:22.5pt' id='r16'>
+            <td colspan=16 height=34 class=x26 style='mso-ignore:colspan;height:22.5pt;'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>(નોંધ :- અનુ.નં. ૩ થી ૭ ની માહિતી આ પત્રક માં<span style='mso-spacerun:yes'>&nbsp; </span>ગામના રેકર્ડ અનુસાર આપવી. )</td>
+            <td class=x26></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r17'>
+            <td height=25 class=x46 style='height:15.75pt;'>(૩)</td>
+            <td class=x30>ભૌગોલીક વિસ્તાર </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=3 class=x85 style='border-right:1px solid windowtext;'>(પૂર્ણ સંખ્યામાં)</td>
+            @if (villageRecord.Count > i + 0)
+            {
+                string geographicalAra = villageRecord[i + 0].geographicalArea.ToString();
+                string[] geographicalAraArray = new string[geographicalAra.Length];
+                for (int i1 = 0; i1 < geographicalAraArray.Length; i1++)
+                {
+                    string val = geographicalAra.Substring(i1, 1);
+                    geographicalAraArray[i1] = val.ToString();
+                }
+                Array.Reverse(geographicalAraArray);
+
+
+                <td class=x65>@(geographicalAraArray.Length > 4 ? geographicalAraArray[4] : " ")</td>
+                <td class=x65>@(geographicalAraArray.Length > 3 ? geographicalAraArray[3] : " ")</td>
+                <td class=x66>@(geographicalAraArray.Length > 2 ? geographicalAraArray[2] : " ")</td>
+                <td class=x65>@(geographicalAraArray.Length > 1 ? geographicalAraArray[1] : " ")</td>
+                <td class=x65>@(geographicalAraArray.Length > 0 ? geographicalAraArray[0] : " ")</td>
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r18'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r19'>
+            <td height=25 class=x46 style='height:15.75pt;'>(૪)</td>
+            <td class=x30>ખેડાણલાયક વિસ્તાર </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=3 class=x85 style='border-right:1px solid windowtext;'>(પૂર્ણ સંખ્યામાં)</td>
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string cultivableArea = villageRecord[i + 0].cultivableArea.ToString();
+                string[] cultivableAreaArray = new string[cultivableArea.Length];
+                for (int i1 = 0; i1 < cultivableAreaArray.Length; i1++)
+                {
+                    string val = cultivableArea.Substring(i1, 1);
+                    cultivableAreaArray[i1] = val.ToString();
+                }
+                Array.Reverse(cultivableAreaArray);
+
+                <td class=x65>@(cultivableAreaArray.Length > 4 ? cultivableAreaArray[4] : " ")</td>
+                <td class=x65>@(cultivableAreaArray.Length > 3 ? cultivableAreaArray[3] : " ")</td>
+                <td class=x66>@(cultivableAreaArray.Length > 2 ? cultivableAreaArray[2] : " ")</td>
+                <td class=x65>@(cultivableAreaArray.Length > 1 ? cultivableAreaArray[1] : " ")</td>
+                <td class=x65>@(cultivableAreaArray.Length > 0 ? cultivableAreaArray[0] : " ")</td>
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r20'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r21'>
+            <td height=25 class=x46 style='height:15.75pt;'>(૫)</td>
+            <td class=x30>વાવેતરનો ચોખ્ખો<span style='mso-spacerun:yes'>&nbsp; </span>વિસ્તાર </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=3 class=x85 style='border-right:1px solid windowtext;'>(પૂર્ણ સંખ્યામાં)</td>
+            @if (villageRecord.Count > i + 0)
+            {
+                string netSownArea = villageRecord[i + 0].netSownArea.ToString();
+                string[] netSownAreaArray = new string[netSownArea.Length];
+                for (int i1 = 0; i1 < netSownAreaArray.Length; i1++)
+                {
+                    string val = netSownArea.Substring(i1, 1);
+                    netSownAreaArray[i1] = val.ToString();
+                }
+                Array.Reverse(netSownAreaArray);
+                <td class=x65>@(netSownAreaArray.Length > 4 ? netSownAreaArray[4] : " ")</td>
+                <td class=x65>@(netSownAreaArray.Length > 3 ? netSownAreaArray[3] : " ")</td>
+                <td class=x66>@(netSownAreaArray.Length > 2 ? netSownAreaArray[2] : " ")</td>
+                <td class=x65>@(netSownAreaArray.Length > 1 ? netSownAreaArray[1] : " ")</td>
+                <td class=x65>@(netSownAreaArray.Length > 0 ? netSownAreaArray[0] : " ")</td>
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+            <td colspan=2 class=x83>હેક્ટર </td>
+
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r22'>
+            <td height=25 class=x46 style='height:15.75pt;'>(૬)</td>
+            <td class=x30>કૂલ પિયત વિસ્તાર<span style='mso-spacerun:yes'>&nbsp; </span>( બધાં સ્ત્રોત માંથી )</td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=3 class=x85> (પૂર્ણ સંખ્યામાં)</td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x53></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r23'>
+            <td height=25 class=x49 style='height:15.75pt;'></td>
+            <td class=x54>(i)</td>
+            <td class=x30></td>
+            <td class=x30>ચોમાસુ ઋતુ દરમ્યાન </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            @if (villageRecord.Count > i + 0)
+            {
+                string kharif = villageRecord[i + 0].kharif.ToString();
+                string[] kharifArray = new string[kharif.Length];
+                for (int i1 = 0; i1 < kharifArray.Length; i1++)
+                {
+                    string val = kharif.Substring(i1, 1);
+                    kharifArray[i1] = val.ToString();
+                }
+                Array.Reverse(kharifArray);
+                <td class=x65>@(kharifArray.Length > 4 ? kharifArray[4] : " ")</td>
+                <td class=x65>@(kharifArray.Length > 3 ? kharifArray[3] : " ")</td>
+                <td class=x66>@(kharifArray.Length > 2 ? kharifArray[2] : " ")</td>
+                <td class=x65>@(kharifArray.Length > 1 ? kharifArray[1] : " ")</td>
+                <td class=x65>@(kharifArray.Length > 0 ? kharifArray[0] : " ")</td>
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r24'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r25'>
+            <td height=25 class=x49 style='height:15.75pt;'></td>
+            <td class=x54>(ii)</td>
+            <td class=x30></td>
+            <td class=x30>શિયાળુ ઋતુ દરમ્યાન </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            @if (villageRecord.Count > i + 0)
+            {
+                string rabi = villageRecord[i + 0].rabi.ToString();
+                string[] rabiArray = new string[rabi.Length];
+                for (int i1 = 0; i1 < rabiArray.Length; i1++)
+                {
+                    string val = rabi.Substring(i1, 1);
+                    rabiArray[i1] = val.ToString();
+                }
+                Array.Reverse(rabiArray);
+                <td class=x65>@(rabiArray.Length > 4 ? rabiArray[4] : " ")</td>
+                <td class=x65>@(rabiArray.Length > 3 ? rabiArray[3] : " ")</td>
+                <td class=x66>@(rabiArray.Length > 2 ? rabiArray[2] : " ")</td>
+                <td class=x65>@(rabiArray.Length > 1 ? rabiArray[1] : " ")</td>
+                <td class=x65>@(rabiArray.Length > 0 ? rabiArray[0] : " ")</td>
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r26'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r27'>
+            <td height=25 class=x49 style='height:15.75pt;'></td>
+            <td class=x54>(iii)</td>
+            <td class=x30></td>
+            <td class=x30>બારમાસી પાક<span style='mso-spacerun:yes'>&nbsp; </span>માટે </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            @if (villageRecord.Count > i + 0)
+            {
+                string perennial = villageRecord[i + 0].perennial.ToString();
+                string[] perennialArray = new string[perennial.Length];
+                for (int i1 = 0; i1 < perennialArray.Length; i1++)
+                {
+                    string val = perennial.Substring(i1, 1);
+                    perennialArray[i1] = val.ToString();
+                }
+                Array.Reverse(perennialArray);
+                <td class=x65>@(perennialArray.Length > 4 ? perennialArray[4] : " ")</td>
+                <td class=x65>@(perennialArray.Length > 3 ? perennialArray[3] : " ")</td>
+                <td class=x66>@(perennialArray.Length > 2 ? perennialArray[2] : " ")</td>
+                <td class=x65>@(perennialArray.Length > 1 ? perennialArray[1] : " ")</td>
+                <td class=x65>@(perennialArray.Length > 0 ? perennialArray[0] : " ")</td>
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r28'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r29'>
+            <td height=25 class=x49 style='height:15.75pt;'></td>
+            <td class=x54>(iv)</td>
+            <td class=x30></td>
+            <td class=x30>અન્ય / ઉનાળુ ઋતુ દરમ્યાન<span style='mso-spacerun:yes;white-space:nowrap;'>&nbsp; </span></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string otherCrop = villageRecord[i + 0].otherCrop.ToString();
+                string[] otherCropArray = new string[otherCrop.Length];
+                for (int i1 = 0; i1 < otherCropArray.Length; i1++)
+                {
+                    string val = otherCrop.Substring(i1, 1);
+                    otherCropArray[i1] = val.ToString();
+                }
+                Array.Reverse(otherCropArray);
+                <td class=x65>@(otherCropArray.Length > 4 ? otherCropArray[4] : " ")</td>
+                <td class=x65>@(otherCropArray.Length > 3 ? otherCropArray[3] : " ")</td>
+                <td class=x66>@(otherCropArray.Length > 2 ? otherCropArray[2] : " ")</td>
+                <td class=x65>@(otherCropArray.Length > 1 ? otherCropArray[1] : " ")</td>
+                <td class=x65>@(otherCropArray.Length > 0 ? otherCropArray[0] : " ")</td>
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r30'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r31'>
+            <td height=25 class=x46 style='height:15.75pt;'></td>
+            <td class=x48> (v)</td>
+            <td class=x30>એકંદરે કૂલ પિયત વિસ્તાર (૬(i)+(ii)+(iii)+(iv)</td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string grossAreaIrrigated = villageRecord[i + 0].grossAreaIrrigated.ToString();
+                string[] grossAreaIrrigatedArray = new string[grossAreaIrrigated.Length];
+                for (int i1 = 0; i1 < grossAreaIrrigatedArray.Length; i1++)
+                {
+                    string val = grossAreaIrrigated.Substring(i1, 1);
+                    grossAreaIrrigatedArray[i1] = val.ToString();
+                }
+                Array.Reverse(grossAreaIrrigatedArray);
+                <td class=x65>@(grossAreaIrrigatedArray.Length > 4 ? grossAreaIrrigatedArray[4] : " ")</td>
+                <td class=x65>@(grossAreaIrrigatedArray.Length > 3 ? grossAreaIrrigatedArray[3] : " ")</td>
+                <td class=x66>@(grossAreaIrrigatedArray.Length > 2 ? grossAreaIrrigatedArray[2] : " ")</td>
+                <td class=x65>@(grossAreaIrrigatedArray.Length > 1 ? grossAreaIrrigatedArray[1] : " ")</td>
+                <td class=x65>@(grossAreaIrrigatedArray.Length > 0 ? grossAreaIrrigatedArray[0] : " ")</td>
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r32'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=30 class=x30 style='mso-height-source:userset;height:19.5pt' id='r33'>
+            <td height=30 class=x46 style='height:19.5pt;'>(૭)</td>
+            <td class=x30>ચોખ્ખો પિયત વિસ્તાર - ( બધાં સ્ત્રોત માં થી )</td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=3 class=x102>(પૂર્ણ સંખ્યા માં)</td>
+            <td class=x30></td>
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string netAreaIrrigated = villageRecord[i + 0].netAreaIrrigated.ToString();
+                string[] netAreaIrrigatedArray = new string[netAreaIrrigated.Length];
+                for (int i1 = 0; i1 < netAreaIrrigatedArray.Length; i1++)
+                {
+                    string val = netAreaIrrigated.Substring(i1, 1);
+                    netAreaIrrigatedArray[i1] = val.ToString();
+                }
+                Array.Reverse(netAreaIrrigatedArray);
+                <td class=x65>@(netAreaIrrigatedArray.Length > 4 ? netAreaIrrigatedArray[4] : " ")</td>
+                <td class=x65>@(netAreaIrrigatedArray.Length > 3 ? netAreaIrrigatedArray[3] : " ")</td>
+                <td class=x66>@(netAreaIrrigatedArray.Length > 2 ? netAreaIrrigatedArray[2] : " ")</td>
+                <td class=x65>@(netAreaIrrigatedArray.Length > 1 ? netAreaIrrigatedArray[1] : " ")</td>
+                <td class=x65>@(netAreaIrrigatedArray.Length > 0 ? netAreaIrrigatedArray[0] : " ")</td>
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x66></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+
+            <td colspan=2 class=x83>હેક્ટર </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r34'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r35'>
+            <td height=25 class=x46 style='height:15.75pt;'>(૮)</td>
+            <td class=x30>ભૂગર્ભ જળની સરેરાશ સપાટી (મીટરમાં) </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30>(i) ચોમાસા પહેલાં </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x55></td>
+
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string avgGroundWaterLevelPreMonsoon = villageRecord[i + 0].avgGroundWaterLevelPreMonsoon.ToString();
+                string[] avgGroundWaterLevelPreMonsoonArray = new string[avgGroundWaterLevelPreMonsoon.Length];
+                for (int i1 = 0; i1 < avgGroundWaterLevelPreMonsoonArray.Length; i1++)
+                {
+                    string val = avgGroundWaterLevelPreMonsoon.Substring(i1, 1);
+                    avgGroundWaterLevelPreMonsoonArray[i1] = val.ToString();
+                }
+                Array.Reverse(avgGroundWaterLevelPreMonsoonArray);
+
+                <td class=x67>@(avgGroundWaterLevelPreMonsoonArray.Length > 2 ? avgGroundWaterLevelPreMonsoonArray[2] : " ")</td>
+                <td class=x65>@(avgGroundWaterLevelPreMonsoonArray.Length > 1 ? avgGroundWaterLevelPreMonsoonArray[1] : " ")</td>
+                <td class=x65>@(avgGroundWaterLevelPreMonsoonArray.Length > 0 ? avgGroundWaterLevelPreMonsoonArray[0] : " ")</td>
+
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x67></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+            <td class=x56>મીટર</td>
+            <td class=x30></td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r36'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:18.75pt' id='r37'>
+            <td height=25 class=x46 style='height:18.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30>(ii) ચોમાસા પછી </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x55></td>
+
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string avgGroundWaterLevelPostMonsoon = villageRecord[i + 0].avgGroundWaterLevelPostMonsoon.ToString();
+                string[] avgGroundWaterLevelPostMonsoonArray = new string[avgGroundWaterLevelPostMonsoon.Length];
+                for (int i1 = 0; i1 < avgGroundWaterLevelPostMonsoonArray.Length; i1++)
+                {
+                    string val = avgGroundWaterLevelPostMonsoon.Substring(i1, 1);
+                    avgGroundWaterLevelPostMonsoonArray[i1] = val.ToString();
+                }
+                Array.Reverse(avgGroundWaterLevelPostMonsoonArray);
+
+                <td class=x67>@(avgGroundWaterLevelPostMonsoonArray.Length > 2 ? avgGroundWaterLevelPostMonsoonArray[2] : " ")</td>
+                <td class=x65>@(avgGroundWaterLevelPostMonsoonArray.Length > 1 ? avgGroundWaterLevelPostMonsoonArray[1] : " ")</td>
+                <td class=x65>@(avgGroundWaterLevelPostMonsoonArray.Length > 0 ? avgGroundWaterLevelPostMonsoonArray[0] : " ")</td>
+
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x67></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }
+
+            <td class=x56>મીટર</td>
+            <td class=x30></td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r38'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r39'>
+            <td height=25 class=x46 style='height:15.75pt;'>(૯)</td>
+            <td class=x30>શું ગામમાં પાણી વપરાશકાર મંડળ (WUA) હયાત<span style='mso-spacerun:yes;white-space:nowrap;'>&nbsp; </span><span style='display:none'>છે. ? </span></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30>હા - ૧ , ના - ૨ , ખબર નથી - ૩</td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47>કોડ :- </td>
+            <td class=x30></td>
+            <td class=x65>@Model.Select(X => X.WUA).FirstOrDefault()</td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=33 class=x30 style='mso-height-source:userset;height:21.75pt' id='r40'>
+            <td height=33 class=x46 style='height:21.75pt;'>(૧૦)</td>
+            <td colspan=13 class=x30 style='mso-ignore:colspan;'>ગામની વોટર બોડી<span style='mso-spacerun:yes'>&nbsp; </span>યાદી પ્રમાણે<span style='mso-spacerun:yes'>&nbsp; </span>વોટરબોડી ની કુલ<span style='mso-spacerun:yes'>&nbsp; </span>સંખ્યાનો સારાંશ </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=67 class=x30 style='mso-height-source:userset;height:40.25pt' id='r41'>
+            <td height=67 class=x46 style='height:40.25pt;'></td>
+            <td colspan=2 class=x90 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>તલાવડી<span style='mso-spacerun:yes'>&nbsp; </span>(Pond) </td>
+            <td colspan=2 class=x90 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>તળાવ (Tank) </td>
+            <td colspan=2 class=x90 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>સરોવર<span style='mso-spacerun:yes'>&nbsp; </span>(Lake) </td>
+            <td colspan=2 class=x92 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>જળાશય (Reservoir) </td>
+            <td colspan=3 class=x94 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>જળસંચય યોજના/ અનુશ્રવણ તળાવ/ ચેક ડેમ </td>
+            <td colspan=2 class=x95 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>અન્ય</td>
+            <td colspan=3 class=x95 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>કુલ કોલમ (૧) થી (૬)</td>
+            <td class=x57></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=34 class=x30 style='mso-height-source:userset;height:22.5pt' id='r42'>
+            <td height=34 class=x46 style='height:22.5pt;'></td>
+            <td colspan=2 class=x107 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>(૧)</td>
+            <td colspan=2 class=x87 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>(૨) </td>
+            <td colspan=2 class=x87 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>(૩) </td>
+            <td colspan=2 class=x87 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>(૪) </td>
+            <td colspan=3 class=x89 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>(૫) </td>
+            <td colspan=2 class=x100 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>(૬)</td>
+            <td colspan=3 class=x89 style='border-right:1px solid windowtext;border-bottom:1px solid windowtext;'>(૭) </td>
+            <td class=x57></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=30 class=x30 style='mso-height-source:userset;height:19.5pt' id='r43'>
+            <td height=30 class=x46 style='height:19.5pt;'></td>
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string pond = villageRecord[i + 0].pond.ToString();
+                string[] pondArray = new string[pond.Length];
+                for (int i1 = 0; i1 < pond.Length; i1++)
+                {
+                    string val = pond.Substring(i1, 1);
+                    pondArray[i1] = val.ToString();
+                }
+                Array.Reverse(pondArray);
+
+                <td class=x68>@(pondArray.Length > 1 ? pondArray[1] : " ")</td>
+                <td class=x68>@(pondArray.Length > 0 ? pondArray[0] : " ")</td>
+
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x68></td>
+                <td class=x68></td>
+            }
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string tank = villageRecord[i + 0].tank.ToString();
+                string[] tankArray = new string[tank.Length];
+                for (int i1 = 0; i1 < tank.Length; i1++)
+                {
+                    string val = tank.Substring(i1, 1);
+                    tankArray[i1] = val.ToString();
+                }
+                Array.Reverse(tankArray);
+
+                <td class=x68>@(tankArray.Length > 1 ? tankArray[1] : " ")</td>
+                <td class=x68>@(tankArray.Length > 0 ? tankArray[0] : " ")</td>
+
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x68></td>
+                <td class=x68></td>
+            }
+
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string lake = villageRecord[i + 0].lake.ToString();
+                string[] lakeArray = new string[lake.Length];
+                for (int i1 = 0; i1 < lake.Length; i1++)
+                {
+                    string val = lake.Substring(i1, 1);
+                    lakeArray[i1] = val.ToString();
+                }
+                Array.Reverse(lakeArray);
+
+                <td class=x68>@(lakeArray.Length > 1 ? lakeArray[1] : " ")</td>
+                <td class=x68>@(lakeArray.Length > 0 ? lakeArray[0] : " ")</td>
+
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x68></td>
+                <td class=x68></td>
+            }
+
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string reservoir = villageRecord[i + 0].reservoir.ToString();
+                string[] reservoirArray = new string[reservoir.Length];
+                for (int i1 = 0; i1 < reservoir.Length; i1++)
+                {
+                    string val = reservoir.Substring(i1, 1);
+                    reservoirArray[i1] = val.ToString();
+                }
+                Array.Reverse(reservoirArray);
+
+                <td class=x68>@(reservoirArray.Length > 1 ? reservoirArray[1] : " ")</td>
+                <td class=x68>@(reservoirArray.Length > 0 ? reservoirArray[0] : " ")</td>
+
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x68></td>
+                <td class=x68></td>
+            }
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string checkDam = villageRecord[i + 0].checkDam.ToString();
+                string[] checkDamArray = new string[checkDam.Length];
+                for (int i1 = 0; i1 < checkDam.Length; i1++)
+                {
+                    string val = checkDam.Substring(i1, 1);
+                    checkDamArray[i1] = val.ToString();
+                }
+                Array.Reverse(checkDamArray);
+
+                <td class=x68>@(checkDamArray.Length > 2 ? checkDamArray[2] : " ")</td>
+                <td class=x68>@(checkDamArray.Length > 1 ? checkDamArray[1] : " ")</td>
+                <td class=x68>@(checkDamArray.Length > 0 ? checkDamArray[0] : " ")</td>
+
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x68></td>
+                <td class=x68></td>
+                <td class=x68></td>
+            }
+
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string otherWaterBody = villageRecord[i + 0].otherWaterBody.ToString();
+                string[] otherWaterBodyArray = new string[otherWaterBody.Length];
+                for (int i1 = 0; i1 < otherWaterBody.Length; i1++)
+                {
+                    string val = otherWaterBody.Substring(i1, 1);
+                    otherWaterBodyArray[i1] = val.ToString();
+                }
+                Array.Reverse(otherWaterBodyArray);
+
+                <td class=x68>@(otherWaterBodyArray.Length > 1 ? otherWaterBodyArray[1] : " ")</td>
+                <td class=x68>@(otherWaterBodyArray.Length > 0 ? otherWaterBodyArray[0] : " ")</td>
+
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x68></td>
+                <td class=x68></td>
+            }
+
+
+
+            @if (villageRecord.Count > i + 0)
+            {
+                string total = villageRecord[i + 0].total.ToString();
+                string[] totalArray = new string[total.Length];
+                for (int i1 = 0; i1 < total.Length; i1++)
+                {
+                    string val = total.Substring(i1, 1);
+                    totalArray[i1] = val.ToString();
+                }
+                Array.Reverse(totalArray);
+
+                <td class=x68>@(totalArray.Length > 2 ? totalArray[2] : " ")</td>
+                <td class=x68>@(totalArray.Length > 1 ? totalArray[1] : " ")</td>
+                <td class=x68>@(totalArray.Length > 0 ? totalArray[0] : " ")</td>
+
+            }
+
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x68></td>
+                <td class=x68></td>
+                <td class=x68></td>
+            }
+
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=27 class=x30 style='mso-height-source:userset;height:20.25pt' id='r44'>
+            <td height=27 class=x46 style='height:20.25pt;'>(૧૧)</td>
+            <td colspan=13 class=x47 style='mso-ignore:colspan;'>બધી યોજનાકીય યાદી મુજબની ગામમાં આવેલ<span style='mso-spacerun:yes'>&nbsp; </span>સિંચાઈ યોજનાઓ નો સારાંશ </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r45'>
+            <td height=25 class=x49 style='height:15.75pt;'></td>
+            <td class=x30></td>
+            <td class=x56>(i) ભૂગર્ભ જળ યોજનાઓ </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+
+            @*@if (villageRecord.Count > i + 0)
+            {
+                string GroundWaterSchemes = villageRecord[i + 0].GroundWaterSchemes.ToString();
+                string[] GroundWaterSchemesArray = new string[GroundWaterSchemes.Length];
+                for (int i1 = 0; i1 < GroundWaterSchemesArray.Length; i1++)
+                {
+                    string val = GroundWaterSchemes.Substring(i1, 1);
+                    GroundWaterSchemesArray[i1] = val.ToString();
+                }
+                Array.Reverse(GroundWaterSchemesArray);
+
+                <td class=x65>@(GroundWaterSchemesArray.Length > 2 ? GroundWaterSchemesArray[2] : " ")</td>
+                <td class=x65>@(GroundWaterSchemesArray.Length > 1 ? GroundWaterSchemesArray[1] : " ")</td>
+                <td class=x65>@(GroundWaterSchemesArray.Length > 0 ? GroundWaterSchemesArray[0] : " ")</td>
+
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }*@
+            <td class=x65></td>
+            <td class=x65></td>
+            <td class=x65></td>
+            <td colspan=2 class=x47 style='mso-ignore:colspan;'>સંખ્યા </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r46'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=24 class=x30 style='mso-height-source:userset;height:15pt' id='r47'>
+            <td height=24 class=x49 style='height:15pt;'></td>
+            <td class=x30></td>
+            <td class=x30>(ii) સપાટી જળ યોજનાઓ </td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+
+            @*@if (villageRecord.Count > i + 0)
+            {
+                string SurfaceWaterSchemes = villageRecord[i + 0].SurfaceWaterSchemes.ToString();
+                string[] SurfaceWaterSchemesArray = new string[SurfaceWaterSchemes.Length];
+                for (int i1 = 0; i1 < SurfaceWaterSchemesArray.Length; i1++)
+                {
+                    string val = SurfaceWaterSchemes.Substring(i1, 1);
+                    SurfaceWaterSchemesArray[i1] = val.ToString();
+                }
+                Array.Reverse(SurfaceWaterSchemesArray);
+
+                <td class=x65>@(SurfaceWaterSchemesArray.Length > 2 ? SurfaceWaterSchemesArray[2] : " ")</td>
+                <td class=x65>@(SurfaceWaterSchemesArray.Length > 1 ? SurfaceWaterSchemesArray[1] : " ")</td>
+                <td class=x65>@(SurfaceWaterSchemesArray.Length > 0 ? SurfaceWaterSchemesArray[0] : " ")</td>
+
+            }
+            else if (villageRecord.Count <= i + 1)
+            {
+                <td class=x65></td>
+                <td class=x65></td>
+                <td class=x65></td>
+            }*@
+            <td class=x65></td>
+            <td class=x65></td>
+            <td class=x65></td>
+            <td colspan=2 class=x47 style='mso-ignore:colspan;'>સંખ્યા </td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r48'>
+            <td height=5 class=x52 style='height:3.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x47></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r49'>
+            <td height=25 class=x49 style='height:15.75pt;'></td>
+            <td class=x30></td>
+            <td class=x30>(iii) કુલ યોજનાઓ</td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+
+            @*@if (villageRecord.Count > i + 0)
+        {
+            string totalGWSW = villageRecord[i + 0].totalGWSW.ToString();
+            string[] totalGWSWArray = new string[totalGWSW.Length];
+            for (int i1 = 0; i1 < totalGWSWArray.Length; i1++)
+            {
+                string val = totalGWSW.Substring(i1, 1);
+                totalGWSWArray[i1] = val.ToString();
+            }
+            Array.Reverse(totalGWSWArray);
+
+            <td class=x65>@(totalGWSWArray.Length > 2 ? totalGWSWArray[2] : " ")</td>
+            <td class=x65>@(totalGWSWArray.Length > 1 ? totalGWSWArray[1] : " ")</td>
+            <td class=x65>@(totalGWSWArray.Length > 0 ? totalGWSWArray[0] : " ")</td>
+
+        }
+        else if (villageRecord.Count <= i + 1)
+        {
+            <td class=x65></td>
+            <td class=x65></td>
+            <td class=x65></td>
+        }*@
+            <td class=x65></td>
+            <td class=x65></td>
+            <td class=x65></td>
+            <td colspan=2 class=x47 style='mso-ignore:colspan;'>સંખ્યા </td>
+        </tr>
+        <tr height=88 class=x30 style='mso-height-source:userset;height:30pt' id='r50'>
+            <td colspan=6 height=88 class=x105 style='height:30pt;'><font class="font7"><span style='mso-spacerun:yes;white-space:nowrap;'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></font><font class="font12">નોંધ (જો હોય તો)</font><font class="font12"> :-</font><font class="font9"><span style='mso-spacerun:yes;white-space:nowrap;'>&nbsp; </span></font></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+        </tr>
+        <tr height=25 class=x30 style='mso-height-source:userset;height:15.75pt' id='r51'>
+            <td colspan=4 height=25 class=x33 style='mso-ignore:colspan;height:15.75pt;'>ગણતરીદારની સહી :- </td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=5 class=x106>ચેકીંગ<span style='mso-spacerun:yes'>&nbsp; </span>કરનારની સહી :-</td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r52'>
+            <td height=5 class=x25 style='height:3.75pt;'></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x60></td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x33></td>
+        </tr>
+        <tr height=20 class=x30 style='mso-height-source:userset;height:12pt' id='r53'>
+            <td colspan=2 height=20 class=x33 style='mso-ignore:colspan;height:12pt;'>નામ:- </td>
+            <td class=x33></td>
+            <td class=x33></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=2 class=x96>નામ:- </td>
+            <td class=x60></td>
+            <td class=x60></td>
+            <td class=x60></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+        </tr>
+        <tr height=5 class=x30 style='mso-height-source:userset;height:3.75pt' id='r54'>
+            <td height=5 class=x25 style='height:3.75pt;'></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x60></td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x33></td>
+        </tr>
+        <tr height=21 class=x30 style='mso-height-source:userset;height:12.75pt' id='r55'>
+            <td colspan=5 height=21 class=x33 style='mso-ignore:colspan;height:12.75pt;'>ગણતરીદારનો હોદ્દો:- </td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=2 class=x96> હોદ્દો:- </td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x61></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x25></td>
+            <td class=x25></td>
+            <td class=x25></td>
+        </tr>
+        <tr height=27 class=x30 style='mso-height-source:userset;height:18.25pt' id='r56'>
+            <td colspan=3 height=27 class=x60 style='mso-ignore:colspan;height:18.25pt;'>મોબાઇલ નં.:- </td>
+            <td class=x60></td>
+            <td class=x60></td>
+            <td class=x60></td>
+            <td class=x60></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td colspan=3 class=x60 style='mso-ignore:colspan;'>મોબાઇલ નં.:- </td>
+            <td class=x33></td>
+            <td class=x33></td>
+            <td class=x30></td>
+            <td class=x30></td>
+            <td class=x33></td>
+            <td class=x33></td>
+            <td class=x33></td>
+        </tr>
+    </table>
+            }
+        }
+    }
+</body>
+</html>
+
+
+
+

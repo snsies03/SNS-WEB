@@ -1,0 +1,1030 @@
+﻿@model Business.DataObject.GroundWaterScheduleFormModel
+
+@{
+    ViewBag.Title = "Index";
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+}
+
+<div class="content-wrapper">
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> GW DATA</a></li>
+                <li class="active">Add Form</li>
+            </ul>
+        </div>
+    </div>
+    <div class="content">
+        <form class="stepy-basic" action="~/GroundWater/index" method="post">
+            <div class="form-horizontal">
+                <div class="panel panel-flat">
+                    <div class="panel-heading">
+                        <fieldset>
+                            <legend class="text-semibold">
+                                <i class="icon-reading position-left"></i>Ground Water Schedule
+                                <input type="button" class="btn btn-primary pull-right" id="btnBack" value="Back To List" />
+                            </legend>
+                        </fieldset>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group" id="ddlState">
+                                        <label class="col-lg-3 control-label"><b>રાજ્ય:</b></label>
+                                        <div class="col-lg-9">
+                                            @Html.DropDownListFor(model => model.stateCode, new List<SelectListItem>
+                                            {
+                                                new SelectListItem{ Text="Gujarat", Value = "24" },
+                                            }, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group" id="ddlDistrict">
+                                        <label class="col-lg-3 control-label"><b>જિલ્લો :</b> </label>
+                                        <div class="col-lg-9  multi-select-full">
+                                            <select class="form-control" id="districtList" name="districtCode"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" id="ddlVillage">
+                                        <label class="col-lg-3 control-label"><b>ગામ :</b></label>
+                                        <div class="col-lg-9  multi-select-full">
+                                            <select class="form-control" id="villageList" name="villageCode"></select>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group" id="ddlZone">
+                                        <label class="col-lg-3 control-label"><b><b>ઝોન :</b></b></label>
+                                        <div class="col-lg-9  multi-select-full">
+                                            <select class="form-control" id="ddlSelectedZone" name="zone">
+                                                <option value="0">Please select</option>
+                                                @foreach (var item in ViewBag.Zone)
+                                                {
+                                                    <option value="@item.zoneId">@item.zoneName</option>
+                                                }
+                                            </select>
+                                            @* @Html.DropDownListFor(model => model.ZoneModel.zoneId, new SelectList(ViewBag.Zone, "zoneId", "zoneName"), "Select Zone", new { @class = "form-control ", tabindex = "2", id = "ddlSelectedZone" })*@
+                                        </div>
+                                    </div>
+                                    <div class="form-group" id="ddlBlock">
+                                        <label class="col-lg-3 control-label"><b>બ્લોક :</b></label>
+                                        <div class="col-lg-9  multi-select-full">
+                                            <select class="form-control" id="blockList" name="blockCode"></select>
+                                            @*   @Html.DropDownListFor(model => model.ZoneModel.blockCode, new SelectList(ViewBag.bockList, "blockCode", "blockName"), new { @class = "multiselect-select-all-filtering", tabindex = "2", multiple = "multiple" })*@
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-lg-3 control-label"><b>ગણતરી ની તારીખ:</b></label>
+                                        <div class="col-lg-4">
+                                            @Html.EditorFor(model => model.dateOfCensus, new { htmlAttributes = new { @class = "form-control", placeholder = "(દિદિ/મમ/વવ)", type = "date" } })
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-flat">
+                    <div class="panel-body">
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+
+                                        <label class="col-lg-5 control-label"><b>1. યોજના નો અનુક્રમ નંબર</b></label>
+                                        <div class="col-lg-7">
+                                            @Html.TextBoxFor(model => model.SchemeSrNo, new { @class = "form-control", placeholder = "યોજના નો અનુક્રમ નંબર" })
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>2.યોજના નો પ્રકાર</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlgwSchemeType" name="schemeType">
+                                            <option value="-1">Select</option>
+                                            @foreach (var item in @ViewBag.gwSchemeType)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>3.1 ઉપરની વિગત-૨ માં જો કોડ નં ૧ હોય તો</b> </label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlgwTypeOfDugWell" name="typeOfDugWell">
+                                                    <option value="-1">Select</option>
+                                                    @foreach (var item in @ViewBag.gwTypeOfDugWell)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>3.2 ઉપરની વિગત-૨ માં જો કોડ નં ૨ હોય તો</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlgwTypeOfTubeWell" name="typeOfTubeWell">
+                                            <option value="0">Select</option>
+                                            @foreach (var item in @ViewBag.gwTypeOfTubeWell)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label"> <b>4. યોજનાના માલિકનું નામ (સ્વતંત્ર માલિકી ધરાવતા હોય તો) તથા કોડ નંબર</b></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>4.1 યોજનાના માલિકનું નામ</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ownershipName, new { @class = "form-control", placeholder = "યોજનાના માલિકનું નામ" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>4.2 માલિકનો કોડ</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlOwnershipCode" name="ownershipCode">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.OwnershipCode)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>5.(a) યોજના જે ખસરાનં/ પ્લોટનં./સર્વેનં/ માં હોય તેનો નંબર</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.serveNoDugWell_TubeWell, new { @class = "form-control", placeholder = "ખસરાનં/ પ્લોટનં./સર્વેનં" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>5.(b) પાસેના જાણીતા  સ્થળ/સ્થળ  સ્થિતિની વિગત</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.locationOfKhasraNo, new { @class = "form-control", placeholder = "" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>6.1 માલિકનો કૂલ હિસ્સો</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ownerLandTotalHolding, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>6.2  માલિકનો સામાજીક દરજ્જો</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlSocialStatus" name="ownerSocialStatus">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.SocialStatus)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>6.3  માલિકની જાતિ</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlgender" name="ownerGender">
+                                            <option value="-1">Select</option>
+                                            @foreach (var item in @ViewBag.gender)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>7.  યોજનાનો વપરાશ શરુ થયાનું વર્ષ</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlYearOfCommissioning" name="yearOfCommissiong">
+                                                    <option value="-1">Select</option>
+                                                    @foreach (var item in @ViewBag.YearOfCommissioning)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label"> <b>8. યોજના ની વિગતો:- ભૂગર્ભ જળ યોજનાની નીચે મુજબ ની વિગતો આપવાની રહેશે.</b></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>8(અ). કૂવા ની /બોરની ઉંડાઈ (મીટરમાં)</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.depthOfBore, new { @class = "form-control", placeholder = "મીટર" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>8(બ). વ્યાસ (પહોળાઈ) ( ખોદેલ કૂવો મીટરમાં , પાતાળકૂવો (મીલીમીટરમાં)  </b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.diameterTubeDubWell, new { @class = "form-control", placeholder = "મીટર / મી.મી" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>8(ક) ખોદેલ કૂવામા  કરેલ બોરની ઉંડાઈ (મીટરમાં)</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.depthOfTubeWell_DugWell, new { @class = "form-control", placeholder = "મીટર / મી.મી" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>8(ડ). નજીકના કૂવાથી / બોર અંતર (મીટરમાં)</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.distanceToNearDugWell, new { @class = "form-control", placeholder = "મીટર" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>9(અ)  યોજનાના બાંધકામમાં થયેલ ખર્ચ</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.costOfConstruction, new { @class = "form-control", placeholder = "રૂ/" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>9(બ) મશીનરી નો ખર્ચ </b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.costOfMachinery, new { @class = "form-control", placeholder = "રૂ/" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>9(ક)  મરામતનો ખર્ચ (2017-18)</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.costofMaintenance, new { @class = "form-control", placeholder = "રૂ/" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>10(અ). મુખ્ય નાણાકીય સ્ત્રોત</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlMajorSourceOfFinance" name="sourceOfFinance1">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.gwSourceOfFinace)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label"> <b>10(બ).સરકાર/અન્ય સંસ્થા તરફથી કોઈ મદદ મળેલ હોય</b></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>10(બ)(i).યોજના બાંધકામ /ખોદાણ ખર્ચ</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.subsidyAmtforConstruction, new { @class = "form-control", placeholder = "રૂ/" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>10(બ)(ii).મશીનરી/વિતરણ વ્યવસ્થા ખર્ચ</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.susidyAmtforMachinery, new { @class = "form-control", placeholder = "રૂ/" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>11(અ).&nbsp;યોજનાની હાલની સ્થિતી</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlCurrentStatusOfScheme" name="currentstatusOfScheme">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.gwCurrentStatusOfScheme)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>11(બ).&nbsp; જો ઉપયોગમાં નથી (વર્ષો)</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ifnotinUse, new { @class = "form-control", placeholder = "વર્ષ" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>12. યોજના કામચલાઉ વપરાશમાં ન હોય તો તેનું કારણ</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlTemp" name="reasonForTempClose">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.gwResonForTempNotinUse)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>13. યોજના કાયમી વપરાશમાં ન હોય તો તેનું કારણ</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlPerma" name="reasonForPermClose">
+                                            <option value="0">Select</option>
+                                            @foreach (var item in @ViewBag.gwResonForPermaNotinUse)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>14.પાણીના વિતરણ માટે ઉપયોગમાં લેવાતી પધ્ધતિ</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlPerma" name="methodWaterDistri">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.WaterDistriMethod)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>15. ઉદ્દવહન નું સાધન</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlLiftingDevice" name="typesOfListingDevice">
+                                            <option value="0">Select</option>
+                                            @foreach (var item in @ViewBag.TypesOfLiftingDevice)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>16.ઊર્જાનો સ્ત્રોત(ઉદ્દવહન માટે)</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlSourceOfEnergy" name="energySource">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.gwSourceOfEnergy)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>17. ઉદ્દ્વહન માટેના સાધન ના એચ.પી.</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.horsePower, new { @class = "form-control", placeholder = "એચ.પી." })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-12 control-label"><b>18.પંપના વપરાશના દિવસો</b></label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(i) ચોમાસુ ઋતુ દરમ્યાન</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.numOfpumpDaysKharifCrop, new { @class = "form-control", placeholder = "દિવસો" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(ii) શિયાળુ ઋતુ દરમ્યાન</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.numOfpumpDaysRabiCrop, new { @class = "form-control", placeholder = "દિવસો" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(iii) બારમાસી માટે</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.numOfpumpDayPernnialCrop, new { @class = "form-control", placeholder = "દિવસો" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(iv) અન્ય માટે</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.numOfpumpDayOtherCrop, new { @class = "form-control", placeholder = "દિવસો" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label"> <b>19. દરરોજના સરેરાશ પપીંગના કલાક</b></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(i) ચોમાસુ ઋતુ દરમ્યાન</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.avgPumpHoursKharifCropPerDay, new { @class = "form-control", placeholder = "કલાક" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(ii) શિયાળુ ઋતુ દરમ્યાન</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.avgPumpHoursRabiCropPerDay, new { @class = "form-control", placeholder = "કલાક" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(iii) બારમાસી માટે</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.avgPumpHoursPerennialCropPerDay, new { @class = "form-control", placeholder = "કલાક" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>(iv) અન્ય માટે</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.avgPumpHoursOthersCropPerDay, new { @class = "form-control", placeholder = "કલાક" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>20(અ)યોજનાના પિયત વિસ્તારમાં આવેલ છે</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlSchemeLocation" name="isMajorMediumScheme">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.SchemeLocation)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>20(બ)(i).પિયત વિસ્તારનું નામ</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.NameOfMajorMediumScheme, new { @class = "form-control", placeholder = "નામ" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>20(બ)(ii).મોટી/મધ્યમ સિંચાઈ યોજનાના પિયત વિસ્તારમાં આવવાનું કારણ</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlReasonforCmdArea" name="ReasonForMajorMediumScheme">
+                                            <option value="0">Select</option>
+                                            @foreach (var item in @ViewBag.ReasonsforSchemeinCommandArea)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>20(ક).ભૂગર્ભ જળ ની સપાટી ઉંચી લાવવા માટેની યોજના હોય તો</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlRechargeOfGroundWater" name="isRechargeGWScheme">
+                                            <option value="0">Select</option>
+                                            @foreach (var item in @ViewBag.WbEncroactedMeasure)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>21. ખેડાણ લાયક વિસ્તાર</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.CCA, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>22.IPC ચોમાસુ</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ipcKarifIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>23.IPC શિયાળુ</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.ipcRabiIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>24.IPC બારમાસી</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ipcPerennialIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>25.IPC અન્ય</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.ipcOtherIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>26.IPC કૂલ</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ipctotalIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>27.IPU ચોમાસુ </b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ipuKarifIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>28.IPU શિયાળુ</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.ipuRabiIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>29.IPU બારમાસી</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.ipuPerennialIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>30.IPU અન્ય </b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.ipuOtherIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>31.IPU કૂલ</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.iputotalIrrigationHectors, new { @class = "form-control", placeholder = "હેક્ટર" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>32(અ).યોજના ઓછી ઉપયોગી થઈ છે</b></label>
+                                            <div class="col-lg-7">
+                                                <select class="form-control" id="ddlSchemeIsUnderUtilised" name="isSchemeUnderUtilised">
+                                                    <option value="0">Select</option>
+                                                    @foreach (var item in @ViewBag.SchemeIsUnderUtilised)
+                                                    {
+                                                        <option value="@item.code">@item.text</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>32(બ).જો હા તો  ઓછો ઉપયોગ થવાના કારણો</b></label>
+                                    <div class="col-lg-7">
+                                        <select class="form-control" id="ddlReasonsForUnderUtilisation" name="reasonForUnderUltization">
+                                            <option value="0">Select</option>
+                                            @foreach (var item in @ViewBag.gwReasonsForUnderUtilisation)
+                                            {
+                                                <option value="@item.code">@item.text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1 pull-right">
+                                <input type="submit" class="btn btn-primary" id="btnSubmit" />
+                            </div>
+                            <div class="col-md-1 pull-right">
+                                <input type="button" class="btn btn-primary" id="btnCancel" value="Cancel" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#ddlSelectedZone").change(function () {
+
+            $("#districtList").empty();
+            $("#blockList").empty();
+            $("#villageList").empty();
+            $.ajax({
+                 type: 'POST',
+                url: '@Url.Action("GetDistrict", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#districtList").change(function () {
+        $("#blockList").empty();
+        $("#villageList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetBlocksByDistrictId", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#districtList").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#blockList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#blockList").change(function () {
+            $("#villageList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetVillageByBlockId", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#blockList").val() },
+
+                success: function (response) {
+
+                    if (response.length > 0) {
+                        $("#villageList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#villageList").append($("<option></option>").val(this['villageCode']).html(this['villageName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+    });
+
+    $("#btnSubmit").click(function (e) {
+
+        e.preventDefault();
+
+        var zoneCode = $('#ddlSelectedZone option:selected').val();
+        var districtCode = $('#districtList option:selected').val();
+        var blockCode = $('#blockList option:selected').val();
+        var villageCode = $('#villageList option:selected').val();
+
+        if (zoneCode > 0 && districtCode > 0 && blockCode > 0 && villageCode > 0) {
+            $('#ddlSelectedZone').css("border-color", "#ddd");
+            $('#districtList').css("border-color", "#ddd");
+            $('#blockList').css("border-color", "#ddd");
+            $('#villageList').css("border-color", "#ddd");
+            $('form').submit(function () {
+                $('input[type=submit]', this).attr('disabled', 'disabled');
+            });
+            $("form").submit();
+        }
+        else {
+
+            if (zoneCode > 0) {
+                $('#ddlSelectedZone').css("border-color", "#ddd");
+            }
+            else {
+                $('#ddlSelectedZone').css("border-color", "#f51706");
+            }
+
+            if (districtCode > 0) {
+                $('#districtList').css("border-color", "#ddd");
+            }
+            else {
+                $('#districtList').css("border-color", "#f51706");
+            }
+
+            if (blockCode > 0) {
+                $('#blockList').css("border-color", "#ddd");
+            }
+            else {
+                $('#blockList').css("border-color", "#f51706");
+            }
+
+            if (villageCode > 0) {
+                $('#villageList').css("border-color", "#ddd");
+            }
+            else {
+                $('#villageList').css("border-color", "#f51706");
+            }
+        }
+    });
+
+    $("#btnBack").click(function () {
+        window.location.replace("/GroundWater/GWList");
+    });
+    $("#btnCancel").click(function () {
+        window.location.replace("/GroundWater/GWList");
+    });
+</script>
+
+

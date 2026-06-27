@@ -1,0 +1,1067 @@
+﻿@model Business.DataObject.UsersModel
+
+
+@{
+    ViewBag.Title = "Index";
+
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/wizards/stepy.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/validation/validate.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/wizard_stepy.js")"></script>
+}
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> User Management</a></li>
+                <li class="active">Users</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        @if (ViewBag.Inserted != null)
+        {
+            <div class="alert alert-danger" id="danger-alert" style="width:100%; height:60px;">
+                <button type="button" class="close" data-dismiss="alert">X</button>
+                @ViewBag.Inserted
+            </div>
+        }
+
+        <!-- Users content -->
+        <div class="panel panel-white">
+            <div class="panel-heading">
+                <h6 class="panel-title">Add User</h6>
+                <div class="heading-elements">
+                    <ul class="icons-list">
+                        <li><a data-action="collapse"></a></li>
+                        @*<li><a data-action="reload"></a></li>*@
+                    </ul>
+                </div>
+            </div>
+            <form class="stepy-validation" method="post" enctype="multipart/form-data">
+                @*stepy-validation*@
+                <fieldset title="1">
+                    <legend class="text-semibold">Personal data</legend>
+                    <div class="row">
+                        <div class="form-horizontal">
+                            @*Personal detail's*@
+                            <div class="panel panel-flat">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i> Personal detail's</legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Name:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.Name, new { htmlAttributes = new { @class = "form-control", placeholder = "Name", tabindex = "1", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.Name, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Email:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.Email, new { htmlAttributes = new { @class = "form-control", placeholder = "Email", tabindex = "3", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.Email, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">CurrentAddress:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.TextAreaFor(model => model._usersDetails.CurrentAddress, new { @class = "form-control", placeholder = "Current Address", rows = "1", cols = "5", @style = "resize: none;", tabindex = "5", required = "required" })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.CurrentAddress, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">PermanentAddress:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.TextAreaFor(model => model._usersDetails.PermanentAddress, new { @class = "form-control", placeholder = "Permanent Address", rows = "1", cols = "5", @style = "resize: none;", tabindex = "7", required = "required" })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.PermanentAddress, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">DOB:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.DOB, new { htmlAttributes = new { @class = "form-control", placeholder = "DOB", type = "date", tabindex = "9", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.DOB, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Photo:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.Photo, new { htmlAttributes = new { @class = "file-styled", type = "file", tabindex = "11", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.Photo, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">LicenceNo</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.LicenceNo, new { htmlAttributes = new { @class = "form-control", placeholder = "LicenceNo", tabindex = "13", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.LicenceNo, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Phone Number1:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.PhoneNumber1, new { htmlAttributes = new { @class = "form-control", placeholder = "Phone Number1", tabindex = "2", required = "required", maxlength = 10, name = "PhoneNumber1" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.PhoneNumber1, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Phone Number2:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.PhoneNumber2, new { htmlAttributes = new { @class = "form-control", placeholder = "Phone Number2", tabindex = "4", required = "required", maxlength = 10 } })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Pincode:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.CurrentPincode, new { htmlAttributes = new { @class = "form-control", placeholder = "Current Address Pincode", tabindex = "6", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.CurrentPincode, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Pincode:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.PermanentPincode, new { htmlAttributes = new { @class = "form-control", placeholder = "Permanent Address Pincode", tabindex = "8", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.PermanentPincode, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Aadhar Number:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.AadharCard, new { htmlAttributes = new { @class = "form-control", placeholder = "Aadhar Number", tabindex = "10", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.AadharCard, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Smartphone:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.DropDownListFor(model => model._usersDetails.IsSmartPhone, new List<SelectListItem>
+                                                        {
+                                                            new SelectListItem{ Text="Yes", Value = "true" },
+                                                            new SelectListItem{ Text="No", Value = "false" },
+                                                        }, new { @class = "form-control",   tabindex = "12" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Blood Group</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.BloodGroup, new { htmlAttributes = new { @class = "form-control", placeholder = "Blood Group", tabindex = "14", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.BloodGroup, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*Father's detail's*@
+                            <div class="panel panel-flat">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i> Father's detail's</legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Father's Name:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._usersDetails.FatherName, new { htmlAttributes = new { @class = "form-control", placeholder = "Father Name", tabindex = "14", required = "required" } })
+                                                            @Html.ValidationMessageFor(model => model._usersDetails.FatherName, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Father's Phone:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.FatherPhoneNumber, new { htmlAttributes = new { @class = "form-control", placeholder = "Father Phone Number", tabindex = "15", required = "required", maxlength = 10 } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.FatherPhoneNumber, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*Education Detail's*@
+                            <div class="panel panel-flat">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i> Education Detail's </legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-lg-3">
+                                                <div class="form-group">
+                                                    <label class="control-label">Highest Degree Name:</label>
+                                                    @Html.EditorFor(model => model._usersDetails.DegreeName, new { htmlAttributes = new { @class = "form-control", placeholder = "Degree Name", tabindex = "16", required = "required" } })
+                                                    @Html.ValidationMessageFor(model => model._usersDetails.DegreeName, "", new { @class = "text-danger" })
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-lg-offset-1">
+                                                <div class="form-group">
+                                                    <label class="control-label">University/Board:</label>
+                                                    @Html.EditorFor(model => model._usersDetails.UniversityName, new { htmlAttributes = new { @class = "form-control", placeholder = "University/Board Name", tabindex = "17", required = "required" } })
+                                                    @Html.ValidationMessageFor(model => model._usersDetails.UniversityName, "", new { @class = "text-danger" })
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-lg-offset-1">
+                                                <div class="form-group">
+                                                    <label class="control-label">Passing Year:</label>
+                                                    @Html.EditorFor(model => model._usersDetails.PassingYear, new { htmlAttributes = new { @class = "form-control", placeholder = "Passing Year", tabindex = "18", required = "required" } })
+                                                    @Html.ValidationMessageFor(model => model._usersDetails.PassingYear, "", new { @class = "text-danger" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*Reference*@
+                            <div class="panel panel-flat">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i> Reference </legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Reference Name:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._usersDetails.ReferenceName1, new { htmlAttributes = new { @class = "form-control", placeholder = "Reference Name", tabindex = "19", required = "required" } })
+                                                            @Html.ValidationMessageFor(model => model._usersDetails.ReferenceName1, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Reference Phone:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.Reference1PhoneNumber, new { htmlAttributes = new { @class = "form-control", placeholder = "Reference Phone Number", tabindex = "20", required = "required", maxlength = 10 } })
+                                                        @Html.ValidationMessageFor(model => model._usersDetails.Reference1PhoneNumber, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Reference Name2:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._usersDetails.ReferenceName2, new { htmlAttributes = new { @class = "form-control", placeholder = "Reference Name", tabindex = "21" } })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Reference Phone2:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._usersDetails.Reference2PhoneNumber, new { htmlAttributes = new { @class = "form-control", placeholder = "Reference Phone Number", tabindex = "22", maxlength = 10 } })
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*Bank Detail's*@
+                            <div class="panel panel-flat">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i> Bank Detail's </legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Bank Name:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._userBankDetails.BankName, new { htmlAttributes = new { @class = "form-control", placeholder = "Bank Name", tabindex = "23", required = "required" } })
+                                                            @Html.ValidationMessageFor(model => model._userBankDetails.BankName, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Bank Account No.</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._userBankDetails.AccountNumber, new { htmlAttributes = new { @class = "form-control", placeholder = "Bank Account No", tabindex = "25", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._userBankDetails.AccountNumber, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Bank Branch:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._userBankDetails.BranchName, new { htmlAttributes = new { @class = "form-control", placeholder = "Bank Branch", tabindex = "24", required = "required" } })
+                                                            @Html.ValidationMessageFor(model => model._userBankDetails.BranchName, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Bank IFSC:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._userBankDetails.IFSCCode, new { htmlAttributes = new { @class = "form-control", placeholder = "Bank IFSC", tabindex = "26", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._userBankDetails.IFSCCode, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*Expense*@
+                            <div class="panel">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i>Salary Details</legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Basic Salary:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._userExpense.basicSalary, new { htmlAttributes = new { @class = "form-control", placeholder = "Basic Salary", tabindex = "26", required = "required" } })
+                                                            @Html.ValidationMessageFor(model => model._userExpense.basicSalary, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-lg-3 control-label">Petrol Allowance:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.EditorFor(model => model._userExpense.petorlAllowance, new { htmlAttributes = new { @class = "form-control", placeholder = "Petrol Allowance", tabindex = "28", required = "required" } })
+                                                        @Html.ValidationMessageFor(model => model._userExpense.petorlAllowance, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Maintaince Allowance:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._userExpense.maintainanceAllowance, new { htmlAttributes = new { @class = "form-control", placeholder = "Maintaince Allowance", tabindex = "27", required = "required" } })
+                                                            @Html.ValidationMessageFor(model => model._userExpense.petorlAllowance, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset title="2">
+                    <legend class="text-semibold">Assign Roles</legend>
+                    <div class="row">
+                        <div class="form-horizontal">
+                            @*User Roles*@
+                            <div class="panel panel-flat">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i> User Role's </legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <fieldset>
+                                                <div class="form-group" hidden="hidden">
+                                                    <div class="col-lg-3 col-lg-offset-9">
+                                                        <label class="radio-inline">
+                                                            <input type="radio" class="styled" name="mode" id="chkBlock">
+                                                            Block
+                                                        </label>
+                                                        <label class="radio-inline">
+                                                            <input type="radio" class="styled" name="mode" id="chkVillage">
+                                                            Village
+                                                        </label>
+                                                        <label class="radio-inline">
+                                                            <input type="radio" class="styled" name="mode" id="chkWard">
+                                                            Ward
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group" id="ddlUserRole">
+                                                    <label class="col-lg-3 control-label">User Role:</label>
+                                                    <div class="col-lg-9">
+                                                        @Html.DropDownListFor(model => model._userRoles.UserTypeId, new List<SelectListItem>
+                                                        {
+                                                            new SelectListItem{ Text="Zonal Head", Value = "2" },
+                                                            new SelectListItem{ Text="District Head", Value = "3" },
+                                                            new SelectListItem{ Text="Enumerator", Value = "4" }
+                                                        }, "--Select--", new { @class = "form-control",  id="ddlHead", required = "required" })
+                                                        @Html.ValidationMessageFor(model => model._userRoles.UserTypeId, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group" id="ddlDistrict">
+                                                    <label class="col-lg-3 control-label">District :</label>
+                                                    <div class="col-lg-9  multi-select-full">
+                                                        @Html.DropDownListFor(model => model.DistrictId, Enumerable.Empty<SelectListItem>(), new { Id = "districtList", @multiple = "multiple" })
+                                                        @Html.ValidationMessageFor(model => model.DistrictId, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                @*<div class="form-group" id="ddlVillage">
+                                                        <label class="col-lg-3 control-label">Village :</label>
+                                                        <div class="col-lg-9  multi-select-full">
+                                                            @Html.DropDownListFor(model => model.VillageId, Enumerable.Empty<SelectListItem>(), new { Id = "villageList", @multiple = "multiple" })
+                                                        </div>
+                                                    </div>*@
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group" id="ddlZone">
+                                                    <label class="col-lg-3 control-label">Zone :</label>
+                                                    <div class="col-lg-9  multi-select-full">
+                                                        @Html.DropDownListFor(model => model.ZoneModel.zoneId, new SelectList(ViewBag.Zone, "zoneId", "zoneName"), "Select Zone", new { @class = "form-control ", id = "ddlSelectedZone" })
+                                                        @Html.ValidationMessageFor(model => model.ZoneModel.zoneId, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group" id="disddlBlock">
+                                                    <label class="col-lg-3 control-label">Block/Tehsil :</label>
+                                                    <div class="col-lg-9  multi-select-full">
+                                                        @Html.DropDownListFor(model => model.BlockId, Enumerable.Empty<SelectListItem>(), new { Id = "ddlblockList", @multiple = "multiple", @Class = "blockList" })
+                                                    </div>
+                                                </div>
+                                                <div class="form-group" id="ddlTown" hidden="hidden">
+                                                    <label class="col-lg-3 control-label">Town :</label>
+                                                    <div class="col-lg-9  multi-select-full">
+                                                        @Html.DropDownListFor(model => model.blockList[0][2], Enumerable.Empty<SelectListItem>(), new { Id = "townList", @multiple = "multiple", @Class = "townList" })
+                                                    </div>
+                                                </div>
+                                                @*<div class="form-group" id="ddlTown">
+                                                        <label class="col-lg-3 control-label">Town :</label>
+                                                        <div class="col-lg-9  multi-select-full">
+                                                            @Html.DropDownListFor(model => model.TownId, Enumerable.Empty<SelectListItem>(), new { Id = "townList", @multiple = "multiple" })
+                                                        </div>
+                                                    </div>*@
+                                            </fieldset>
+                                        </div>
+                                    </div>
+
+                                    @*Assign And Select Roles*@
+                                    <div class="mainDiv">
+                                        <div class="row subDiv">
+                                            <div class="col-md-6">
+                                                <fieldset>
+                                                    <div class="form-group" id="ddlBlock">
+                                                        <label class="col-lg-3 control-label">Block/Tehsil :</label>
+                                                        <div class="col-lg-9">
+                                                            @*@Html.DropDownListFor(model => model.BlockId, Enumerable.Empty<SelectListItem>(), new { Id = "blockList", @Class="blockList" })*@
+                                                            @Html.DropDownListFor(model => model.blockList[0][0], Enumerable.Empty<SelectListItem>(), new { Id = "blockList", @Class = "blockList form-control" })
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group" id="ddlVillage">
+                                                        <label class="col-lg-3 control-label">Village :</label>
+                                                        <div class="col-lg-9  multi-select-full">
+                                                            @Html.DropDownListFor(model => model.blockList[0][1], Enumerable.Empty<SelectListItem>(), new { Id = "villageList", @multiple = "multiple", @Class = "villageList" })
+                                                        </div>
+                                                    </div>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <fieldset>
+                                                    <div class="form-group" hidden="hidden" id="removeBtn">
+                                                        <div class="col-lg-9 text-left">
+                                                            <button class="btn btn-danger btnRemove" type="button" id="btnRemove">Remove</button>
+                                                        </div>
+                                                    </div>
+                                                    @*<div class="form-group" id="ddlTown">
+                                                            <label class="col-lg-3 control-label">Town :</label>
+                                                            <div class="col-lg-9  multi-select-full">
+                                                                @Html.DropDownListFor(model => model.blockList[0][2], Enumerable.Empty<SelectListItem>(), new { Id = "townList", @multiple = "multiple", @Class = "townList" })
+                                                            </div>
+                                                        </div>*@
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group" hidden="hidden" id="addmore">
+                                        <div class="col-lg-12 text-right">
+                                            <button class="btn btn-primary btnAddMore" type="button" id="btnAddNew">Add New Block</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            @*Password*@
+                            <div class="panel panel-flat">
+                                <div class="panel-heading">
+                                    <fieldset>
+                                        <legend class="text-semibold"><i class="icon-reading position-left"></i> Password </legend>
+                                    </fieldset>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-3 control-label">Password:</label>
+                                                        <div class="col-lg-9">
+                                                            @Html.EditorFor(model => model._usersDetails.Password, new { htmlAttributes = new { @class = "form-control", placeholder = "Password", required = "required", id = "password" } })
+                                                            @Html.ValidationMessageFor(model => model._usersDetails.Password, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <fieldset>
+                                                <div class="form-group">
+                                                    <div class="form-group">
+                                                        <label class="col-lg-4 control-label">ConfirmPassword:</label>
+                                                        <div class="col-lg-8">
+                                                            @Html.EditorFor(model => model._usersDetails.confirmPassword, new { htmlAttributes = new { @class = "form-control", placeholder = "Confirm Password", required = "required", id = "confirmpassword" } })
+                                                            @Html.ValidationMessageFor(model => model._usersDetails.confirmPassword, "", new { @class = "text-danger" })
+                                                            <p id="validate-status" class="text-danger"></p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <input type="submit" class="btn btn-primary stepy-finish" id="btnsubmit" />
+                @*<button type="submit" class="btn btn-primary stepy-finish" id="btnsubmit" onclick="return validate()">Submit<i class="icon-check position-right"></i></button>*@
+            </form>
+        </div>
+        <!-- /users content -->
+        <!-- Footer -->
+        <div class="footer text-muted">
+            &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+        </div>
+        <!-- /footer -->
+        <!-- /content area -->
+    </div>
+
+
+</div>
+
+<!-- /main content -->
+@*<script type="text/javascript">
+        function Validate() {
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmpassword").value;
+            if (password != confirmPassword) {
+                $("#validate-status").text("Passwords does not match.");
+                return false;
+            }
+                return true;
+        }
+    </script>*@
+
+@*<script>
+        $(document).ready(function () {
+            $("#success-alert").hide();
+            if (@ViewBag.isInserted==true) {
+                $("#success-alert").show();
+            }
+        });
+    </script>*@
+
+<script>
+    $(document).ready(function () {
+        $("#confirmpassword").keyup(validate);
+    });
+
+    function validate() {
+        var password1 = $("#password").val();
+        var password2 = $("#confirmpassword").val();
+
+        if (password1 != password2) {
+            $("#validate-status").text("Passwords does not match.");
+            return false;
+        }
+        else {
+            $("#validate-status").text("");
+            return true;
+        }
+    }
+
+</script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        // Hardik Sir Define Varible
+        var userRole = parseInt(@ViewBag.currentUserId);
+        var ex_count = 0;
+
+        $(document).on('click', '.btnAddMore', function () {
+            //validateExtraField();
+            $("#removeBtn").show();
+            var is_valid = true;
+            //$('#work-eperieance input').each(function () {
+            //    $('.steps-validation').validate().element(this);
+            //    if (!$(this).valid()) {
+            //        is_valid = $(this).valid();
+            //    }
+            //});
+            if (is_valid) {
+                //$.uniform.restore(".work-exp-details .work-exp-item .form-check-input-styled");
+                var workDetails = $(".mainDiv .subDiv").eq(0).clone();
+                //ex_count++;
+                //workDetails.find('.exp_to_date input').prop('disabled', false);
+                workDetails.find('.validation-error-label').remove();
+                //workDetails.find('input.id').remove();
+                ex_count++;
+                workDetails.find('select').each(function () {
+                    //console.log(this.name.replace(/\[\d\]\[+/, '[' + ex_count + ']['));
+                    this.name = this.name.replace(/\[\d\]\[+/, '[' + ex_count + '][');
+                    //this.name = this.name.replace(/\d+/, ex_count);
+                    this.value = "";
+                    //this.change();
+                });
+                workDetails.find(".villageList").empty();
+                //workDetails.find(".townList").empty();
+                workDetails.find(".btn-group").remove();
+                $('.mainDiv').append(workDetails);
+                workDetails.find(".villageList").multiselect({
+                    includeSelectAllOption: true
+                });
+                workDetails.find(".villageList").multiselect('rebuild');
+                //workDetails.find(".townList").multiselect('rebuild');
+                //console.log(workDetails)
+                //$('.work-exp-details .form-check-input-styled').uniform();
+
+                var i = 0;
+                $(".subDiv").each(function () {
+                    $(this).find('select').each(function () {
+                        //console.log(this.name.replace(/\[\d\]\[+/, '[' + i + ']['));
+                        this.name = this.name.replace(/\[\d\]\[+/, '[' + i + '][');
+                        if (i == 00)
+                            $("#btnRemove").hide();
+                    });
+                    i++;
+                });
+
+            } else {
+                //console.log("invlalid");
+            }
+            //validateExtraField();
+        });
+
+        $(document).on('click', '.btnRemove', function () {
+            if ($('.subDiv').length > 1) {
+                $(this).parents('.subDiv').remove();
+
+                var i = 0;
+                $(".subDiv").each(function () {
+                    $(this).find('select').each(function () {
+                        //console.log(this.name.replace(/\[\d\]\[+/, '[' + i + ']['));
+                        this.name = this.name.replace(/\[\d\]\[+/, '[' + i + '][');
+                        if (i == 00)
+                            $("#btnRemove").hide();
+                    });
+                    i++;
+                });
+            }
+            else {
+                alert("At least one is required...");
+            }
+        });
+
+
+        if (userRole == 2) {
+            $("#ddlHead option[value='2']").remove();
+        }
+        else if (userRole == 3) {
+            $("#ddlHead option[value='2']").remove();
+            $("#ddlHead option[value='3']").remove();
+        }
+
+        $('.villageList').multiselect({
+            includeSelectAllOption: true
+        });
+
+        //$('.townList').multiselect({
+        //    includeSelectAllOption: true
+        //});
+
+        $(document).on('change', "#ddlHead", function () {
+            $("#ddlSelectedZone").val(null);
+            $("#districtList").empty();
+            $('#districtList').multiselect('rebuild');
+            $("#townList").empty();
+            $('#townList').multiselect('rebuild');
+
+            var headvalue = $("#ddlHead").val();
+            var userRole = parseInt(@ViewBag.currentUserId);
+            if (headvalue == 2) {
+                $("#ddlSelectedZone").removeClass('required');
+                $("#districtList").removeClass('required');
+                $("#blockList").removeClass('required');
+
+                $("#ddlDistrict").hide();
+                $("#ddlBlock").hide();
+                $("#ddlVillage").hide();
+                $("#ddlTown").hide();
+                $("#disddlBlock").hide();
+                $("#btnRemove").hide();
+                $("#addmore").hide();
+
+                $("#ddlSelectedZone").addClass('required');
+            }
+            else if (headvalue == 3) {
+                $("#ddlSelectedZone").removeClass('required');
+                $("#districtList").removeClass('required');
+                $("#blockList").removeClass('required');
+
+                $("#ddlDistrict").show();
+                $("#ddlBlock").hide();
+                $("#ddlVillage").hide();
+                $("#ddlTown").hide();
+                $(".mainDiv").hide();
+                $("#disddlBlock").show();
+                $("#addmore").hide();
+
+                $("#ddlSelectedZone").addClass('required');
+                $("#districtList").addClass('required');
+                $("#ddlblockList").removeClass('required');
+            }
+            else if (headvalue == 4) {
+                $("#ddlDistrict").show();
+                $("#ddlBlock").show();
+                $("#ddlVillage").show();
+                $("#ddlTown").show();
+                $("#btnRemove").show();
+                $(".mainDiv").show();
+                $("#disddlBlock").hide();
+                $("#addmore").show();
+
+                $("#ddlSelectedZone").addClass('required');
+                $("#districtList").addClass('required');
+                //$("#blockList").addClass('required');
+            }
+        });
+
+        $(document).on('change', ".blockList", function () {
+            var parentDiv = $(this).parents('.subDiv');
+            $(parentDiv).find(".villageList").empty();
+            //$(parentDiv).find(".townList").empty();
+            var vArr = [];
+            $.each($(parentDiv).find(".blockList option:selected"), function () {
+                vArr.push($(this).val());
+            });
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetVillageByBlockIdAssignOrNot")', /*GetVillageByBlockId*/
+                dataType: 'json',
+                data: { id: vArr },
+                success: function (response) {
+                    //console.log("vs", response)
+                    $(parentDiv).find(".villageList").append('<option value="" class="defaultSelectVillage">None selected</option>');
+                    $.each(response, function () {
+                        var selected = '';
+                        var disabled = '';
+                        //if (this['isAssign'] == true) {
+                        //    selected = 'selected';
+                        //    disabled = 'disabled';
+                        //}
+
+                        // Change jyotindra Sir - 07-07-2019
+                        if ($("#ddlHead").val() == 4) {
+                            if (this['isOwner'] == true && this['isAssign'] == false) {
+                                disabled = 'disabled';
+                            }
+                        }
+
+                        $(parentDiv).find(".villageList").append($("<option " + selected + " " + disabled +"></option>").val(this['villageCode']).html(this['villageName']));
+                    });
+                    if ($(parentDiv).find(".villageList").find('option:selected').length == 0) {
+                        $(parentDiv).find(".villageList .defaultSelectVillage").prop('selected', true);
+                    }
+                    else {
+                        $(parentDiv).find(".villageList .defaultSelectVillage").prop('selected', false);
+                    }
+                    $(parentDiv).find(".villageList").multiselect('rebuild');
+                    $(parentDiv).find(".defaultSelectVillage").css('display', 'none');
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states. 1' + ex);
+                }
+            });
+            return false;
+        });
+        $('#districtList').multiselect({
+            includeSelectAllOption: true
+        });
+
+        $(document).on('change', '.villageList', function () {
+            var ln = $(this).find('option:selected').length;
+            if (ln > 1)
+                $(this).find(".defaultSelectVillage").prop('selected', false);
+            else if (ln < 1)
+                $(this).find(".defaultSelectVillage").prop('selected', true);
+        });
+
+        $('#townList').multiselect({
+            includeSelectAllOption: true
+        });
+
+        //----------------multiple check box implementation-----------------------
+        $(document).on('change', "#ddlSelectedZone", function () {
+        //$("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            var userRole = parseInt(@ViewBag.currentUserId);
+            var zoneVal = $('select#ddlSelectedZone option:selected').val();
+            if (zoneVal > 0) {
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetDistrict")',
+                    dataType: 'json',
+                    data: { id: $("#ddlSelectedZone").val() },
+                    success: function (response) {
+                        //$("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            var selected = '';
+                            var disabled = '';
+                            //if (userRole == 3 && this['isOwner'] != true && this['isAssign'] != true) {
+                            //    disabled = 'disabled';
+                            //}
+                            //if (userRole == 3 && this['isOwner'] == false) {
+                            //    disabled = 'disabled';
+                            //}
+                            $("#districtList").append($("<option " + selected + " " + disabled + "></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                        $('#districtList').multiselect('rebuild');
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states. 2' + ex);
+                    }
+                });
+            }
+            return false;
+        });
+
+        //$('#blockList').multiselect({
+        //    includeSelectAllOption: true
+        //});
+        $('#ddlblockList').multiselect({
+            includeSelectAllOption: true
+        });
+
+
+        $(document).on('change', "#districtList", function () {
+            var userRole = $("#ddlHead").val();
+            $(".blockList").empty();
+            //$('.villageList').multiselect('rebuild');
+            var mArr = [];
+            $.each($("#districtList option:selected"), function () {
+                mArr.push($(this).val());
+            });
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetBlocksByDistrictId")',
+                dataType: 'json',
+                //data: { id: $("#districtList").val() },
+                data: { id: mArr },
+                success: function (response) {
+                    $("#blockList").append('<option selected="selected" value="">--Select--</option>');
+                    $.each(response, function () {
+                        var selected = '';
+                        var disabled = '';
+                        //if (userRole == 3) {
+                        //    if (this['isOwner'] == true && this['isAssign'] == true) {
+                        //        disabled = 'disabled';
+                        //    }
+                        //    if (this['isOwner'] == false) {
+                        //        disabled = 'disabled';
+                        //    }
+                        //}
+                        //if (userRole == 4) {
+                        //    //if (this['isOwner'] == true && this['isAssign'] == true) {
+                        //    //    disabled = 'disabled';
+                        //    //}
+                        //    if (this['isOwner'] == false) {
+                        //        disabled = 'disabled';
+                        //    }
+                        //}
+                        $(".blockList").append($("<option " + selected + " " + disabled+"></option>").val(this['blockCode']).html(this['blockName']));
+                    });
+
+                    $(".villageList").append('<option selected="selected" value="" class="defaultSelectVillage">None selected</option>');
+                    $('#ddlblockList').multiselect('rebuild');
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states. 3' + ex);
+                }
+            });
+
+            // Bhavesh
+            $("#townList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetTownByDistrictIdAssignOrNot")', /*GettownByDistrictId*/
+                dataType: 'json',
+                data: { id: mArr },
+                success: function (response) {
+                    $(".townList").append('<option  value="" class="defaultSelectTown">None selected</option>');
+                    $.each(response, function () {
+                        var selected = '';
+                        var disabled = '';
+                        //if (this['isAssign'] == true) {
+                        //    selected = 'selected';
+                        //    disabled = 'disabled';
+                        //}
+
+                        // Change jyotindra Sir - 07-07-2019
+                        if (userRole == 4) {
+                            if (this['isOwner'] == true && this['isAssign'] == false) {
+                                disabled = 'disabled';
+                            }
+                        }
+
+                        $("#townList").append($("<option " + selected + " " + disabled + "></option>").val(this['townCode']).html(this['townName']));
+                    });
+                    if ($(".townList").find('option:selected').length == 0) {
+                        $(".townList").find(".defaultSelectTown").prop('selected', true);
+                    }
+                    else {
+                        $(".townList").find(".defaultSelectTown").prop('selected', false);
+                    }
+                    $("#townList").multiselect('rebuild');
+                    $(".defaultSelectTown").css('display', 'none');
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states. 4' + ex);
+                }
+            });
+            return false;
+        });
+
+        $(document).on('change','.townList', function () {
+            var ln = $(this).find('option:selected').length;
+            if (ln > 1)
+                $(this).find(".defaultSelectTown").prop('selected', false);
+            else if (ln < 1)
+                $(this).find(".defaultSelectTown").prop('selected', true);
+        });
+
+        $("#btnsubmit").click(function (e) {
+            e.preventDefault();
+
+            validate();
+            var headvalue = $("#ddlHead").val();
+
+            if (headvalue == 2) {
+                var zoneId = $("#ddlSelectedZone").val();
+                if (zoneId > 0) {
+                    $('form').submit(function () {
+                        $('input[type=submit]', this).attr('disabled', 'disabled');
+                    });
+                    $("form").submit();
+                }
+            }
+            else if (headvalue == 3) {
+                var zoneId = $("#ddlSelectedZone").val();
+                var mArrDis = [];
+                $.each($("#districtList option:selected"), function () {
+                    mArrDis.push($(this).val());
+                });
+
+                var mArr = [];
+                $.each($("#ddlblockList option:selected"), function () {
+                    mArr.push($(this).val());
+                });
+
+                console.log(mArr);
+
+                if (zoneId > 0 && mArrDis.length > 0 && mArr.length > 0) {
+                    $('form').submit(function () {
+                        $('input[type=submit]', this).attr('disabled', 'disabled');
+                    });
+                    $("form").submit();
+                }
+            }
+            else if(headvalue == 4) {
+                var zoneId = $("#ddlSelectedZone").val();
+                var districtId = $("#districtList").val();
+
+                if (zoneId > 0 && districtId > 0) {
+                    $('form').submit(function () {
+                        $('input[type=submit]', this).attr('disabled', 'disabled');
+                    });
+                    $("form").submit();
+                }
+            }
+        });
+
+    });
+
+</script>

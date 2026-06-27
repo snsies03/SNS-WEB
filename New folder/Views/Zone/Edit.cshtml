@@ -1,0 +1,88 @@
+﻿@model Business.DataObject.ZoneModel
+
+@{
+    ViewBag.Title = "Edit";
+
+    <!-- Theme JS files -->
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    <!-- /theme JS files -->
+}
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-home2 position-left"></i> Manage</a></li>
+                <li class="active">zone</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- Users content -->
+        @using (Html.BeginForm("Edit", "Zone", null, FormMethod.Post, new { @class = "form-horizontal form-validate-jquery" }))
+        {
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Manage Zone</h5>
+                    <div class="heading-elements">
+                        <ul class="icons-list"></ul>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <fieldset>
+                                @Html.HiddenFor(model => model.zoneId)
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label">Zone Name:</label>
+                                    <div class="col-lg-9">
+                                        @Html.EditorFor(model => model.zoneName, new { htmlAttributes = new { @class = "form-control", placeholder = "Zone Name", required = "required", tabindex = "1", autofocus = "autofocus" } })
+                                        @Html.ValidationMessageFor(model => model.zoneName, "", new { @class = "validation-error-label" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-6">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label">District:</label>
+                                    <div class="col-lg-9 multi-select-full">
+                                        @*@Html.DropDownListFor(model => model.districtCodes, new SelectList(ViewBag.District, "districtId", "districtName"), new { @class = "multiselect-select-all-filtering", required = "required", tabindex = "2", multiple = "multiple" })*@
+                                        <select class="multiselect-select-all-filtering" multiple="multiple" id="districtId" name="districtCodes">
+                                            @foreach (var item in ViewBag.District)
+                                            {
+                                                <option value="@item.districtId" selected="@(item.zoneId == Model.zoneId)" disabled="@(item.zoneId != Model.zoneId && item.districtVisible == false)">@item.districtName</option>
+                                            }
+                                        </select>
+                                        @Html.ValidationMessageFor(model => model.districtCodes, "", new { @class = "validation-error-label" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <a href="@Url.Action("Index","Zone") " class="button-back btn btn-default"><i class="icon-arrow-left13 position-left"></i> Back</a>
+                        <button type="submit" class="btn btn-primary" tabindex="3"> Submit<i class="icon-arrow-right14 position-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        }
+        <!-- /users content -->
+        <!-- Footer -->
+            <div class="footer text-muted">
+                &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+            </div>
+        <!-- /footer -->
+    </div>
+    <!-- /content area -->
+</div>
+<!-- /main content -->

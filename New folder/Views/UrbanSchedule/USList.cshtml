@@ -1,0 +1,451 @@
+﻿
+@{
+    ViewBag.Title = "List";
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/wizards/stepy.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/tables/datatables/datatables.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/datatables_basic.js")"></script>
+    @*<script type="text/javascript" src="@Url.Content("~/Content/assets/js/export/jquery.table2excel.js")"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    @*<script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/doubleScroll.js")"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/fixedColumns.min.js")"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            ShowList();
+
+            $("#toggleAll").click(function () {
+                $(".chkVillage").prop('checked', $(this).prop('checked'));
+            });
+
+        });
+        function ShowList() {
+            $('#GWData').dataTable({
+                "columnDefs": [{
+                    //"targets": 'no-sort',
+                    "targets": [0],
+                    "orderable": false,
+                },
+                {
+                    "targets": 0,
+                    "data": "Action",
+                    "render": function (data, type, row, meta) {
+                        var currentUserId = @ViewBag.currentUserId;
+                        if (row['islock'] == true) { className = 'icon-lock4' } else { className = 'icon-unlocked' }
+                        return (currentUserId == 1) ? ('<input type="checkbox" class="chkVillage" name="village_' + row['id'] + '" value="' + row['id'] + '" checked> &nbsp; <a href="Edit/' + row['id'] + '"><i class="icon-pencil7"></i></a>&nbsp;<!-- <a href="#"><i class="icon-trash"></i></a> --> <a href="#" onclick="IslockUnlock(' + row['id'] + ',' + (className == "icon-lock4" ? true : false) + ')"><i class="' + className + '"></i></a>') : '';
+                    }
+                }],
+
+                "bDestroy": true,
+                "bProcessing": true, // show progress bar
+                "serverSide": true, // process server side
+                "filter": true, // disable filter (search box)
+                "orderMulti": false, // disable multiple column at once
+                "bLengthChange": true, // disable to allow choose length option
+                "lengthMenu": [[-1, 10, 20, 50, 100], ["ALL", 10, 20, 50, 100]],
+
+                "ajax": {
+                    "url": "@Url.Action("GetUSList", "UrbanSchedule")",
+                    "type": "POST",
+                    "datatype": "json",
+                },
+
+                "columns": [
+                    { data: "id", name: "0" },
+                    { data: "RowNum", name: "1" },
+                    { data: "stateName", name: "2" },
+                    { data: "stateCode", name: "3" },
+                    { data: "dateOfCensus", name: "4" },
+                    { data: "districtName", name: "5" },
+                    { data: "districtCode", name: "6" },
+                    { data: "townName", name: "7" },
+                    { data: "townCode", name: "8" },
+                    { data: "totalWardsInTown", name: "9" },
+                    { data: "wardNo", name: "10" },
+                    { data: "pond", name: "11" },
+                    { data: "tank", name: "12" },
+                    { data: "lake", name: "13" },
+                    { data: "reservoir", name: "14" },
+                    { data: "reservoirChakDam", name: "15" },
+                    { data: "other", name: "16" },
+                    { data: "total", name: "17" },
+                ]
+            });
+            $("#gridTable_length select").select2();
+
+            $("#btnSearch").on('click', function () {
+                var zone = $('#ddlSelectedZone option:selected').text();
+                var district = $('#districtList option:selected').text();
+                var town = $('#townList option:selected').text();
+                var ward = [];
+                 $.each($("#wardList option:selected"), function () {
+                     ward.push($(this).val());
+                });
+
+                var zoneId = $('#ddlSelectedZone option:selected').val();
+                var districtId = $('#districtList option:selected').val();
+                var townId = $('#townList option:selected').val();
+
+                //if (zone != null || district != null || tehsil != null || village)
+                if (zoneId > 0 && districtId > 0 && townId > 0) {
+
+                    $('#ddlSelectedZone').css("border-color", "#ddd");
+                    $('#districtList').css("border-color", "#ddd");
+                    $('#townList').css("border-color", "#ddd");
+
+                    $('#GWData').dataTable({
+                        "columnDefs": [{
+                            //"targets": 'no-sort',
+                            "targets": [0],
+                            "orderable": false,
+                        },
+                        {
+                            "targets": 0,
+                            "data": "Action",
+                            "render": function (data, type, row, meta) {
+                                var currentUserId = @ViewBag.currentUserId;
+                                if (row['islock'] == true) { className = 'icon-lock4' } else { className = 'icon-unlocked' }
+                                return (currentUserId == 1) ? ('<input type="checkbox" class="chkVillage" name="village_' + row['id'] + '" value="' + row['id'] + '" checked> &nbsp; <a href="Edit/' + row['id'] + '"><i class="icon-pencil7"></i></a>&nbsp;<!-- <a href="#"><i class="icon-trash"></i></a> --> <a href="#" onclick="IslockUnlock(' + row['id'] + ',' + (className == "icon-lock4" ? true : false) + ')"><i class="' + className + '"></i></a>') : '';
+                            }
+                        }],
+
+                        "bDestroy": true,
+                        "bProcessing": true, // show progress bar
+                        "serverSide": true, // process server side
+                        "filter": true, // disable filter (search box)
+                        "orderMulti": false, // disable multiple column at once
+                        "bLengthChange": true, // disable to allow choose length option
+                        "lengthMenu": [[-1, 10, 20, 50, 100], ["ALL", 10, 20, 50, 100]],
+
+                        "ajax": {
+                            "url": "@Url.Action("GetUSList", "UrbanSchedule")",
+                            "type": "POST",
+                            "datatype": "json",
+                            "data": {
+                                zoneName: zone,
+                                districtName: district,
+                                townName: town,
+                                wardCode: ward,
+                            },
+                            "dataSrc": function (json) {
+                                HideProgress();
+                                return json.data;
+                            }
+                        },
+
+                        "columns": [
+                            { data: "id", name: "0" },
+                            { data: "RowNum", name: "1" },
+                            { data: "stateName", name: "2" },
+                            { data: "stateCode", name: "3" },
+                            { data: "dateOfCensus", name: "4" },
+                            { data: "districtName", name: "5" },
+                            { data: "districtCode", name: "6" },
+                            { data: "townName", name: "7" },
+                            { data: "townCode", name: "8" },
+                            { data: "totalWardsInTown", name: "9" },
+                            { data: "wardNo", name: "10" },
+                            { data: "pond", name: "11" },
+                            { data: "tank", name: "12" },
+                            { data: "lake", name: "13" },
+                            { data: "reservoir", name: "14" },
+                            { data: "reservoirChakDam", name: "15" },
+                            { data: "other", name: "16" },
+                            { data: "total", name: "17" },
+                        ],
+                        scrollY: 300,
+                        scrollX: true,
+                        scrollCollapse: true,
+                        paging: true,
+                        fixedColumns: false,
+                        fixedHeader: true,
+                    });
+                }
+                else {
+                    if (zoneId > 0) {
+                        $('#ddlSelectedZone').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#ddlSelectedZone').css("border-color", "#f51706");
+                    }
+
+                    if (districtId > 0) {
+                        $('#districtList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#districtList').css("border-color", "#f51706");
+                    }
+
+                    if (townId > 0) {
+                        $('#townList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#townList').css("border-color", "#f51706");
+                    }
+                }
+                //$('.datatable-scroll').doubleScroll();
+            });
+        }
+    </script>
+
+    //Loader Script
+    <script type="text/javascript">
+        function ShowProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.addClass('show');
+            });
+        }
+        function HideProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.removeClass('show');
+            });
+        }
+        $(function () {
+            $('#btnSearch').click(function () {
+                var zoneId = $('#ddlSelectedZone option:selected').val();
+                var districtId = $('#districtList option:selected').val();
+                var townId = $('#townList option:selected').val();
+                if (zoneId > 0 && districtId > 0 && townId > 0) {
+                    ShowProgress();
+                }
+            });
+        });
+
+        function IslockUnlock(id, islockUnlock) {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.addClass('show');
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("IsLockUnlock", "UrbanSchedule")',
+                    dataType: 'json',
+                    data: {
+                        Id: id,
+                        lockUnlock: islockUnlock,
+                    },
+                    success: function (response) {
+                        if (StatusCode = 200)
+                            $("#btnSearch").click()
+                    },
+                    error: function (msg) {
+                        alert("Error occured!!")
+                    }
+                });
+            });
+        };
+
+    </script>
+}
+
+<div class="loading">
+    <img src="~/Content/assets/images/loader.gif" alt="loader gif" />
+</div>
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> US DATA</a></li>
+                <li class="active">List form</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">Urban Schedule</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list"></ul>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-lg-1 control-label">Zone:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="ddlSelectedZone" name="zone">
+                                    <option value="0">Please select</option>
+                                    @foreach (var item in ViewBag.Zone)
+                                    {
+                                        <option value="@item.zoneId">@item.zoneName</option>
+                                    }
+                                </select>
+                            </div>
+                            <label class="col-lg-1 control-label">District:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="districtList" name="district"></select>
+                            </div>
+                            <label class="col-lg-1 control-label">Town:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="townList" name="tehsil"></select>
+                            </div>
+                            <label class="col-lg-1 control-label" hidden="hidden">Ward:</label>
+                            <div class="col-lg-2 multi-select-full" hidden="hidden">
+                                <select class="multiselect-select-all-filtering" multiple="multiple" id="wardList" name="village"></select>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="btnSearch">Apply <i class="icon-search4"></i></button>
+                        </div>
+                        <div class="form-group pull-right">
+                            <div class="col-lg-12">
+                                @*<button type="button" class="btn btn-primary" id="btnSearch">Submit <i class="icon-search4"></i></button>*@
+                                @*@{
+                                        if (ViewBag.currentUserId == 1)
+                                        {
+                                            <button type="button" class="btn btn-primary" id="btnPrint">Print <i class="icon-printer2"></i></button>
+                                        }
+                                    }*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="GWData">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="toggleAll" checked /> Action</th>
+                        <th>RowNum</th>
+                        <th>State Name</th>
+                        <th>State Code</th>
+                        <th>Date Of Census</th>
+                        <th>District Name</th>
+                        <th>District Code</th>
+                        <th>Town Name</th>
+                        <th>Town Code</th>
+                        <th>1. <br />Total Wards in Town<br /></th>
+                        <th>2.1<br />Ward No</th>
+                        <th>2.2<br />Pond</th>
+                        <th>2.3<br />Tank</th>
+                        <th>2.4<br />Lake</th>
+                        <th>2.5<br />Reservoir</th>
+                        <th>2.6<br />Reservoir/ChakDam</th>
+                        <th>2.7<br />Other</th>
+                        <th>2.8<br />Total</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <!-- /state saving -->
+    </div>
+    <!-- /state saving -->
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+    <!-- /content area -->
+</div>
+<!-- /main content -->
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            $("#townList").empty();
+            $("#wardList").empty();
+            $('#wardList').multiselect('rebuild');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetDistrict", "UrbanSchedule")',
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#districtList").change(function () {
+            $("#townList").empty();
+            $("#wardList").empty();
+            $('#wardList').multiselect('rebuild');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetTownsByDistrictId", "UrbanSchedule")',
+                dataType: 'json',
+                data: { id: $("#districtList").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#townList").append('<option selected="selected" value="0">Please select</option>');
+                        response.map(ar => {
+                            $("#townList").append($("<option></option>").val(ar[0].townCode).html(ar[0].townName));
+                        });
+
+                        //$.each(response, function () {
+                        //    $("#townList").append($("<option></option>").val(this['townCode']).html(this['townName']));
+                        //});
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $('#wardList').multiselect({
+            includeSelectAllOption: true
+        });
+
+        $("#townList").change(function () {
+            $("#wardList").empty();
+            $('#wardList').multiselect('rebuild');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetWardByTownId", "UrbanSchedule")',
+                dataType: 'json',
+                data: { id: $("#townList").val() },
+                success: function (response) {
+                    if (response.length > 0) {
+                        $.each(response, function () {
+                            $("#wardList").append($("<option></option>").val(this['wardCode']).html(this['wardName']));
+                        });
+                        $('#wardList').multiselect('rebuild');
+                        $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                    } else {
+                        $('#wardList').multiselect('rebuild');
+                        $("#wardList").empty();
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+    });
+</script>

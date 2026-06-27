@@ -1,0 +1,319 @@
+﻿@model Business.DataObject.UrbanScheduleFormModel
+@{
+    ViewBag.Title = "Index";
+    @*<script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/wizards/stepy.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/tables/datatables/datatables.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/datatables_basic.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/export/jquery.table2excel.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+        <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/components_loaders.js")"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+}
+
+<div class="content-wrapper">
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-home2 position-left"></i> Manage</a></li>
+                <li class="active">Urban Schedule for Water Bodies</li>
+            </ul>
+        </div>
+    </div>
+    <form class="stepy-basic" action="~/UrbanSchedule/index" method="post">
+        <div class="row">
+            <div class="form-horizontal">
+                @*User Roles*@
+                <div class="panel panel-flat">
+                    <div class="panel-heading">
+                        <fieldset>
+                            <legend class="text-semibold"><i class="icon-reading position-left"></i>Urban Schedule for Water Bodies </legend>
+                        </fieldset>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group" id="ddlUserRole">
+                                        <label class="col-lg-3 control-label"><b>રાજ્ય:</b></label>
+                                        <div class="col-lg-9">
+                                            @Html.DropDownListFor(model => model.stateCode, new List<SelectListItem>
+                                          {
+                                              new SelectListItem{ Text="Gujarat", Value = "24" },
+                                          }, "--Select--", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group" id="ddlDistrict">
+                                        <label class="col-lg-3 control-label"><b>જિલ્લો :</b> </label>
+                                        <div class="col-lg-9  multi-select-full">
+                                            <select class="form-control" id="districtList" name="districtCode"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" id="ddlWard">
+                                        <label class="col-lg-3 control-label"><b>વોર્ડ :</b></label>
+                                        <div class="col-lg-9  multi-select-full">
+                                            <select class="form-control" id="wardList" name="wardCode"></select>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group" id="ddlZone">
+                                        <label class="col-lg-3 control-label">ઝોન :</label>
+                                        <div class="col-lg-9">
+                                            <select class="form-control" id="ddlSelectedZone" name="zone">
+                                                <option value="0">Please select</option>
+                                                @foreach (var item in ViewBag.Zone)
+                                                {
+                                                    <option value="@item.zoneId">@item.zoneName</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" id="ddlTown">
+                                        <label class="col-lg-3 control-label"><b>શહેર/મ્યુનિસીપાલીટી :</b></label>
+                                        <div class="col-lg-9">
+                                            <select class="form-control" id="townList" name="townCode"></select>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*Password*@
+
+                <div class="panel panel-flat">
+                    <div class="panel-body">
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>1. શહેર/મ્યુનિશીપાલીટી  માં આવેલ કુલ વોર્ડ ની સંખ્યા :-</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.totalWardsInTown, new { @class = "form-control", placeholder = "યોજના નો અનુક્રમ નંબર" })
+                                                @*@Html.TextBox("યોજના નો અનુક્રમ નંબર", null, new { @class = "form-control", placeholder = "યોજના નો અનુક્રમ નંબર" })*@
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-12 control-label"><b>2.  વોટરબોડીની ભરેલ યાદી પ્રમાણે વોર્ડ તથા વોટરબોડીના પ્રકાર મુજબ  વોટરબોડીની સંખ્યા :-</b> </label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>2.1 વોર્ડ નં:-</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.wardNo, new { @class = "form-control", placeholder = "વોર્ડ નં" })
+                                                @Html.TextBox("વોર્ડ નં", null, new { @class = "form-control", placeholder = "વોર્ડ નં" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>2.2 તલાવડી (Pond):-</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.pond, new { @class = "form-control", placeholder = "તલાવડી" })
+                                        @*@Html.TextBox("તલાવડી", null, new { @class = "form-control", placeholder = "તલાવડી" })*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>2.2 તળાવ (Tank):-</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.tank, new { @class = "form-control", placeholder = "તળાવ" })
+                                                @*@Html.TextBox("તળાવ", null, new { @class = "form-control", placeholder = "તળાવ" })*@
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"><b>2.3. સરોવર (Lake):-</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.lake, new { @class = "form-control", placeholder = "સરોવર" })
+                                        @*@Html.TextBox("સરોવર", null, new { @class = "form-control", placeholder = "સરોવર" })*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>2.4. જળાશય (Reservoir)  :-</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.reservoir, new { @class = "form-control", placeholder = "જળાશય" })
+                                                @*@Html.TextBox("જળાશય", null, new { @class = "form-control", placeholder = "જળાશય" })*@
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>2.5.  જળસંચય યોજના/ અનુશ્રવણ તળાવ/ ચેક ડેમ :-</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.reservoirChakDam, new { @class = "form-control", placeholder = "જળસંચય યોજના/ અનુશ્રવણ તળાવ/ ચેક ડેમ" })
+                                                @*@Html.TextBox("જળાશય", null, new { @class = "form-control", placeholder = "જળસંચય યોજના/ અનુશ્રવણ તળાવ/ ચેક ડેમ" })*@
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <label class="col-lg-5 control-label"><b>2.6  બીજા કોઈ પણ :-</b></label>
+                                            <div class="col-lg-7">
+                                                @Html.TextBoxFor(model => model.other, new { @class = "form-control", placeholder = "બીજા કોઈ પણ" })
+                                                @*@Html.TextBox("જળાશય", null, new { @class = "form-control", placeholder = "બીજા કોઈ પણ" })*@
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-lg-5 control-label"> <b>કુલ (કોલમ(૩) થી (૮):-</b></label>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(model => model.totalCount, new { @class = "form-control", placeholder = "જળસંચય યોજના/ અનુશ્રવણ તળાવ/ ચેક ડેમ" })
+                                        @*@Html.TextBox("જળાશય", null, new { @class = "form-control", placeholder = "બીજા કોઈ પણ" })*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="submit" value="Submit" class="btn btn-primary col-md-offset-4" />
+    </form>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            $("#townList").empty();
+            $("#wardList").empty();
+            $.ajax({
+                 type: 'POST',
+                url: '@Url.Action("GetDistrict", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#districtList").change(function () {
+        $("#townList").empty();
+        $("#wardList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetTownsByDistrictId", "WaterBodiesSchedule")',
+                dataType: 'json',
+                data: { id: $("#districtList").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#townList").append('<option selected="selected" value="0">Please select</option>');
+                        response.map(ar => {
+                            $("#townList").append($("<option></option>").val(ar[0].townCode).html(ar[0].townName));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#townList").change(function () {
+            $("#wardList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetWardByTownId", "WaterBodiesSchedule")',
+                dataType: 'json',
+                data: { id: $("#townList").val() },
+
+                success: function (response) {
+
+                    if (response.length > 0) {
+                        $("#wardList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#wardList").append($("<option></option>").val(this['wardCode']).html(this['wardName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+    });
+</script>

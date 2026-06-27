@@ -1,0 +1,41 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+
+    <!-- Theme JS files -->
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    <!-- /theme JS files -->
+}
+
+<h2>Dashboard</h2>
+
+@*@Request.Url.Authority
+
+<br />
+
+@Request.Url.AbsolutePath
+
+<br />
+
+@Request.Url.Scheme
+
+<br />
+
+@Request.Url.Host
+
+<br />
+
+@Request.Url.AbsoluteUri
+
+<br />
+
+@Request.Url.AbsoluteUri
+
+<br />
+
+@Request.ApplicationPath.TrimEnd('/')
+
+<br />
+
+@(HttpContext.Current.Request.Url.Scheme + "://" + @HttpContext.Current.Request.Url.Authority + @HttpContext.Current.Request.ApplicationPath.TrimEnd('/') + "/")*@
+

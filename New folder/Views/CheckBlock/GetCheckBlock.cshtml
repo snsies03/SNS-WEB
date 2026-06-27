@@ -1,0 +1,520 @@
+﻿
+@{
+    ViewBag.Title = "List";
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/wizards/stepy.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/tables/datatables/datatables.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/datatables_basic.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            ShowList();
+        });
+
+        function ShowList() {
+            $('#CBData').dataTable({
+                "columnDefs": [{
+                    "targets": [0],
+                    "orderable": false,
+                },
+                {
+                    "targets": 0,
+                    "data": "Action",
+                    "render": function (data, type, row, meta) {
+                        var currentUserId = @ViewBag.currentUserId;
+                        //return (currentUserId == 1) ? ('<a href="Edit/' + row['Id'] + '"><i class="icon-pencil7"></i></a>') : '';
+                        return '<a href="Edit/' + row['Id'] + '"><i class="icon-pencil7"></i></a>';
+                    }
+                }],
+
+                "bDestroy": true,
+                "bProcessing": true, // show progress bar
+                "serverSide": true, // process server side
+                "filter": true, // disable filter (search box)
+                "orderMulti": false, // disable multiple column at once
+                "bLengthChange": true, // disable to allow choose length option
+                "lengthMenu": [[-1, 10, 20, 50, 100], ["ALL", 10, 20, 50, 100]],
+
+                "ajax": {
+                    "url": "@Url.Action("GetCheckBlock", "CheckBlock")",
+                    "type": "POST",
+                    "datatype": "json",
+                },
+
+                "columns": [
+                    { data: "Id", name: "0" },
+                    { data: "RowNum", name: "1" },
+                    //{ data: "zoneId", name: "2" },
+                    { data: "zoneName", name: "13" },
+                    //{ data: "districtId", name: "3" },
+                    { data: "districtName", name: "14" },
+                    //{ data: "blockId", name: "4" },
+                    { data: "blockName", name: "15" },
+                    //{ data: "villageId", name: "5" },
+                    //{ data: "townId", name: "6" },
+                    { data: "townName", name: "16" },
+                    //{ data: "wardId", name: "7" },
+                    { data: "chooseList", name: "8" },
+                    //{ data: "frontImage1", name: "9" },
+                    //{ data: "backImage1", name: "10" },
+                    //{ data: "frontImage2", name: "11" },
+                    //{ data: "backImage2", name: "12" },
+                ]
+            });
+
+            $("#gridTable_length select").select2();
+
+            $("#btnSearch").on('click', function () {
+                var zone = $('#ddlSelectedZone option:selected').text();
+                var district = $('#districtList option:selected').text();
+                var tehsil = $('#blockList option:selected').text();
+                var town = $('#townList option:selected').text();
+                //var village = [];
+                // $.each($("#villageList option:selected"), function () {
+                //     village.push($(this).val());
+                //});
+
+                //var town = $('#townList option:selected').text();
+                //var ward = [];
+                //$.each($("#wardList option:selected"), function () {
+                //    ward.push($(this).val());
+                //});
+
+                var zoneId = $('#ddlSelectedZone option:selected').val();
+                var districtId = $('#districtList option:selected').val();
+                var tehsilId = $('#blockList option:selected').val();
+                var townId = $('#townList option:selected').val();
+
+                if (zoneId > 0 && districtId > 0 && tehsilId > 0 || townId > 0) {
+                    ShowProgress();
+                    $('#ddlSelectedZone').css("border-color", "#ddd");
+                    $('#districtList').css("border-color", "#ddd");
+                    //$('#blockList').css("border-color", "#ddd");
+                    //$('#townList').css("border-color", "#ddd");
+
+                    $('#CBData').dataTable({
+                        "columnDefs": [{
+                            "targets": [0],
+                            "orderable": false,
+                        },
+                        {
+                            "targets": 0,
+                            "data": "Action",
+                            "render": function (data, type, row, meta) {
+                                var currentUserId = @ViewBag.currentUserId;
+                                //return (currentUserId == 1) ? ('<a href="Edit/' + row['Id'] + '"><i class="icon-pencil7"></i></a>') : '';
+                                return '<a href="Edit/' + row['Id'] + '"><i class="icon-pencil7"></i></a>';
+                            }
+                        }],
+
+                        "bDestroy": true,
+                        "bProcessing": true, // show progress bar
+                        "serverSide": true, // process server side
+                        "filter": true, // disable filter (search box)
+                        "orderMulti": false, // disable multiple column at once
+                        "bLengthChange": true, // disable to allow choose length option
+                        "lengthMenu": [[-1, 10, 20, 50, 100], ["ALL", 10, 20, 50, 100]],
+
+                        "ajax": {
+                            "url": "@Url.Action("GetCheckBlock", "CheckBlock")",
+                            "type": "POST",
+                            "datatype": "json",
+                            "data": {
+                                zoneName: zone,
+                                districtName: district,
+                                tehsilName: tehsil,
+                                townName: town,
+                            },
+                            "dataSrc": function (json) {
+                                HideProgress();
+                                return json.data;
+                            }
+                        },
+
+                        "columns": [
+                            { data: "Id", name: "0" },
+                            { data: "RowNum", name: "1" },
+                            //{ data: "zoneId", name: "2" },
+                            { data: "zoneName", name: "13" },
+                            //{ data: "districtId", name: "3" },
+                            { data: "districtName", name: "14" },
+                            //{ data: "blockId", name: "4" },
+                            { data: "blockName", name: "15" },
+                            //{ data: "villageId", name: "5" },
+                            //{ data: "townId", name: "6" },
+                            { data: "townName", name: "16" },
+                            //{ data: "wardId", name: "7" },
+                            { data: "chooseList", name: "8" },
+                            //{ data: "frontImage1", name: "9" },
+                            //{ data: "backImage1", name: "10" },
+                            //{ data: "frontImage2", name: "11" },
+                            //{ data: "backImage2", name: "12" },
+                            //{ data: "backImage2", name: "12" },
+                        ]
+                    });
+                }
+                else {
+                    if (zoneId > 0) {
+                        $('#ddlSelectedZone').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#ddlSelectedZone').css("border-color", "#f51706");
+                    }
+
+                    if (districtId > 0) {
+                        $('#districtList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#districtList').css("border-color", "#f51706");
+                    }
+
+                    if (tehsilId > 0 ) {
+                        $('#blockList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#blockList').css("border-color", "#f51706");
+                    }
+
+                    if (townId > 0) {
+                        $('#townList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#townList').css("border-color", "#f51706");
+                    }
+                }
+            });
+        }
+    </script>
+
+    //Loader Script
+    <script type="text/javascript">
+        function ShowProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.addClass('show');
+            });
+        }
+        function HideProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.removeClass('show');
+            });
+        }
+    </script>
+}
+
+<div class="loading">
+    <img src="~/Content/assets/images/loader.gif" alt="loader gif" />
+</div>
+
+<!-- Main content -->
+<div class="content-wrapper">
+    @if (ViewBag.Result > 0)
+    {
+        <div class="alert alert-success" id="success-alert" style="width:100%; height:60px;">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <strong>Success! </strong>
+            Record Has been Inserted.
+        </div>
+    }
+
+    @if (ViewBag.Result == 0)
+    {
+        <div class="alert alert-danger" id="danger-alert" style="width:100%; height:60px;">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <strong>Failure! </strong>
+            No Record has been inserted
+        </div>
+    }
+
+    @if (ViewBag.isUpdated == 0)
+    {
+        <div class="alert alert-success" id="success-alert" style="width:100%; height:60px;">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <strong>Success! </strong>
+            Record has been Updated.
+        </div>
+    }
+    @if (ViewBag.isUpdated > 0)
+    {
+        <div class="alert alert-danger" id="danger-alert" style="width:100%; height:60px;">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <strong>Failure! </strong>
+            No Record has been Updated.
+        </div>
+    }
+
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-home2 position-left"></i>Block Check</a></li>
+                <li class="active">Block Check List</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">Block Check</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list"></ul>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <div class="col-lg-12">
+                                <label class="radio-inline">
+                                    <input type="radio" name="radio-inline-left" class="styled" id="chkVillage" checked="checked">
+                                    Village
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="radio-inline-left" class="styled" id="chkWard">
+                                    Ward
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="panelVillage">
+                            <label class="col-lg-1 control-label">Zone:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="ddlSelectedZone" name="zone">
+                                    <option value="0">Please select</option>
+                                    @foreach (var item in ViewBag.Zone)
+                                    {
+                                        <option value="@item.zoneId">@item.zoneName</option>
+                                    }
+                                </select>
+                            </div>
+                            <label class="col-lg-1 control-label">District:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="districtList" name="district"></select>
+                            </div>
+
+                            <div id="panelBlock">
+                                <label class="col-lg-1 control-label">Tehsil:</label>
+                                <div class="col-lg-2">
+                                    <select class="form-control" id="blockList" name="tehsil"></select>
+                                </div>
+                                @*<label class="col-lg-1 control-label">Village:</label>
+                                    <div class="col-lg-2 multi-select-full">
+                                        <select class="multiselect-select-all-filtering" multiple="multiple" id="villageList" name="village"></select>
+                                    </div>*@
+                            </div>
+
+                            <div id="panelTown" hidden="hidden">
+                                <label class="col-lg-1 control-label">Town:</label>
+                                <div class="col-lg-2">
+                                    <select class="form-control" id="townList" name="tehsil"></select>
+                                </div>
+                                @*<label class="col-lg-1 control-label">Ward:</label>
+                                    <div class="col-lg-2 multi-select-full">
+                                        <select class="multiselect-select-all-filtering" multiple="multiple" id="wardList" name="village"></select>
+                                    </div>*@
+                            </div>
+
+                            <div class="col-lg-3">
+                                <button type="button" class="btn btn-primary" id="btnSearch">Apply <i class="icon-search4"></i></button>
+                                <button type="button" class="btn bg-primary pull-right" onclick="@("window.location.href='" + @Url.Action("Add", "CheckBlock") + "'");"><i class="icon-plus2 position-left"></i> Add</button>
+
+                            </div>
+                        </div>
+                        @*<div class="form-group pull-right">
+                                <div class="col-lg-12">
+                                    <button type="button" class="btn btn-primary" id="btnSearch">Apply <i class="icon-search4"></i></button>
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="CBData">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>SrNo</th>
+                        <th>zoneName</th>
+                        <th>districtName</th>
+                        <th>blockName</th>
+                        @*<th>villageId</th>*@
+                        <th>townName</th>
+                        @*<th>wardId</th>*@
+                        <th>chooseList</th>
+                        @*<th>frontImage1</th>*@
+                        @*<th>backImage1</th>*@
+                        @*<th>frontImage2</th>*@
+                        @*<th>backImage2</th>*@
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <!-- /state saving -->
+    </div>
+    <!-- /state saving -->
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+    <!-- /content area -->
+</div>
+<!-- /main content -->
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $('#chkVillage').change(function () {
+            if (this.checked) {
+                $("#panelBlock").show();
+                $("#panelTown").hide();
+                $("#districtList").val('0');
+            }
+        });
+        $('#chkWard').change(function () {
+            if (this.checked) {
+                $("#panelBlock").hide();
+                $("#panelTown").show();
+                $("#districtList").val('0');
+            }
+        });
+
+        var userRole = parseInt(@ViewBag.currentUserId);
+        $("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            $("#blockList").empty();
+            $("#townList").empty();
+            $("#villageList").empty();
+            $("#wardList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetDistrict", "WaterBodiesSchedule")',
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#districtList").change(function () {
+            $("#blockList").empty();
+            $("#townList").empty();
+            $("#villageList").empty();
+            $("#wardList").empty();
+            $.ajax({
+                type: 'POST',
+                url: ($('#chkVillage').is(":checked")) ? '@Url.Action("GetBlocksByDistrictId", "WaterBodiesSchedule")' : '@Url.Action("GetTownsByDistrictId", "WaterBodiesSchedule")',
+                dataType: 'json',
+                data: { id: $("#districtList").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        if ($('#chkVillage').is(":checked")) {
+                            $("#blockList").append('<option selected="selected" value="0">Please select</option>');
+                            $.each(response, function () {
+                                $("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                            });
+                        } else {
+                            $("#townList").append('<option selected="selected" value="0">Please select</option>');
+                            $.each(response[0], function () {
+                                $("#townList").append($("<option></option>").val(this['townCode']).html(this['townName']));
+                            });
+                        }
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        //$('#villageList').multiselect({
+        //    includeSelectAllOption: true
+        //});
+
+        @*$("#blockList").change(function () {
+            $("#villageList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetVillageByBlockId", "WaterBodiesSchedule")',
+                dataType: 'json',
+                data: { id: $("#blockList").val() },
+                success: function (response) {
+                    if (response.length > 0) {
+                        $.each(response, function () {
+                            $("#villageList").append($("<option></option>").val(this['villageCode']).html(this['villageName']));
+                        });
+                        $('#villageList').multiselect('rebuild');
+                        $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                    } else {
+                        $("#villageList").empty();
+                        $('#villageList').multiselect('rebuild');
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });*@
+
+        //$('#townList').multiselect({
+        //    includeSelectAllOption: true
+        //});
+
+         @*$("#townList").change(function () {
+            $("#wardList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetWardByTownId", "WaterBodiesSchedule")',
+                dataType: 'json',
+                data: { id: $("#townList").val() },
+                success: function (response) {
+                    if (response.length > 0) {
+                        $.each(response, function () {
+                            $("#wardList").append($("<option></option>").val(this['wardCode']).html(this['wardName']));
+                        });
+                        $('#wardList').multiselect('rebuild');
+                        $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                    } else {
+                        $("#wardList").empty();
+                        $('#wardList').multiselect('rebuild');
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });*@
+    });
+</script>
+
+

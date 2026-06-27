@@ -1,0 +1,283 @@
+﻿@model Business.DataObject.ProgressModel
+
+@{
+    ViewBag.Title = "Export To Excel";
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    <style type="text/css">
+        .loader {
+            top: 0;
+            left: 0;
+            position: fixed;
+            opacity: 0.8;
+            z-index: 10000000;
+            background: Black;
+            height: 100%;
+            width: 100%;
+            margin: auto;
+        }
+
+        .strip-holder {
+            top: 50%;
+            -webkit-transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+            transform: translateY(-50%);
+            left: 50%;
+            margin-left: -50px;
+            position: relative;
+        }
+
+        .strip-1,
+        .strip-2,
+        .strip-3 {
+            width: 20px;
+            height: 20px;
+            background: #0072bc;
+            position: relative;
+            -webkit-animation: stripMove 2s ease infinite alternate;
+            animation: stripMove 2s ease infinite alternate;
+            -moz-animation: stripMove 2s ease infinite alternate;
+        }
+
+        .strip-2 {
+            -webkit-animation-duration: 2.1s;
+            animation-duration: 2.1s;
+            background-color: #23a8ff;
+        }
+
+        .strip-3 {
+            -webkit-animation-duration: 2.2s;
+            animation-duration: 2.2s;
+            background-color: #89d1ff;
+        }
+
+        @@-webkit-keyframes stripMove {
+            0% {
+                transform: translate3d(0px, 0px, 0px);
+                -webkit-transform: translate3d(0px, 0px, 0px);
+                -moz-transform: translate3d(0px, 0px, 0px);
+            }
+
+            50% {
+                transform: translate3d(0px, 0px, 0px);
+                -webkit-transform: translate3d(0px, 0px, 0px);
+                -moz-transform: translate3d(0px, 0px, 0px);
+                transform: scale(4, 1);
+                -webkit-transform: scale(4, 1);
+                -moz-transform: scale(4, 1);
+            }
+
+            100% {
+                transform: translate3d(-50px, 0px, 0px);
+                -webkit-transform: translate3d(-50px, 0px, 0px);
+                -moz-transform: translate3d(-50px, 0px, 0px);
+            }
+        }
+
+        @@-moz-keyframes stripMove {
+            0% {
+                transform: translate3d(-50px, 0px, 0px);
+                -webkit-transform: translate3d(-50px, 0px, 0px);
+                -moz-transform: translate3d(-50px, 0px, 0px);
+            }
+
+            50% {
+                transform: translate3d(0px, 0px, 0px);
+                -webkit-transform: translate3d(0px, 0px, 0px);
+                -moz-transform: translate3d(0px, 0px, 0px);
+                transform: scale(4, 1);
+                -webkit-transform: scale(4, 1);
+                -moz-transform: scale(4, 1);
+            }
+
+            100% {
+                transform: translate3d(50px, 0px, 0px);
+                -webkit-transform: translate3d(50px, 0px, 0px);
+                -moz-transform: translate3d(50px, 0px, 0px);
+            }
+        }
+
+        @@keyframes stripMove {
+            0% {
+                transform: translate3d(-50px, 0px, 0px);
+                -webkit-transform: translate3d(-50px, 0px, 0px);
+                -moz-transform: translate3d(-50px, 0px, 0px);
+            }
+
+            50% {
+                transform: translate3d(0px, 0px, 0px);
+                -webkit-transform: translate3d(0px, 0px, 0px);
+                -moz-transform: translate3d(0px, 0px, 0px);
+                transform: scale(4, 1);
+                -webkit-transform: scale(4, 1);
+                -moz-transform: scale(4, 1);
+            }
+
+            100% {
+                transform: translate3d(50px, 0px, 0px);
+                -webkit-transform: translate3d(50px, 0px, 0px);
+                -moz-transform: translate3d(50px, 0px, 0px);
+            }
+        }
+    </style>
+}
+
+<div class="loader" id="AjaxLoader" style="display:none;">
+    <div class="strip-holder">
+        <div class="strip-1"></div>
+        <div class="strip-2"></div>
+        <div class="strip-3"></div>
+    </div>
+</div>
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> PROGRESS REPORT</a></li>
+                <li class="active">Mi6 Progress Report</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">Export Progress Report</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list"></ul>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    @using (Html.BeginForm("Index", "Progress", null, FormMethod.Post))
+                    {
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="col-lg-1 control-label">Zone:</label>
+                                <div class="col-lg-2">
+                                    <select class="form-control" id="ddlSelectedZone" name="zoneId">
+                                        <option value="0">Please select</option>
+                                        @foreach (var item in ViewBag.Zone)
+                                        {
+                                            <option value="@item.zoneId">@item.zoneName</option>
+                                        }
+                                    </select>
+                                    @Html.ValidationMessageFor(x => x.zoneId, String.Empty, new { @style = "color:red;" })
+                                </div>
+
+                                <label class="col-lg-1 control-label">District:</label>
+                                <div class="col-lg-2">
+                                    <select class="form-control" id="districtList" name="districtId"></select>
+                                    @Html.ValidationMessageFor(x => x.districtId, String.Empty, new { @style = "color:red;" })
+                                </div>
+                                <div class="col-lg-2">
+                                    <input type="submit" value="Export" class="btn btn-primary" id="btnExport" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <!-- /state saving -->
+    </div>
+    <!-- /state saving -->
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+    <!-- /content area -->
+</div>
+<!-- /main content -->
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            $.ajax({
+                 type: 'POST',
+                url: '@Url.Action("GetDistrict", "SurfaceWater")',
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+    });
+
+    //$("#btnExport").click(function () {
+    //    $('#AjaxLoader').show();
+    //});
+
+    @*if(@Business.DataObject.ProgressReportContains.closeLoader == true)
+    {
+        @Business.DataObject.ProgressReportContains.closeLoader = false;
+        $('#AjaxLoader').hide();
+    }*@
+
+    @*$("#btnExport").click(function (e) {
+        e.preventDefault();
+
+        var zoneCode = $('#ddlSelectedZone option:selected').val();
+        var districtCode = $('#districtList option:selected').val();
+
+        if (zoneCode > 0 && districtCode > 0) {
+            $('#ddlSelectedZone').css("border-color", "#ddd");
+            $('#districtList').css("border-color", "#ddd");
+
+            $('form').submit(function () {
+                $('input[type=submit]', this).attr('disabled', 'disabled');
+            });
+
+            $("form").submit();
+
+            $.ajax({
+                url: "@Url.Action("Index", "Progress")",
+                type: "POST",
+                dataType: 'json',
+                data: {
+                    zoneId: zoneCode,
+                    DistrictId: districtCode,
+                },
+                success: function (response) {
+                    alert("success!")
+                },
+                error: function (response) {
+                    alert("error")
+                }
+            });
+        }
+        else {
+
+            if (zoneCode > 0) {
+                $('#ddlSelectedZone').css("border-color", "#ddd");
+            }
+            else {
+                $('#ddlSelectedZone').css("border-color", "#f51706");
+            }
+
+            if (districtCode > 0) {
+                $('#districtList').css("border-color", "#ddd");
+            }
+            else {
+                $('#districtList').css("border-color", "#f51706");
+            }
+        }
+    });*@
+</script>

@@ -1,0 +1,16 @@
+﻿
+@model Business.DataObject.UsersRoles
+
+<div class="form-group">
+    <label class="col-lg-3 control-label">Block/Tehsil:</label>
+    <div class="col-lg-9 multi-select-full">
+        @Html.DropDownListFor(model => model.blockTehsilId, new List<SelectListItem>
+        {
+            new SelectListItem{ Text="Cheese", Value = "1" },
+            new SelectListItem{ Text="Tomatoes", Value = "2" },
+            new SelectListItem{ Text="Mozzarella", Value = "3" },
+            new SelectListItem{ Text="Mushrooms", Value = "4" },
+        }, new { @class = "multiselect-select-all-filtering", required = "required", tabindex = "2", multiple = "multiple" })
+    </div>
+</div>
+

@@ -1,0 +1,1153 @@
+﻿
+@{
+    ViewBag.Title = "User Track";
+    <script type='text/javascript' src='http://www.bing.com/api/maps/mapcontrol?callback=GetMap&key=AvCdhYTczv6_8XdPPeBOl9boGCvIrDMRIp-dHEnTbmX33HG5o4xevM4RrqOAWIhC' async defer></script>
+    @*<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBQB9XtmAQVvDIiBYmRptPMA19e_iV9C3s"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/moment/moment.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    @*<script type="text/javascript" src="@Url.Content("~/Content/assets/js/maps/google/basic/basic.js")"></script>*@
+}
+
+<div class="loading">
+    <img src="~/Content/assets/images/loader.gif" alt="loader gif" />
+</div>
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> USER TRACK</a></li>
+                <li class="active">User Location</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">User Track</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list"></ul>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-lg-1 control-label"></label> @*Rural/Urban:*@
+                            <div class="col-lg-2">
+                                <label class="radio-inline">
+                                    <input type="radio" name="radio-inline-left" class="styled" id="chkVillage" checked="checked">
+                                    Rural
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="radio-inline-left" class="styled" id="chkWard">
+                                    Urban
+                                </label>
+                            </div>
+                            <label class="col-lg-1 control-label">User Type:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="ddlUserType" name="userType">
+                                    <option value="4">Enumerator</option>
+                                    <option value="3">District Head</option>
+                                </select>
+                            </div>
+                            <label class="col-lg-1 control-label">Zone:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="ddlSelectedZone" name="zone">
+                                    <option value="0">Please select</option>
+                                    @foreach (var item in ViewBag.Zone)
+                                    {
+                                        <option value="@item.zoneId">@item.zoneName</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <label class="col-lg-1 control-label">District:</label>
+                            <div class="col-lg-2">
+                                <select class="form-control" id="districtList" name="district"></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div id="panelBlock">
+                                <label class="col-lg-1 control-label">Tehsil:</label>
+                                @*<div class="col-lg-2">
+                                        <select class="form-control" id="blockList" name="tehsil"></select>
+                                    </div>*@
+                                <div class="col-lg-2 multi-select-full">
+                                    <select class="multiselect-select-all-filtering" multiple="multiple" id="blockList" name="tehsil"></select>
+                                </div>
+                            </div>
+
+                            <div id="panelTown" hidden="hidden">
+                                <label class="col-lg-1 control-label">Town:</label>
+                                @*<div class="col-lg-2">
+                                        <select class="form-control" id="townList" name="town"></select>
+                                    </div>*@
+                                <div class="col-lg-2 multi-select-full">
+                                    <select class="multiselect-select-all-filtering" multiple="multiple" id="townList" name="town"></select>
+                                </div>
+                            </div>
+
+                            <label class="col-lg-1 control-label" id="lblusernm">Enumerator:</label>
+                            <div class="col-lg-5 multi-select-full">
+                                <select class="multiselect-select-all-filtering" multiple="multiple" id="EnumeratorsList" name="Enumerators"></select>
+                            </div>
+
+                            <div class="col-lg-3">
+                                <button type="button" class="btn btn-primary pull-right" id="btnSearch">Submit <i class="icon-search4"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-lg-12">
+                                <div id="myMap" style="position:relative; width:100%; height:400px;"></div>
+                                @*<div id="dvMap" class="map-container map-basic" style="position: relative; overflow: hidden;"></div>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /state saving -->
+    </div>
+    <!-- /state saving -->
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+    <!-- /content area -->
+    <!-- Primary modal -->
+    <div id="locationDetails" class="modal fade">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h6 class="modal-title pull-left" id="username"></h6>
+                    <h6 class="modal-title pull-right">Log &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h6>
+                </div>
+                <div class="modal-body" style="max-height:300px;overflow-y:auto;">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <table class="table table-bordered table-condensed table-hover table-striped" id="tblLocationInfo">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Lat</th>
+                                        <th>Long</th>
+                                        <th>Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="modal-footer">
+                        <button type="button" class="btn btn-link" data-dismiss="modal">Close</button>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+    <!-- /primary modal -->
+
+</div>
+<!-- /main content -->
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#chkVillage').change(function () {
+            if (this.checked) {
+                $("#panelBlock").show();
+                $("#panelTown").hide();
+                $("#districtList").val('0');
+                $("#blockList").empty().multiselect('rebuild');
+                $('#townList').empty().multiselect('rebuild');
+                $('#EnumeratorsList').empty().multiselect('rebuild');
+                if ($("#ddlUserType option:selected").html() != 'Enumerator') {
+                    $("#blockList").multiselect("disable");
+                    $("#townList").multiselect("disable");
+                }
+            }
+        });
+        $('#chkWard').change(function () {
+            if (this.checked) {
+                $("#panelBlock").hide();
+                $("#panelTown").show();
+                $("#districtList").val('0');
+                $("#blockList").empty().multiselect('rebuild');
+                $('#townList').empty().multiselect('rebuild');
+                $('#EnumeratorsList').empty().multiselect('rebuild');
+                if ($("#ddlUserType option:selected").html() != 'Enumerator') {
+                    $("#blockList").multiselect("disable");
+                    $("#townList").multiselect("disable");
+                }
+            }
+        });
+    });
+</script>
+
+@*Google Map User Bellow Script*@
+@*<script type="text/javascript">
+        $(document).ready(function () {
+            var Usertype;
+            $("#ddlUserType").change(function () {
+                Usertype = $("#ddlUserType option:selected").html();
+                if (Usertype != 'Enumerator') {
+                    $("#districtList").val(0);
+                    $("#blockList").empty().multiselect('rebuild');
+                    $('#townList').empty().multiselect('rebuild');
+                    $('#EnumeratorsList').empty().multiselect('rebuild');
+                    $("#blockList").multiselect("disable");
+                    $("#townList").multiselect("disable");
+                    $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    $("#lblusernm").text('DistrictHead:')
+                } else {
+                    $("#districtList").val(0);
+                    $("#blockList").empty().multiselect('rebuild');
+                    $('#townList').empty().multiselect('rebuild');
+                    $('#EnumeratorsList').empty().multiselect('rebuild');
+                    $("#blockList").multiselect("enable");
+                    $("#townList").multiselect("enable");
+                    $("#lblusernm").text('Enumerator:')
+                }
+            });
+
+            var userRole = parseInt(@ViewBag.currentUserId);
+            $("#ddlSelectedZone").change(function () {
+                $("#districtList").empty();
+                Usertype = $("#ddlUserType option:selected").html();
+                if (Usertype == 'Enumerator') {
+                    $("#blockList").empty().multiselect('rebuild');
+                    $('#townList').empty().multiselect('rebuild');
+                }
+                $("#EnumeratorsList").empty().multiselect('rebuild');
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetDistrict", "UserLocation")',
+                    dataType: 'json',
+                    data: { id: $("#ddlSelectedZone").val() },
+
+                    success: function (response) {
+                        if (response.length > 0) {
+                            $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                            $.each(response, function () {
+                                $("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                            });
+                        }
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states. - GetDistrict');
+                    }
+                });
+                return false;
+            });
+
+            $('#blockList').multiselect({
+                includeSelectAllOption: true
+            });
+            $('#townList').multiselect({
+                includeSelectAllOption: true
+            });
+
+            $("#districtList").change(function () {
+                Usertype = $("#ddlUserType option:selected").html();
+                if (Usertype == 'Enumerator') {
+                    $("#blockList").empty().multiselect('rebuild');
+                    $('#townList').empty().multiselect('rebuild');
+                }
+                $("#EnumeratorsList").empty().multiselect('rebuild');
+
+                $.ajax({
+                    type: 'POST',
+                    url: ($('#chkVillage').is(":checked")) ? '@Url.Action("GetBlocksByDistrictId", "UserLocation")' : '@Url.Action("GetTownsByDistrictId", "UserLocation")',
+                    dataType: 'json',
+                    data: { id: $("#districtList").val(), type: $("#ddlUserType option:selected").html() },
+
+                    success: function (response) {
+                        if (response.length > 0) {
+                            if ($("#ddlUserType option:selected").html() == "Enumerator") {
+                                if ($('#chkVillage').is(":checked")) {
+                                    //$("#blockList").append('<option selected="selected" value="0">Please select</option>');
+                                    //$.each(response, function () {
+                                    //    $("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                                    //});
+                                    $.each(response, function () {
+                                        $("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                                    });
+                                    $('#blockList').multiselect('rebuild');
+                                    $(".multiselect-container input").uniform({ radioClass: 'choice' });
+
+                                } else if ($('#chkWard').is(":checked")) {
+                                    //$("#townList").append('<option selected="selected" value="0">Please select</option>');
+                                    //response.map(ar => {
+                                    //    $("#townList").append($("<option></option>").val(ar[0].townCode).html(ar[0].townName));
+                                    //});
+                                    response.map(ar => {
+                                        $("#townList").append($("<option></option>").val(ar[0].townCode).html(ar[0].townName));
+                                    });
+                                    $('#townList').multiselect('rebuild');
+                                    $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                                }
+                            }
+                            else if ($("#ddlUserType option:selected").html() == "District Head") {
+
+                                console.log("hellokmf", response);
+
+                                $.each(response, function () {
+                                    $("#EnumeratorsList").append($("<option></option>").val(this['UserId']).html(this['Name']));
+                                });
+                                $('#EnumeratorsList').multiselect('rebuild');
+                                $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                            }
+                            else {
+                                if (Usertype == 'Enumerator') {
+                                    $("#blockList").empty().multiselect('rebuild');
+                                    $('#townList').empty().multiselect('rebuild');
+                                }
+                                $('#EnumeratorsList').multiselect('rebuild');
+                            }
+                        }
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states. - GetBlocks/TownByDistrictId');
+                    }
+                });
+                return false;
+            });
+
+
+            $('#EnumeratorsList').multiselect({
+                includeSelectAllOption: true
+            });
+
+            $("#blockList").change(function () {
+                $("#EnumeratorsList").empty().multiselect('rebuild');
+                var blockIds = [];
+                $.each($("#blockList option:selected"), function () {
+                    blockIds.push($(this).val());
+                });
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetEnumeratorsByBlockIdAndTownId", "UserLocation")',
+                    dataType: 'json',
+                    data: { ids: blockIds, usertype: $("#ddlUserType").val(),  flag : "Block" },
+                    success: function (response) {
+                        if (response.length > 0) {
+                            $.each(response, function () {
+                                $("#EnumeratorsList").append($("<option></option>").val(this['UserId']).html(this['Name']));
+                            });
+                            $('#EnumeratorsList').multiselect('rebuild');
+                            $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                        } else {
+                            $("#EnumeratorsList").empty();
+                            $('#EnumeratorsList').multiselect('rebuild');
+                        }
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states. - GetEnumeratorsByBlockIdAndTownId');
+                    }
+                });
+                return false;
+            });
+
+             $("#townList").change(function () {
+                 $("#EnumeratorsList").empty().multiselect('rebuild');
+                 var townIds = [];
+                 $.each($("#townList option:selected"), function () {
+                     townIds.push($(this).val());
+                 });
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetEnumeratorsByBlockIdAndTownId", "UserLocation")',
+                    dataType: 'json',
+                    data: { ids: townIds, usertype: $("#ddlUserType").val(), flag: "Town" },
+                    success: function (response) {
+                        if (response.length > 0) {
+                            $.each(response, function () {
+                                $("#EnumeratorsList").append($("<option></option>").val(this['UserId']).html(this['Name']));
+                            });
+                            $('#EnumeratorsList').multiselect('rebuild');
+                            $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                        } else {
+                            $("#EnumeratorsList").empty().multiselect('rebuild');
+                        }
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states. - GetEnumeratorsByBlockIdAndTownId');
+                    }
+                });
+                return false;
+            });
+        });
+
+        // Loader Script
+        function ShowProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.addClass('show');
+            });
+        }
+        function HideProgress() {
+            setTimeout(function () {
+                var modal = $('<div />');
+                modal.addClass("modal");
+                $('.form-horizontal').append(modal);
+                var loading = $(".loading");
+                loading.removeClass('show');
+            });
+        }
+        $(function () {
+            $('#btnSearch').click(function () {
+                var zoneId = $('#ddlSelectedZone option:selected').val();
+                var districtId = $('#districtList option:selected').val();
+
+                var tehsils = [];
+                $.each($('#blockList option:selected'), function () {
+                    tehsils.push($(this).val());
+                });
+
+                var towns = [];
+                $.each($('#townList option:selected'), function () {
+                    towns.push($(this).val());
+                });
+
+                var Enumerators = [];
+                $.each($("#EnumeratorsList option:selected"), function () {
+                    Enumerators.push($(this).val());
+                });
+
+                var Usertype = $('#ddlUserType option:selected').text();
+
+                if (zoneId > 0 && districtId > 0 && (tehsils.length > 0 || towns.length > 0) && Enumerators.length > 0 && Usertype == 'Enumerator') {
+                    $('#ddlSelectedZone').css("border-color", "#ddd");
+                    $('#districtList').css("border-color", "#ddd");
+                    $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+
+                    if (Enumerators.length > 0) {
+                        $('.multiselect ').css("border-color", "#ddd");
+                        $.ajax({
+                            url: "@Url.Action("GetUserLocation", "UserLocation")",
+                            type: "POST",
+                            data: { UserId: Enumerators,},
+                            dataType: "json",
+                            success: function (response) {
+                                if (response.data.length > 0) {
+                                    var markers = JSON.parse(response.data)
+                                    //console.log("markers", markers);
+                                    //window.onload = function () {
+                                        //console.log("window.onload");
+                                        var mapOptions = {
+                                            center: new google.maps.LatLng(markers[0].lat, markers[0].lng),
+                                            zoom: 8,
+                                            mapTypeId: google.maps.MapTypeId.ROADMAP
+                                        };
+                                        //console.log("mapOptions", mapOptions);
+                                        var infoWindow = new google.maps.InfoWindow();
+                                        var map = new google.maps.Map(document.getElementById("dvMap"), mapOptions);
+                                        for (i = 0; i < markers.length; i++) {
+
+                                            var data = markers[i]
+                                            var myLatlng = new google.maps.LatLng(data.lat, data.lng);
+                                            var marker = new google.maps.Marker({
+                                                position: myLatlng,
+                                                map: map,
+                                                title: data.title
+                                            });
+                                            (function (marker, data) {
+                                                //console.log("function1", markers);
+                                                //console.log("function2", data);
+                                                google.maps.event.addListener(marker, "click", function (e) {
+                                                    infoWindow.setContent(data.description);
+                                                    infoWindow.open(map, marker);
+                                                });
+                                            })(marker, data);
+                                        }
+                                    //}
+                                }
+                            },
+                            failure: function (response) {
+                                alert(response.responseText);
+                            },
+                            error: function (response) {
+                                alert(response.responseText);
+                            }
+                        });
+                    }
+                    else {
+                        $('.multiselect ').css("border-color", "#f51706");
+                    }
+                }
+                else if (zoneId > 0 && districtId > 0 && Enumerators.length > 0 && Usertype == 'District Head') {
+
+                    $('#ddlSelectedZone').css("border-color", "#ddd");
+                    $('#districtList').css("border-color", "#ddd");
+                    $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+
+                    if (Enumerators.length > 0) {
+                        $('.multiselect ').css("border-color", "#ddd");
+                        $.ajax({
+                            url: "@Url.Action("GetUserLocation", "UserLocation")",
+                            type: "POST",
+                            data: { UserId: Enumerators,},
+                            dataType: "json",
+                            success: function (response) {
+                                if (response.data.length > 0) {
+                                    var markers = JSON.parse(response.data)
+                                    //console.log("markers", markers);
+                                    //window.onload = function () {
+                                        //console.log("window.onload");
+                                        var mapOptions = {
+                                            center: new google.maps.LatLng(markers[0].lat, markers[0].lng),
+                                            zoom: 8,
+                                            mapTypeId: google.maps.MapTypeId.ROADMAP
+                                        };
+                                        //console.log("mapOptions", mapOptions);
+                                        var infoWindow = new google.maps.InfoWindow();
+                                        var map = new google.maps.Map(document.getElementById("dvMap"), mapOptions);
+                                        for (i = 0; i < markers.length; i++) {
+
+                                            var data = markers[i]
+                                            var myLatlng = new google.maps.LatLng(data.lat, data.lng);
+                                            var marker = new google.maps.Marker({
+                                                position: myLatlng,
+                                                map: map,
+                                                title: data.title
+                                            });
+                                            (function (marker, data) {
+                                                //console.log("function1", markers);
+                                                //console.log("function2", data);
+                                                google.maps.event.addListener(marker, "click", function (e) {
+                                                    infoWindow.setContent(data.description);
+                                                    infoWindow.open(map, marker);
+                                                });
+                                            })(marker, data);
+                                        }
+                                    //}
+                                }
+                            },
+                            failure: function (response) {
+                                alert(response.responseText);
+                            },
+                            error: function (response) {
+                                alert(response.responseText);
+                            }
+                        });
+                    }
+                    else {
+                        $('#EnumeratorsList ').css("border-color", "#f51706");
+                    }
+                }
+                else
+                {
+                    if (zoneId > 0) {
+                        $('#ddlSelectedZone').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#ddlSelectedZone').css("border-color", "#f51706");
+                    }
+
+                    if (districtId > 0) {
+                        $('#districtList').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#districtList').css("border-color", "#f51706");
+                    }
+
+                    if (Usertype == 'Enumerator') {
+                        if (tehsils.length > 0 || towns.length > 0) {
+                            $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                            $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                        }
+                        else {
+                            $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                            $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                        }
+                    } else {
+                        $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                        $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    }
+
+                    if (Enumerators.length > 0) {
+                        $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                        //$('#EnumeratorsList').next('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                    }
+                }
+            });
+        });
+
+        function locationDetailsModel(id) {
+            $.ajax({
+                url: "@Url.Action("GetUserLocationDetails", "UserLocation")",
+                type: "POST",
+                data: { UserId: id, },
+                dataType: "json",
+                success: function (response) {
+                    $('#tblLocationInfo tr td').remove();
+                    var tr
+                    for (var i = 0; i < response.data.length; i++) {
+                        $('#username').html(response.data[i].Name)
+                        var timestamp = parseInt(response.data[i].TimesTamps);
+                        var datetime = moment(timestamp).toLocaleString();
+                        tr = $('<tr/>');
+                        tr.append("<td>" + moment(datetime).format("DD-MM-YYYY") + "</td>");
+                        tr.append("<td>" + moment(datetime).format('hh:mm A') + "</td>");
+                        tr.append("<td>" + response.data[i].Latitude + "</td>");
+                        tr.append("<td>" + response.data[i].Longitude + "</td>");
+                        tr.append("<td>" + response.data[i].Reason + "</td>");
+                        $("#tblLocationInfo").append(tr);
+                    }
+                    $("#locationDetails").modal('show');
+                },
+                error: function () {
+                    alert("An error has occured!!!");
+                }
+            });
+        }
+
+        function unixTime(unixtime) {
+            var u = new Date(unixtime * 1000);
+            return u.getDate() +
+                '-' + ('0' + u.getUTCMonth()).slice(-2) +
+                '-' + ('0' + u.getUTCDate()).slice(-2) +
+                ' ' + ('0' + u.getUTCHours()).slice(-2) +
+                ':' + ('0' + u.getUTCMinutes()).slice(-2) +
+                ':' + ('0' + u.getUTCSeconds()).slice(-2) +
+                '.' + (u.getUTCMilliseconds() / 1000).toFixed(3).slice(2, 5)
+        };
+    </script>*@
+
+@*Bing Map User Bellow Script*@
+<script type="text/javascript">
+    $(document).ready(function () {
+        var Usertype;
+        $("#ddlUserType").change(function () {
+            Usertype = $("#ddlUserType option:selected").html();
+            if (Usertype != 'Enumerator') {
+                $("#districtList").val(0);
+                $("#blockList").empty().multiselect('rebuild');
+                $('#townList').empty().multiselect('rebuild');
+                $('#EnumeratorsList').empty().multiselect('rebuild');
+                $("#blockList").multiselect("disable");
+                $("#townList").multiselect("disable");
+                $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                $("#lblusernm").text('DistrictHead:')
+            } else {
+                $("#districtList").val(0);
+                $("#blockList").empty().multiselect('rebuild');
+                $('#townList').empty().multiselect('rebuild');
+                $('#EnumeratorsList').empty().multiselect('rebuild');
+                $("#blockList").multiselect("enable");
+                $("#townList").multiselect("enable");
+                $("#lblusernm").text('Enumerator:')
+            }
+        });
+
+        var userRole = parseInt(@ViewBag.currentUserId);
+        $("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            Usertype = $("#ddlUserType option:selected").html();
+            if (Usertype == 'Enumerator') {
+                $("#blockList").empty().multiselect('rebuild');
+                $('#townList').empty().multiselect('rebuild');
+            }
+            $("#EnumeratorsList").empty().multiselect('rebuild');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetDistrict", "UserLocation")',
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            $("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states. - GetDistrict');
+                }
+            });
+            return false;
+        });
+
+        $('#blockList').multiselect({
+            includeSelectAllOption: true
+        });
+        $('#townList').multiselect({
+            includeSelectAllOption: true
+        });
+
+        $("#districtList").change(function () {
+            Usertype = $("#ddlUserType option:selected").html();
+            if (Usertype == 'Enumerator') {
+                $("#blockList").empty().multiselect('rebuild');
+                $('#townList').empty().multiselect('rebuild');
+            }
+            $("#EnumeratorsList").empty().multiselect('rebuild');
+
+            $.ajax({
+                type: 'POST',
+                url: ($('#chkVillage').is(":checked")) ? '@Url.Action("GetBlocksByDistrictId", "UserLocation")' : '@Url.Action("GetTownsByDistrictId", "UserLocation")',
+                dataType: 'json',
+                data: { id: $("#districtList").val(), type: $("#ddlUserType option:selected").html() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        if ($("#ddlUserType option:selected").html() == "Enumerator") {
+                            if ($('#chkVillage').is(":checked")) {
+                                //$("#blockList").append('<option selected="selected" value="0">Please select</option>');
+                                //$.each(response, function () {
+                                //    $("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                                //});
+                                $.each(response, function () {
+                                    $("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                                });
+                                $('#blockList').multiselect('rebuild');
+                                $(".multiselect-container input").uniform({ radioClass: 'choice' });
+
+                            } else if ($('#chkWard').is(":checked")) {
+                                //$("#townList").append('<option selected="selected" value="0">Please select</option>');
+                                //response.map(ar => {
+                                //    $("#townList").append($("<option></option>").val(ar[0].townCode).html(ar[0].townName));
+                                //});
+                                $.each(response[0], function () {
+                                    $("#townList").append($("<option></option>").val(this['townCode']).html(this['townName']));
+                                });
+                                //response.map(ar => {
+                                //    $("#townList").append($("<option></option>").val(ar[0].townCode).html(ar[0].townName));
+                                //});
+                                $('#townList').multiselect('rebuild');
+                                $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                            }
+                        }
+                        else if ($("#ddlUserType option:selected").html() == "District Head") {
+                            $.each(response, function () {
+                                $("#EnumeratorsList").append($("<option></option>").val(this['UserId']).html(this['Name']));
+                            });
+                            $('#EnumeratorsList').multiselect('rebuild');
+                            $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                        }
+                        else {
+                            if (Usertype == 'Enumerator') {
+                                $("#blockList").empty().multiselect('rebuild');
+                                $('#townList').empty().multiselect('rebuild');
+                            }
+                            $('#EnumeratorsList').multiselect('rebuild');
+                        }
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states. - GetBlocks/TownByDistrictId');
+                }
+            });
+            return false;
+        });
+
+
+        $('#EnumeratorsList').multiselect({
+            includeSelectAllOption: true
+        });
+
+        $("#blockList").change(function () {
+            $("#EnumeratorsList").empty().multiselect('rebuild');
+            var blockIds = [];
+            $.each($("#blockList option:selected"), function () {
+                blockIds.push($(this).val());
+            });
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetEnumeratorsByBlockIdAndTownId", "UserLocation")',
+                dataType: 'json',
+                data: { ids: blockIds, usertype: $("#ddlUserType").val(),  flag : "Block" },
+                success: function (response) {
+                    if (response.length > 0) {
+                        $.each(response, function () {
+                            $("#EnumeratorsList").append($("<option></option>").val(this['UserId']).html(this['Name']));
+                        });
+                        $('#EnumeratorsList').multiselect('rebuild');
+                        $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                    } else {
+                        $("#EnumeratorsList").empty();
+                        $('#EnumeratorsList').multiselect('rebuild');
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states. - GetEnumeratorsByBlockIdAndTownId');
+                }
+            });
+            return false;
+        });
+
+         $("#townList").change(function () {
+             $("#EnumeratorsList").empty().multiselect('rebuild');
+             var townIds = [];
+             $.each($("#townList option:selected"), function () {
+                 townIds.push($(this).val());
+             });
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetEnumeratorsByBlockIdAndTownId", "UserLocation")',
+                dataType: 'json',
+                data: { ids: townIds, usertype: $("#ddlUserType").val(), flag: "Town" },
+                success: function (response) {
+                    if (response.length > 0) {
+                        $.each(response, function () {
+                            $("#EnumeratorsList").append($("<option></option>").val(this['UserId']).html(this['Name']));
+                        });
+                        $('#EnumeratorsList').multiselect('rebuild');
+                        $(".multiselect-container input").uniform({ radioClass: 'choice' });
+                    } else {
+                        $("#EnumeratorsList").empty().multiselect('rebuild');
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states. - GetEnumeratorsByBlockIdAndTownId');
+                }
+            });
+            return false;
+        });
+    });
+
+    // Loader Script
+    function ShowProgress() {
+        setTimeout(function () {
+            var modal = $('<div />');
+            modal.addClass("modal");
+            $('.form-horizontal').append(modal);
+            var loading = $(".loading");
+            loading.addClass('show');
+        });
+    }
+    function HideProgress() {
+        setTimeout(function () {
+            var modal = $('<div />');
+            modal.addClass("modal");
+            $('.form-horizontal').append(modal);
+            var loading = $(".loading");
+            loading.removeClass('show');
+        });
+    }
+    $(function () {
+        $('#btnSearch').click(function () {
+            var zoneId = $('#ddlSelectedZone option:selected').val();
+            var districtId = $('#districtList option:selected').val();
+
+            var tehsils = [];
+            $.each($('#blockList option:selected'), function () {
+                tehsils.push($(this).val());
+            });
+
+            var towns = [];
+            $.each($('#townList option:selected'), function () {
+                towns.push($(this).val());
+            });
+
+            var Enumerators = [];
+            $.each($("#EnumeratorsList option:selected"), function () {
+                Enumerators.push($(this).val());
+            });
+
+            var Usertype = $('#ddlUserType option:selected').text();
+
+            if (zoneId > 0 && districtId > 0 && (tehsils.length > 0 || towns.length > 0) && Enumerators.length > 0 && Usertype == 'Enumerator') {
+                $('#ddlSelectedZone').css("border-color", "#ddd");
+                $('#districtList').css("border-color", "#ddd");
+                $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+
+                if (Enumerators.length > 0) {
+                    $('.multiselect ').css("border-color", "#ddd");
+                    $.ajax({
+                        url: "@Url.Action("GetUserLocation", "UserLocation")",
+                        type: "POST",
+                        data: { UserId: Enumerators,},
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.data.length > 0) {
+                                var map, infobox;
+
+                                map = new Microsoft.Maps.Map('#myMap', {
+                                    credentials: "AvCdhYTczv6_8XdPPeBOl9boGCvIrDMRIp-dHEnTbmX33HG5o4xevM4RrqOAWIhC",
+                                    center: new Microsoft.Maps.Location(22.2587, 71.1924),
+                                    mapTypeId: Microsoft.Maps.MapTypeId.road,
+                                    zoom: 6, // zoom de niveau 6
+                                    disableZooming: false, // désactive la possibilité de zoomer
+                                    enableSearchLogo: true, //désactive la fonction recherche intégrée à la carte
+                                    enableClickableLogo: true, // désactive le lien à partir du logo Bing
+                                    showDashboard: true, // désactive le panel de la carte
+                                    disablePanning: false // désactive la carte draggable
+                                });
+
+                                //Create an infobox at the center of the map but don't show it.
+                                infobox = new Microsoft.Maps.Infobox(map.getCenter(), {
+                                    visible: false,
+                                });
+
+                                //Assign the infobox to a map instance.
+                                infobox.setMap(map);
+
+                                //Create random locations in the map bounds.
+                                //var randomLocations = Microsoft.Maps.TestDataGenerator.getLocations(2, map.getBounds());
+                                var randomLocations = JSON.parse(response.data)
+                              
+                                for (var i = 0; i < randomLocations.length; i++) {
+                                    var pin = new Microsoft.Maps.Pushpin(randomLocations[i]);
+                                    //Store some metadata with the pushpin.
+                                    pin.metadata = {
+                                        title: randomLocations[i].title,
+                                        description: randomLocations[i].description,
+                                    };
+
+                                    //Add a click event handler to the pushpin.
+                                    Microsoft.Maps.Events.addHandler(pin, 'click', pushpinClicked);
+
+                                    //Add pushpin to the map.
+                                    map.entities.push(pin);
+                                }
+
+                                function pushpinClicked(e) {
+                                    //Make sure the infobox has metadata to display.
+                                    if (e.target.metadata) {
+                                        //Set the infobox options with the metadata of the pushpin.
+                                        infobox.setOptions({
+                                            location: e.target.getLocation(),
+                                            title: e.target.metadata.title,
+                                            description: e.target.metadata.description,
+                                            visible: true,
+                                        });
+                                    }
+                                }
+                            }
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                }
+                else {
+                    $('.multiselect ').css("border-color", "#f51706");
+                }
+            }
+            else if (zoneId > 0 && districtId > 0 && Enumerators.length > 0 && Usertype == 'District Head') {
+
+                $('#ddlSelectedZone').css("border-color", "#ddd");
+                $('#districtList').css("border-color", "#ddd");
+                $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+
+                if (Enumerators.length > 0) {
+                    $('.multiselect ').css("border-color", "#ddd");
+                    $.ajax({
+                        url: "@Url.Action("GetUserLocation", "UserLocation")",
+                        type: "POST",
+                        data: { UserId: Enumerators,},
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.data.length > 0) {
+                                var map, infobox;
+
+                                map = new Microsoft.Maps.Map('#myMap', {
+                                    credentials: "AvCdhYTczv6_8XdPPeBOl9boGCvIrDMRIp-dHEnTbmX33HG5o4xevM4RrqOAWIhC",
+                                    center: new Microsoft.Maps.Location(22.2587, 71.1924),
+                                    mapTypeId: Microsoft.Maps.MapTypeId.road,
+                                    zoom: 6, // zoom de niveau 6
+                                    disableZooming: false, // désactive la possibilité de zoomer
+                                    enableSearchLogo: true, //désactive la fonction recherche intégrée à la carte
+                                    enableClickableLogo: true, // désactive le lien à partir du logo Bing
+                                    showDashboard: true, // désactive le panel de la carte
+                                    disablePanning: false // désactive la carte draggable
+                                });
+
+                                //Create an infobox at the center of the map but don't show it.
+                                infobox = new Microsoft.Maps.Infobox(map.getCenter(), {
+                                    visible: false,
+                                });
+
+                                //Assign the infobox to a map instance.
+                                infobox.setMap(map);
+
+                                //Create random locations in the map bounds.
+                                //var randomLocations = Microsoft.Maps.TestDataGenerator.getLocations(2, map.getBounds());
+                                var randomLocations = JSON.parse(response.data)
+                                for (var i = 0; i < randomLocations.length; i++) {
+                                    var pin = new Microsoft.Maps.Pushpin(randomLocations[i]);
+                                    //Store some metadata with the pushpin.
+                                    pin.metadata = {
+                                        title: randomLocations[i].title,
+                                        description: randomLocations[i].description,
+                                    };
+
+                                    //Add a click event handler to the pushpin.
+                                    Microsoft.Maps.Events.addHandler(pin, 'click', pushpinClicked);
+
+                                    //Add pushpin to the map.
+                                    map.entities.push(pin);
+                                }
+
+                                function pushpinClicked(e) {
+                                    //Make sure the infobox has metadata to display.
+                                    if (e.target.metadata) {
+                                        //Set the infobox options with the metadata of the pushpin.
+                                        infobox.setOptions({
+                                            location: e.target.getLocation(),
+                                            title: e.target.metadata.title,
+                                            description: e.target.metadata.description,
+                                            visible: true,
+                                        });
+                                    }
+                                }
+                            }
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                }
+                else {
+                    $('#EnumeratorsList ').css("border-color", "#f51706");
+                }
+            }
+            else
+            {
+                if (zoneId > 0) {
+                    $('#ddlSelectedZone').css("border-color", "#ddd");
+                }
+                else {
+                    $('#ddlSelectedZone').css("border-color", "#f51706");
+                }
+
+                if (districtId > 0) {
+                    $('#districtList').css("border-color", "#ddd");
+                }
+                else {
+                    $('#districtList').css("border-color", "#f51706");
+                }
+
+                if (Usertype == 'Enumerator') {
+                    if (tehsils.length > 0 || towns.length > 0) {
+                        $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                        $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    }
+                    else {
+                        $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                        $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                    }
+                } else {
+                    $('#blockList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                    $('#townList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                }
+
+                if (Enumerators.length > 0) {
+                    $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#ddd");
+                }
+                else {
+                    $('#EnumeratorsList').siblings('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                    //$('#EnumeratorsList').next('.btn-group').find('.multiselect.btn-default').css("border-color", "#f51706");
+                }
+            }
+        });
+    });
+
+    function locationDetailsModel(id) {
+        $.ajax({
+            url: "@Url.Action("GetUserLocationDetails", "UserLocation")",
+            type: "POST",
+            data: { UserId: id, },
+            dataType: "json",
+            success: function (response) {
+                console.log("response", response);
+                $('#tblLocationInfo tr td').remove();
+                var tr
+                for (var i = 0; i < response.data.length; i++) {
+                    $('#username').html(response.data[i].Name)
+                    var timestamp = parseInt(response.data[i].TimesTamps);
+                    var datetime = moment(timestamp).toLocaleString();
+                    console.log(timestamp + " - " + datetime)
+                    tr = $('<tr/>');
+                    tr.append("<td>" + moment(datetime).format("DD-MM-YYYY") + "</td>");
+                    tr.append("<td>" + moment(datetime).format('hh:mm A') + "</td>");
+                    tr.append("<td>" + response.data[i].Latitude + "</td>");
+                    tr.append("<td>" + response.data[i].Longitude + "</td>");
+                    tr.append("<td>" + response.data[i].Reason + "</td>");
+                    $("#tblLocationInfo").append(tr);
+                }
+                $("#locationDetails").modal('show');
+            },
+            error: function () {
+                alert("An error has occured!!!");
+            }
+        });
+    }
+
+    function unixTime(unixtime) {
+        var u = new Date(unixtime * 1000);
+        return u.getDate() +
+            '-' + ('0' + u.getUTCMonth()).slice(-2) +
+            '-' + ('0' + u.getUTCDate()).slice(-2) +
+            ' ' + ('0' + u.getUTCHours()).slice(-2) +
+            ':' + ('0' + u.getUTCMinutes()).slice(-2) +
+            ':' + ('0' + u.getUTCSeconds()).slice(-2) +
+            '.' + (u.getUTCMilliseconds() / 1000).toFixed(3).slice(2, 5)
+    };
+
+    // Bing Map Default Location Show Call Fun.
+    var map, infobox;
+    function GetMap() {
+        map = new Microsoft.Maps.Map('#myMap', {
+            credentials: "AvCdhYTczv6_8XdPPeBOl9boGCvIrDMRIp-dHEnTbmX33HG5o4xevM4RrqOAWIhC",
+            center: new Microsoft.Maps.Location(22.2587, 71.1924),
+            mapTypeId: Microsoft.Maps.MapTypeId.road,
+            zoom: 6, // zoom de niveau 6
+            disableZooming: false, // désactive la possibilité de zoomer
+            enableSearchLogo: true, //désactive la fonction recherche intégrée à la carte
+            enableClickableLogo: true, // désactive le lien à partir du logo Bing
+            showDashboard: true, // désactive le panel de la carte
+            disablePanning: false // désactive la carte draggable
+        });
+
+        //map.setView({
+        //    mapTypeId: Microsoft.Maps.MapTypeId.road,
+        //    center: new Microsoft.Maps.Location(22.2587, 71.1924),
+        //    zoom: 6
+        //});
+
+        //Create an infobox at the center of the map but don't show it.
+        infobox = new Microsoft.Maps.Infobox(map.getCenter(), {
+            visible: false
+        });
+
+        //Assign the infobox to a map instance.
+        infobox.setMap(map);
+    }
+</script>

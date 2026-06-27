@@ -1,0 +1,194 @@
+﻿@model List<Business.DataObject.ZoneModel>
+
+@{
+    ViewBag.Title = "Index";
+
+    <!-- Theme JS files -->
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/tables/datatables/datatables.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/styling/uniform.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/libraries/jasny_bootstrap.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/bootstrap_multiselect.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/form_multiselect.js")"></script>
+
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/components_modals.js")"></script>
+    <!-- /theme JS files -->
+}
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> Zone Manage</a></li>
+                <li class="active">zone</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">Manage Zone</h5>
+                @if (ViewBag.currentUserId == 1)
+                {
+                    <div class="heading-elements">
+                        <button type="button" class="btn bg-blue" onclick="@("window.location.href='" + @Url.Action("Create", "Zone") + "'");"><i class="icon-plus2 position-left"></i> Add Zone</button>
+                        @*<button type="button" class="btn bg-blue"><i class="icon-plus2 position-left"></i> Add Zone</button>*@
+                    </div>
+                }
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("Index", "Zone", null, FormMethod.Get, new { @class = "form-inline" }))
+                {
+                    <div class="pull-left">
+                        <label for="search" class="mr-1">Search:</label>
+                        <input type="search" class="form-control mr-1" id="search" name="searchtext" placeholder="Search" value="@ViewBag.searchtext">
+                        <button type="submit" class="btn bg-blue">Apply</button>
+                    </div>
+                    @*<div class="pull-right">
+                            <label for="search" class="mr-1">Show Record:</label>
+                            <select class="form-control mr-1" id="showrecord" name="showrecord" value="@ViewBag.showrecord ">
+                                <option value="5" @(ViewBag.showrecord == 5 ? "selected" : "")>5</option>
+                                <option value="10" @(ViewBag.showrecord == 10 ? "selected" : "")>10</option>
+                                <option value="25" @(ViewBag.showrecord == 25 ? "selected" : "")>25</option>
+                                <option value="50" @(ViewBag.showrecord == 50 ? "selected" : "")>50</option>
+                                <option value="100" @(ViewBag.showrecord == 100 ? "selected" : "")>100</option>
+                            </select>
+                            <button type="submit" class="btn bg-blue">APPLY</button>
+                        </div>*@
+                }
+            </div>
+            <table class="table datatable-save-state">
+                <thead>
+                    <tr>
+                        @*<th width="40%">
+                                @if (ViewBag.IconClass == "icon-sort-amount-desc")
+                                {
+                                    <a href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=zoneName&iconclass=icon-sort-amount-asc&pageno=1&showrecord=@ViewBag.showrecord">Zone Name</a>
+                                    if (ViewBag.SortColumn == "zoneName")
+                                    {
+                                        <i class="@ViewBag.iconclass"></i>
+                                    }
+                                }
+                                else
+                                {
+                                    <a href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=zoneName&iconclass=icon-sort-amount-desc&pageno=1&showrecord=@ViewBag.showrecord">Zone Name</a>
+                                    if (ViewBag.SortColumn == "zoneName")
+                                    {
+                                        <i class="@ViewBag.iconclass"></i>
+                                    }
+                                }
+                            </th>
+                            <th width="40%">
+                                @if (ViewBag.IconClass == "icon-sort-amount-desc")
+                                {
+                                    <a href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=districtName&iconclass=icon-sort-amount-asc&pageno=1&showrecord=@ViewBag.showrecord">District Name</a>
+                                    if (ViewBag.SortColumn == "districtName")
+                                    {
+                                        <i class="@ViewBag.iconclass"></i>
+                                    }
+                                }
+                                else
+                                {
+                                    <a href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=districtName&iconclass=icon-sort-amount-desc&pageno=1&showrecord=@ViewBag.showrecord">District Name</a>
+                                    if (ViewBag.SortColumn == "districtName")
+                                    {
+                                        <i class="@ViewBag.iconclass"></i>
+                                    }
+                                }
+                            </th>*@
+                        <th width="40%" class="text-left">Zone Name</th>
+                        <th width="40%" class="text-left">District Name</th>
+                        <th width="20%" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.zoneName</td>
+                            <td>@item.districtName</td>
+                            <td class="text-center">
+                                @if (ViewBag.currentUserId == 1)
+                                {
+                                    <ul class="icons-list">
+                                        <li class="text-primary-600"><a href="@Request.Url.AbsolutePath.Replace("/Index","")/edit?zoneId=@item.zoneId"><i class="icon-pencil7"></i></a></li>
+                                        @*<li class="text-primary-600"><a href="@Request.Url.AbsolutePath.Replace("/Index","")/delete?zoneId=@item.zoneId"><i class="icon-trash"></i></a></li>*@
+                                    </ul>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                @*<tfoot>
+                        <tr>
+                            <td colspan="12">
+                                @{
+
+                                    int prepageno = ViewBag.pageno - 1;
+                                    if (prepageno <= 0)
+                                    {
+                                        prepageno = 1;
+                                    }
+
+                                    int nextpageno = ViewBag.pageno + 1;
+                                    if (nextpageno > ViewBag.noofpage)
+                                    {
+                                        nextpageno = ViewBag.noofpage;
+                                    }
+                                }
+
+                                <ul class="pagination justify-content-center pull-right">
+                                    <li class="page-item">
+                                        <a class="page-link" href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=@ViewBag.sortcolumn&iconclass=@ViewBag.iconclass&pageno=@prepageno&showrecord=@ViewBag.showrecord">Prev</a>
+                                    </li>
+                                    @for (int i = 0; i < ViewBag.noofpage; i++)
+                                    {
+                                        if ((i + 1) == ViewBag.pageno)
+                                        {
+                                            <li class="page-item active">
+                                                <a class="page-link" href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=@ViewBag.sortcolumn&iconclass=@ViewBag.iconclass&pageno=@(i + 1)&showrecord=@ViewBag.showrecord">@(i + 1)</a>
+                                            </li>
+                                        }
+                                        else
+                                        {
+                                            <li class="page-item">
+                                                <a class="page-link" href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=@ViewBag.sortcolumn&iconclass=@ViewBag.iconclass&pageno=@(i + 1)&showrecord=@ViewBag.showrecord">@(i + 1)</a>
+                                            </li>
+                                        }
+                                    }
+                                    <li class="page-item">
+                                        <a class="page-link" href="@Request.Url.AbsolutePath?searchtext=@ViewBag.searchtext&sortcolumn=@ViewBag.sortcolumn&iconclass=@ViewBag.iconclass&pageno=@nextpageno&showrecord=@ViewBag.showrecord">Next</a>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tfoot>*@
+            </table>
+        </div>
+        <!-- /state saving -->
+        <!-- Footer -->
+        <div class="footer text-muted">
+            &copy; 2019. <a href="#">SNS</a> by <a href="#" target="_blank">©</a>
+        </div>
+        <!-- /footer -->
+    </div>
+    <!-- /content area -->
+</div>
+<!-- /main content -->
+<!-- Horizontal form modal -->
+<script>
+    $(document).ready(function () {
+        @*var userRole = parseInt(@ViewBag.currentUserId);
+        if (userRole != "1") {
+            $("#divManageZone").hide();
+            $("#tdActions").hide();
+        }*@
+    });
+</script>

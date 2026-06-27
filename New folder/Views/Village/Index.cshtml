@@ -1,0 +1,371 @@
+﻿@{
+    /**/
+
+    ViewBag.Title = "Index";
+
+    <!-- Theme JS files -->
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/export/jquery.table2excel.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/tables/datatables/datatables.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/plugins/forms/selects/select2.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/pages/datatables_basic.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/assets/js/core/app.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            ShowList();
+            ShowListAll(); 
+        });
+        function ShowList() {
+            $('#villageData').dataTable({
+                "columnDefs": [{
+                    "targets": 'no-sort',
+                    "orderable": false,
+                }],
+
+                "bDestroy": true,
+                "bProcessing": true, // show progress bar
+                "serverSide": true, // process server side
+                "filter": true, // disable filter (search box)
+                "orderMulti": false, // disable multiple column at once
+                "bLengthChange": true, // disable to allow choose length option
+                "lengthMenu": [[-1,10, 20, 50, 100], ["ALL",10, 20, 50, 100]],
+
+                "ajax": {
+                    "url": "@Url.Action("GetAllVillage", "Village")",
+                    "type": "POST",
+                    "datatype": "json",
+                },
+
+                "columns": [
+                    { data: "srNo", name: "0" },
+                    { data: "stateName", name: "1" },
+                    { data: "stateCode", name: "2" },
+                    { data: "districtName", name: "3" },
+                    { data: "districtCode", name: "4" },
+                    { data: "blockName", name: "5" },
+                    { data: "blockCode", name: "6" },
+                    { data: "villageName", name: "7" },
+                    { data: "villageCode", name: "8" },
+                    { data: "zoneName", name: "9" },
+                ]
+            });
+
+            $("#gridTable_length select").select2();
+
+            $("#btnSearch").on('click', function () {
+                var zone = $('#ddlSelectedZone option:selected').text();
+                var district = $('#districtList option:selected').text();
+                var tehsil = $('#blockList option:selected').text();
+
+                if (zone != null || district != null || tehsil != null) {
+                    $('#villageData').dataTable({
+                        "columnDefs": [{
+                            "targets": 'no-sort',
+                            "orderable": false,
+                        }],
+
+                        "bDestroy": true,
+                        "bProcessing": true,
+                        "serverSide": true,
+                        "filter": true,
+                        "orderMulti": false,
+                        "bLengthChange": true,
+                        "lengthMenu": [[-1,10, 20, 50, 100], ["ALL",10, 20, 50, 100]],
+
+                        "ajax": {
+                            "url": "@Url.Action("GetAllVillage", "Village")",
+                            "type": "POST",
+                            "datatype": "json",
+                            "data": { zoneName: zone, districtName: district, tehsilName: tehsil }
+                        },
+
+                        "columns": [
+                            { data: "srNo", name: "0" },
+                            { data: "stateName", name: "1" },
+                            { data: "stateCode", name: "2" },
+                            { data: "districtName", name: "3" },
+                            { data: "districtCode", name: "4" },
+                            { data: "blockName", name: "5" },
+                            { data: "blockCode", name: "6" },
+                            { data: "villageName", name: "7" },
+                            { data: "villageCode", name: "8" },
+                            { data: "zoneName", name: "9" },
+                        ]
+                    });
+                }
+            });
+        }
+
+        //--------------------------Hardik
+        function ShowListAll() {
+            $('#villageDataAll').dataTable({
+                "columnDefs": [{
+                    "processing": true,
+                    "serverSide":true,
+                    "targets": 'no-sort',
+                    "orderable": false,
+                }],
+
+                "bDestroy": true,
+                "bProcessing": true, // show progress bar
+                "serverSide": true, // process server side
+                "filter": true, // disable filter (search box)
+                "orderMulti": false, // disable multiple column at once
+                "bLengthChange": true, // disable to allow choose length option
+                "lengthMenu": [[-1], ["ALL"]],
+
+                "ajax": {
+                    "url": "@Url.Action("GetAllVillage", "Village")",
+                    "type": "POST",
+                    "datatype": "json",
+                },
+
+                "columns": [
+                    { data: "srNo", name: "0" },
+                    { data: "stateName", name: "1" },
+                    { data: "stateCode", name: "2" },
+                    { data: "districtName", name: "3" },
+                    { data: "districtCode", name: "4" },
+                    { data: "blockName", name: "5" },
+                    { data: "blockCode", name: "6" },
+                    { data: "villageName", name: "7" },
+                    { data: "villageCode", name: "8" },
+                    { data: "zoneName", name: "9" },
+                ]
+            });
+
+            $("#gridTable_length select").select2();
+
+            $("#btnSearch").on('click', function () {
+                var zone = $('#ddlSelectedZone option:selected').text();
+                var district = $('#districtList option:selected').text();
+                var tehsil = $('#blockList option:selected').text();
+
+                if (zone != null || district != null || tehsil != null) {
+                    $('#villageDataAll').dataTable({
+                        "columnDefs": [{
+                            "processing": true,
+                            "serverSide": true,
+                            "targets": 'no-sort',
+                            "orderable": false,
+                        }],
+
+                        "bDestroy": true,
+                        "bProcessing": true,
+                        "serverSide": true,
+                        "filter": true,
+                        "orderMulti": false,
+                        "bLengthChange": true,
+                        "lengthMenu": [[-1], ["ALL"]],
+
+                        "ajax": {
+                            "url": "@Url.Action("GetAllVillage", "Village")",
+                            "type": "POST",
+                            "datatype": "json",
+                            "data": { zoneName: zone, districtName: district, tehsilName: tehsil }
+                        },
+
+                        "columns": [
+                            { data: "srNo", name: "0" },
+                            { data: "stateName", name: "1" },
+                            { data: "stateCode", name: "2" },
+                            { data: "districtName", name: "3" },
+                            { data: "districtCode", name: "4" },
+                            { data: "blockName", name: "5" },
+                            { data: "blockCode", name: "6" },
+                            { data: "villageName", name: "7" },
+                            { data: "villageCode", name: "8" },
+                            { data: "zoneName", name: "9" },
+                        ]
+                    });
+                }
+            });
+                    }
+    </script>
+
+    //-------------------------- hardiik
+    <script type="text/javascript">
+        $(function () {
+            $("#btnExport").click(function () {
+                $("#villageDataAll").table2excel({
+                    filename: "VillageDataList.xls"
+                });
+            });
+        });
+    </script>
+    //---------------------
+
+    <!-- /theme JS files -->
+}
+
+<!-- Main content -->
+<div class="content-wrapper">
+    <!-- Page header -->
+    <div class="page-header page-header-default">
+        <div class="breadcrumb-line">
+            <ul class="breadcrumb">
+                <li><a href="#"><i class="icon-diamond4"></i> Zone Manage</a></li>
+                <li class="active">Village</li>
+            </ul>
+        </div>
+    </div>
+    <!-- /page header -->
+    <!-- Content area -->
+    <div class="content">
+        <!-- State saving -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">Village</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list"></ul>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="col-lg-2 control-label">Zone:</label>
+                            <div class="col-lg-4">
+                                <select class="form-control" id="ddlSelectedZone" name="zone">
+                                    <option value="0">Please select</option>
+                                    @foreach (var item in ViewBag.Zone)
+                                    {
+                                        <option value="@item.zoneId">@item.zoneName</option>
+                                    }
+                                </select>
+                            </div>
+                            <label class="col-lg-2 control-label">District:</label>
+                            <div class="col-lg-4">
+                                <select class="form-control" id="districtList" name="district"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="col-lg-2 control-label">Tehsil:</label>
+                        <div class="col-lg-4">
+                            <select class="form-control" id="blockList" name="zone"></select>
+                        </div>
+                        <div class="col-lg-6" style="display:inline-block">
+                            <button type="button" class="btn btn-primary pull-left" id="btnSearch">Apply <i class="icon-search4"></i></button>
+                            <button type="button" class="btn btn-primary pull-right" id="btnExport">Export Excel <i class="icon-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="villageData">
+                <thead>
+                    <tr>
+                        <th>SrNo</th>
+                        <th>State Name</th>
+                        <th>State Code</th>
+                        <th>District Name</th>
+                        <th>District Code</th>
+                        <th>Tehsil Name</th>
+                        <th>Tehsil Code</th>
+                        <th>Village Name</th>
+                        <th>Village Code</th>
+                        <th>Zone Name</th>
+                    </tr>
+                </thead>
+            </table>
+
+            @*hardik*@
+            <div hidden>
+                <table class="table table-striped table-bordered" id="villageDataAll">
+                    <thead>
+                        <tr>
+                            <th>SrNo</th>
+                            <th>State Name</th>
+                            <th>State Code</th>
+                            <th>District Name</th>
+                            <th>District Code</th>
+                            <th>Tehsil Name</th>
+                            <th>Tehsil Code</th>
+                            <th>Village Name</th>
+                            <th>Village Code</th>
+                            <th>Zone Name</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div> 
+
+        </div>
+        <!-- /state saving -->
+    </div>
+    <!-- /state saving -->
+    <!-- Footer -->
+    <div class="footer text-muted">
+        &copy; 2019. <a href="#">SNS </a> by <a href="#" target="_blank">©</a>
+    </div>
+    <!-- /footer -->
+    <!-- /content area -->
+</div>
+<!-- /main content -->
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var userRole = parseInt(@ViewBag.currentUserId);
+        $("#ddlSelectedZone").change(function () {
+            $("#districtList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetDistrict","Village")', // Calling json method
+                dataType: 'json',
+                data: { id: $("#ddlSelectedZone").val() },
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#districtList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            var selected = '';
+                            var disabled = '';
+                            if (userRole == 3 && this['isOwner'] != true && this['isAssign'] != true) {
+                                disabled = 'disabled';
+                            }
+                            if (userRole == 3 && this['isOwner'] == false) {
+                                disabled = 'disabled';
+                            }
+                            //$("#districtList").append($("<option></option>").val(this['districtId']).html(this['districtName']));
+                            $("#districtList").append($("<option " + selected + " " + disabled + "></option>").val(this['districtId']).html(this['districtName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+
+        $("#districtList").change(function () {
+            $("#blockList").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetBlocksByDistrictId", "Village")', // Calling json method
+                dataType: 'json',
+                data: { id: $("#districtList").val() },
+
+                success: function (response) {
+                    if (response.length > 0) {
+                        $("#blockList").append('<option selected="selected" value="0">Please select</option>');
+                        $.each(response, function () {
+                            var selected = '';
+                            var disabled = '';
+                            if (userRole == 3 && this['isOwner'] != true && this['isAssign'] != true) {
+                                disabled = 'disabled';
+                            }
+                            if (userRole == 3 && this['isOwner'] == false) {
+                                disabled = 'disabled';
+                            }
+                            //$("#blockList").addClass("multiselect-select-all-filtering");
+                            //$("#blockList").append($("<option></option>").val(this['blockCode']).html(this['blockName']));
+                            $("#blockList").append($("<option " + selected + " " + disabled + "></option>").val(this['blockCode']).html(this['blockName']));
+                        });
+                    }
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        });
+    });
+</script>
